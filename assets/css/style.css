@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 /* ================= 首页(江月主页排版细则) ================= */
 #screen-title.active{display:block;}
 .title-bg{position:absolute;inset:0;
-  background:url("../img/homepage.webp") center/cover no-repeat;
+  background:url("../img/homepage-key-visual.webp") center/cover no-repeat;
   /* 窗口变窄时保住两人和挂坠: 焦点略偏上中 */
   background-position:center 38%;}
 .title-shade{position:absolute;inset:0;pointer-events:none;
