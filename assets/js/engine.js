@@ -16,7 +16,7 @@
   'use strict';
 
   var SCHEMA_VERSION = 1;
-  var GAME_VERSION = '1.1.0';
+  var GAME_VERSION = '1.2.0';
   var SAVE_PREFIX = 'bnjyyl.slot.';
   var GALLERY_KEY = 'bnjyyl.gallery';
   var AUTOSAVE_KEY = 'bnjyyl.autosave';
