@@ -9,7 +9,7 @@
  * 数值: affection 好感 / courage 勇气 / bestie 闺蜜线 / sidechar 配角线
  * ============================================================ */
 window.STORY = {
-  meta: { title: '宝宝，看见你的暗恋了', version: '1.3.0', chaptersPlayable: 8 },
+  meta: { title: '宝宝，看见你的暗恋了', version: '1.4.0', chaptersPlayable: 8 },
   speakers: {
     narrator: { name: '' },
     heroine: { name: '阮栀' },

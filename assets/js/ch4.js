@@ -36,9 +36,9 @@ window.addNodes({
       { who: 'narrator', text: '喊完，苏糖坏笑着眨眨眼。阮栀顺着看过去——前座无奈地扶了扶额，耳根却红了。' }
     ],
     choices: [
-      { text: '回瞪苏糖一眼，耳朵更红了', target: 'c4_n03', effects: [{ stat: 'bestie', delta: 3 }, { stat: 'affection', delta: 2 }] },
       { text: '深吸一口气，昂首走进考场', target: 'c4_n03', effects: [{ stat: 'courage', delta: 5 }] },
-      { text: '小声说：“……谢谢。”对苏糖，也对前座', target: 'c4_n03', effects: [{ stat: 'courage', delta: 3 }, { stat: 'affection', delta: 2 }] }
+      { text: '小声说：“……谢谢。”对苏糖，也对前座', target: 'c4_n03', effects: [{ stat: 'courage', delta: 3 }, { stat: 'affection', delta: 2 }] },
+      { text: '回瞪苏糖一眼，耳朵更红了', target: 'c4_n03', effects: [{ stat: 'bestie', delta: 3 }, { stat: 'affection', delta: 2 }] }
     ]
   },
 
@@ -51,9 +51,9 @@ window.addNodes({
       { who: 'narrator', text: '草稿纸上的公式写了一半，橡皮擦出的碎屑堆成一撮。交卷铃还有二十分钟。' }
     ],
     choices: [
+      { text: '偷瞄前座翻卷子的节奏，稳住自己的速度', target: 'c4_n04', effects: [{ stat: 'affection', delta: 3 }] },
       { text: '跳过，先把会做的题全部检查一遍', target: 'c4_n04', effects: [{ stat: 'courage', delta: 3 }, { flag: 'exam_smart', value: true }] },
-      { text: '死磕那道大题，不到终点不罢休', target: 'c4_n04', effects: [{ stat: 'courage', delta: 5 }, { flag: 'exam_stubborn', value: true }] },
-      { text: '偷瞄前座翻卷子的节奏，稳住自己的速度', target: 'c4_n04', effects: [{ stat: 'affection', delta: 3 }] }
+      { text: '死磕那道大题，不到终点不罢休', target: 'c4_n04', effects: [{ stat: 'courage', delta: 5 }, { flag: 'exam_stubborn', value: true }] }
     ]
   },
 
@@ -103,7 +103,6 @@ window.addNodes({
   /* 47-纯场景-图书馆(过场) */
   c4_n05: {
     id: 'c4_n05', chapterId: 'ch04', bg: 'assets/img/47.webp',
-    sprites: [{ who: 'hero', img: 'assets/img/cut/39.png', pos: 'right' }],
     lines: [
       { who: 'narrator', text: '放学后，图书馆。夕阳从百叶窗栅格进来，把书桌切成一条一条的光。' },
       { who: 'narrator', text: '阮栀正对着错题本发愁，一道影子罩住了桌面。' },
@@ -121,9 +120,9 @@ window.addNodes({
       { who: 'heroine', text: '每天、半小时、和他。这三个词排列在一起，心跳有点超速。' }
     ],
     choices: [
-      { text: '“好！约法三章，迟到的人请奶茶！”', target: 'c4_n07', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }, { flag: 'tutor_agreed', value: true }] },
       { text: '（“……嗯。谢谢你。”声音小得像蚊子', target: 'c4_n07', effects: [{ stat: 'affection', delta: 3 }, { flag: 'tutor_agreed', value: true }] },
-      { text: '犹豫：“我、我成绩这么差，会不会拖你后腿？”', target: 'c4_n07', effects: [{ stat: 'affection', delta: 2 }, { stat: 'courage', delta: 1 }, { flag: 'tutor_agreed', value: true }, { flag: 'self_doubt', value: true }] }
+      { text: '犹豫：“我、我成绩这么差，会不会拖你后腿？”', target: 'c4_n07', effects: [{ stat: 'affection', delta: 2 }, { stat: 'courage', delta: 1 }, { flag: 'tutor_agreed', value: true }, { flag: 'self_doubt', value: true }] },
+      { text: '“好！约法三章，迟到的人请奶茶！”', target: 'c4_n07', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }, { flag: 'tutor_agreed', value: true }] }
     ]
   },
 
@@ -136,9 +135,9 @@ window.addNodes({
       { who: 'hero', text: '这道题不难，慢慢来。阮栀，你其实很聪明。' }
     ],
     choices: [
+      { text: '默默把同类型题又刷了十道', target: 'c4_n08', effects: [{ stat: 'courage', delta: 3 }, { flag: 'grind_hard', value: true }] },
       { text: '“嗯。所以这次，我不想再摔同一个坑了。”', target: 'c4_n08', effects: [{ stat: 'courage', delta: 4 }] },
-      { text: '撒娇式反击：“嫌我笨就直说！”', target: 'c4_n08', effects: [{ stat: 'affection', delta: 4 }, { stat: 'courage', delta: 2 }] },
-      { text: '默默把同类型题又刷了十道', target: 'c4_n08', effects: [{ stat: 'courage', delta: 3 }, { flag: 'grind_hard', value: true }] }
+      { text: '撒娇式反击：“嫌我笨就直说！”', target: 'c4_n08', effects: [{ stat: 'affection', delta: 4 }, { stat: 'courage', delta: 2 }] }
     ]
   },
 
@@ -154,13 +153,14 @@ window.addNodes({
     choices: [
       { text: '“被你猜中了。……怎么办呀？”', target: 'c4_n09', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 2 }] },
       { text: '假装翻书包，其实偷偷查天气预报', target: 'c4_n09', effects: [{ stat: 'courage', delta: 1 }] },
-      { text: '“要不——你先回？我家近，跑两步就到。”', target: 'c4_n09', effects: [{ stat: 'courage', delta: 3 }, { flag: 'offered_to_run', value: true }] }
+      { text: '“要不——你先回？我家近，跑两步就到。”', target: 'c4_n09', effects: [{ stat: 'courage', delta: 3 }, { flag: 'offered_to_run', value: true }] },
+      { text: '“我等雨小一点再走，你先回吧。”（把共伞的机会让开）', target: 'c4_n08_induced', effects: [{ stat: 'affection', delta: -2 }, { stat: 'courage', delta: 1 }], decoy: true }
     ]
   },
 
   /* 07-雨天共伞(CP9 限时10秒·名场面) */
   c4_n09: {
-    id: 'c4_n09', chapterId: 'ch04', bg: 'assets/img/07.webp',
+    id: 'c4_n09', chapterId: 'ch04', voiceOnLine: [{ line: 1, file: 'r4-c4_n09-L1', trialOnly: true }], bg: 'assets/img/07.webp',
     amb: 'rain', heart: true,
     lines: [
       { who: 'narrator', text: '伞“啪”地撑开，两人身后是哗啦啦的雨。他往她这边侧了侧伞，又不动了。' },
@@ -168,11 +168,11 @@ window.addNodes({
       { who: 'heroine', text: '扶伞柄、靠过去、或者……什么都别说。三秒钟，选！' }
     ],
     choices: [
+      { text: '什么也不做，规规矩矩走直', target: 'c4_n10', effects: [{ stat: 'affection', delta: 1 }] },
+      { text: '把伞往他那边推：“你呢？半边肩膀都湿了。”', target: 'c4_n10', effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }, { flag: 'umbrella_push', value: true }] },
       { text: '小声：“那……我扶伞柄，你扶我。”', target: 'c4_n10',
         effects: [{ stat: 'affection', delta: 6 }, { stat: 'courage', delta: 5 }, { flag: 'umbrella_close', value: true }],
-        timer: { sec: 10, timeoutTarget: 'c4_n09t', effects: [{ stat: 'courage', delta: -3 }, { flag: 'ch4_timed_miss', value: true }] } },
-      { text: '什么也不做，规规矩矩走直', target: 'c4_n10', effects: [{ stat: 'affection', delta: 1 }] },
-      { text: '把伞往他那边推：“你呢？半边肩膀都湿了。”', target: 'c4_n10', effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }, { flag: 'umbrella_push', value: true }] }
+        timer: { sec: 10, timeoutTarget: 'c4_n09t', effects: [{ stat: 'courage', delta: -3 }, { flag: 'ch4_timed_miss', value: true }] } }
     ]
   },
   c4_n09t: {
@@ -196,16 +196,15 @@ window.addNodes({
       { who: 'heroine', text: '（要 Say 点什么吗？说什么呢。）“明天见”好像太普通了……）' }
     ],
     choices: [
+      { text: '默默走完夜路，在岔路口挥手', target: 'c4_n11', effects: [{ stat: 'affection', delta: 1 }] },
       { text: '“明天见，裴洲。”郑重其事地道别', target: 'c4_n11', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 2 }] },
-      { text: '把口袋里的糖塞给他：“谢金。奶茶太贵，这个刚好。”', target: 'c4_n11', effects: [{ stat: 'affection', delta: 4 }, { flag: 'gave_candy', value: true }] },
-      { text: '默默走完夜路，在岔路口挥手', target: 'c4_n11', effects: [{ stat: 'affection', delta: 1 }] }
+      { text: '把口袋里的糖塞给他：“谢金。奶茶太贵，这个刚好。”', target: 'c4_n11', effects: [{ stat: 'affection', delta: 4 }, { flag: 'gave_candy', value: true }] }
     ]
   },
 
   /* 23-雨后彩虹(CP11) */
   c4_n11: {
     id: 'c4_n11', chapterId: 'ch04', bg: 'assets/img/23.webp',
-    sprites: [{ who: 'bestie', img: 'assets/img/cut/41.png', pos: 'left' }],
     lines: [
       { who: 'narrator', text: '第二天傍晚，雨过天晴。天边挂起一道彩虹，教室里的起哄声此起彼伏。' },
       { who: 'narrator', text: '阮栀的化学错题本，红叉已经一页一页地变成了蓝勾。下一次小测，她及格了。' },
@@ -220,8 +219,7 @@ window.addNodes({
 
   /* 章末钩子(38-立绘-女主日常 人物卡) */
   c4_n12: {
-    id: 'c4_n12', chapterId: 'ch04', bg: '', type: 'chapterEnd',
-    sprites: [{ who: 'heroine', img: 'assets/img/38.webp', pos: 'center' }],
+    id: 'c4_n12', chapterId: 'ch04', bg: 'assets/img/38.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '期中考的风波过去，校园里却热闹起来——社团招新的海报贴满了公告栏。' },
       { who: 'narrator', text: '文化节，也要来了。' },
@@ -230,5 +228,14 @@ window.addNodes({
     hookText: '社团招新、文化节排练、还有后台的聚光灯——第五章《社团与文化节》',
     next: 'c5_n01',
     nextLabel: '进入第五章 · 社团与文化节'
+  },
+
+  /* R4 诱导选项反应:c4_n08 */
+  c4_n08_induced: {
+    id: 'c4_n08_induced', chapterId: 'ch04', bg: 'assets/img/55.webp', amb: 'rain',
+    lines: [
+      { who: 'hero', text: '“那我也等。补习搭档淋病了，明天又要补课。”' }
+    ],
+    next: 'c4_n09'
   }
 });

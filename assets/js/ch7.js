@@ -38,9 +38,9 @@ window.addNodes({
       { who: 'heroine', text: '火烧云……挂坠上那朵云的形状，和这个套件，几乎一模一样。' }
     ],
     choices: [
-      { text: '买那套“火烧云”手作套件，亲手做给他', target: 'c7_n03', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 3 }, { flag: 'gift_cloud', value: true }] },
       { text: '买一支和他同款的新环扣——“旧的配好了，新的接上”', target: 'c7_n03', effects: [{ stat: 'affection', delta: 4 }, { flag: 'gift_clasp', value: true }] },
-      { text: '把预算全押在包装和信纸上，礼物本身从简', target: 'c7_n03', effects: [{ stat: 'courage', delta: 2 }, { flag: 'gift_paper', value: true }] }
+      { text: '把预算全押在包装和信纸上，礼物本身从简', target: 'c7_n03', effects: [{ stat: 'courage', delta: 2 }, { flag: 'gift_paper', value: true }] },
+      { text: '买那套“火烧云”手作套件，亲手做给他', target: 'c7_n03', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 3 }, { flag: 'gift_cloud', value: true }] }
     ]
   },
 
@@ -53,9 +53,9 @@ window.addNodes({
       { who: 'heroine', text: '写什么好呢。“见字如面”太老派，“在吗”又太没出息……' }
     ],
     choices: [
+      { text: '“信……到时候当面说，行不行？”（挠头）', target: 'c7_n04', effects: [{ stat: 'bestie', delta: 2 }, { flag: 'letter_skip', value: true }] },
       { text: '写。把三个月没敢说的话，都放进信封', target: 'c7_n04', effects: [{ stat: 'courage', delta: 5 }, { flag: 'letter_written', value: true }] },
-      { text: '先写个草稿，改三遍再誊清', target: 'c7_n04', effects: [{ stat: 'courage', delta: 3 }, { flag: 'letter_draft', value: true }] },
-      { text: '“信……到时候当面说，行不行？”（挠头）', target: 'c7_n04', effects: [{ stat: 'bestie', delta: 2 }, { flag: 'letter_skip', value: true }] }
+      { text: '先写个草稿，改三遍再誊清', target: 'c7_n04', effects: [{ stat: 'courage', delta: 3 }, { flag: 'letter_draft', value: true }] }
     ]
   },
 
@@ -85,9 +85,9 @@ window.addNodes({
       { who: 'heroine', text: '明天就是告白季了……这一次，我不想再错过了。' }
     ],
     choices: [
-      { text: '把这句录下来，设成明天早上的闹钟', target: 'c7_n06', effects: [{ stat: 'courage', delta: 6 }, { flag: 'alarm_confession', value: true }] },
       { text: '对着镜子敬了个歪歪扭扭的礼：“阮栀，明天见。”', target: 'c7_n06', effects: [{ stat: 'courage', delta: 4 }, { stat: 'bestie', delta: 2 }] },
-      { text: '还是没底，给苏糖发消息：“万一他……不喜欢我呢？”', target: 'c7_n06', effects: [{ stat: 'bestie', delta: 4 }, { flag: 'doubt_self', value: true }] }
+      { text: '还是没底，给苏糖发消息：“万一他……不喜欢我呢？”', target: 'c7_n06', effects: [{ stat: 'bestie', delta: 4 }, { flag: 'doubt_self', value: true }] },
+      { text: '把这句录下来，设成明天早上的闹钟', target: 'c7_n06', effects: [{ stat: 'courage', delta: 6 }, { flag: 'alarm_confession', value: true }] }
     ]
   },
 
@@ -101,11 +101,11 @@ window.addNodes({
       { who: 'heroine', text: '他也在紧张。可是——可是我现在，上去吗？万一、万一我还没准备好……' }
     ],
     choices: [
+      { text: '回：“天台见。”然后深呼吸，数到三', target: 'c7_n07', effects: [{ stat: 'courage', delta: 5 }, { flag: 'went_rooftop', value: true }] },
       { text: '推开天台的门，走出去', target: 'c7_n07',
         effects: [{ stat: 'courage', delta: 8 }, { stat: 'affection', delta: 4 }, { flag: 'went_rooftop', value: true }],
         timer: { sec: 10, timeoutTarget: 'c7_n06t', effects: [{ stat: 'courage', delta: -4 }, { flag: 'ch7_timed_miss', value: true }] } },
-      { text: '先回消息：“等我两分钟。”（在楼梯间把呼吸调匀）', target: 'c7_n07', effects: [{ stat: 'courage', delta: 4 }, { flag: 'went_rooftop', value: true }] },
-      { text: '回：“天台见。”然后深呼吸，数到三', target: 'c7_n07', effects: [{ stat: 'courage', delta: 5 }, { flag: 'went_rooftop', value: true }] }
+      { text: '先回消息：“等我两分钟。”（在楼梯间把呼吸调匀）', target: 'c7_n07', effects: [{ stat: 'courage', delta: 4 }, { flag: 'went_rooftop', value: true }] }
     ]
   },
   c7_n06t: {
@@ -141,7 +141,7 @@ window.addNodes({
 
   /* 34-星空天台(CP8 夜谈) */
   c7_n08: {
-    id: 'c7_n08', chapterId: 'ch07', bg: 'assets/img/34.webp',
+    id: 'c7_n08', chapterId: 'ch07', voiceOnLine: [{ line: 2, file: 'r4-c7_n08-L2', trialOnly: true }], bg: 'assets/img/34.webp',
     heart: true,
     lines: [
       { who: 'narrator', text: '夜色落下来，星星一颗一颗爬满天幕。天台上安静得能听见彼此的呼吸。' },
@@ -149,16 +149,16 @@ window.addNodes({
       { who: 'hero', text: '“那个——毕业礼之前，我有件事想办。”他望着天，“……你陪陪我，行吗？”' }
     ],
     choices: [
-      { text: '“好啊。你的事，我都陪。”（眼睛亮亮地答应）', target: 'c7_n09', effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }] },
       { text: '“什么事？现在能说吗？”（故作镇定）', target: 'c7_n09', effects: [{ stat: 'courage', delta: 3 }] },
-      { text: '星星掉进眼睛里，她“嗯”了一声，耳尖发烫', target: 'c7_n09', effects: [{ stat: 'affection', delta: 4 }] }
+      { text: '星星掉进眼睛里，她“嗯”了一声，耳尖发烫', target: 'c7_n09', effects: [{ stat: 'affection', delta: 4 }] },
+      { text: '“好啊。你的事，我都陪。”（眼睛亮亮地答应）', target: 'c7_n09', effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }] },
+      { text: '“毕业礼以后再说吧。”（把今晚的约定推到以后）', target: 'c7_n08_induced', effects: [{ stat: 'affection', delta: -2 }, { stat: 'courage', delta: 1 }], decoy: true }
     ]
   },
 
   /* 章末钩子(39-立绘-男主校服 人物卡) */
   c7_n09: {
-    id: 'c7_n09', chapterId: 'ch07', bg: '', type: 'chapterEnd',
-    sprites: [{ who: 'hero', img: 'assets/img/cut/39.png', pos: 'center' }],
+    id: 'c7_n09', chapterId: 'ch07', bg: 'assets/img/39.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '下天台的时候，他把那枚新环扣塞回她手心，很轻地说：' },
       { who: 'hero', text: '“毕业礼那天。我把奶奶的故事，还有——我的答案，都带来。”' },
@@ -167,5 +167,14 @@ window.addNodes({
     hookText: '樱花树下、毕业合影、抛向天空的学士帽——第八章《告白与毕业》',
     next: 'c8_n00',
     nextLabel: '进入第八章 · 告白与毕业'
+  },
+
+  /* R4 诱导选项反应:c7_n08 */
+  c7_n08_induced: {
+    id: 'c7_n08_induced', chapterId: 'ch07', bg: 'assets/img/34.webp',
+    lines: [
+      { who: 'narrator', text: '他点点头，把那句没说完的话留在夜风里。' }
+    ],
+    next: 'c7_n09'
   }
 });

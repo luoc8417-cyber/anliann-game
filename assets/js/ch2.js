@@ -15,7 +15,6 @@ window.addNodes({
   c2_n01: {
     id: 'c2_n01', chapterId: 'ch02', bg: 'assets/img/44.webp',
     amb: 'classroom',
-    sprites: [{ who: 'heroine', img: 'assets/img/cut/37.png', pos: 'left' }, { who: 'hero', img: 'assets/img/cut/39.png', pos: 'right', dim: true }],
     lines: [
       { who: 'narrator', text: '分班调整那天，阮栀被调进了高一（3）班。她抱着书包站在新位置——第三排中间。' },
       { who: 'narrator', text: '前座那个背影，白得晃眼的校服，她化成灰都认得。' },
@@ -40,14 +39,14 @@ window.addNodes({
       { who: 'heroine', text: '他、他连我的名字都……？' }
     ],
     choices: [
-      { text: '“昨天的事，还没好好谢你。”', target: 'c2_n03', effects: [{ stat: 'affection', delta: 3 }] },
-      { text: '别开话题，聊座位和值日安排', target: 'c2_n03', effects: [{ stat: 'courage', delta: 2 }] }
+      { text: '别开话题，聊座位和值日安排', target: 'c2_n03', effects: [{ stat: 'courage', delta: 2 }] },
+      { text: '“昨天的事，还没好好谢你。”', target: 'c2_n03', effects: [{ stat: 'affection', delta: 3 }] }
     ]
   },
 
   /* 58-晨读对视(CP3) */
   c2_n03: {
-    id: 'c2_n03', chapterId: 'ch02', bg: 'assets/img/58.webp',
+    id: 'c2_n03', chapterId: 'ch02', voiceOnLine: [{ line: 2, file: 'r4-c2_n03-L2', trialOnly: true }], bg: 'assets/img/58.webp',
     amb: 'classroom', heart: true, bell: true,
     lines: [
       { who: 'narrator', text: '晨读铃响，教室里一片读书声。阮栀背课文背到一半，余光忽然僵住——' },
@@ -56,14 +55,14 @@ window.addNodes({
     ],
     choices: [
       { text: '猛地低头，耳朵发烫', target: 'c2_n04', effects: [{ stat: 'affection', delta: 2 }] },
-      { text: '不服输地瞪回去三秒', target: 'c2_n04', effects: [{ stat: 'courage', delta: 3 }, { stat: 'affection', delta: 2 }] },
       {
         text: '……就这样看着他，数到三',
         target: 'c2_n04',
         requirements: [{ stat: 'courage', op: '>=', value: 25 }],
         unavailableText: '需要 勇气值 ≥ 25（多攒些勇气再来硬气）',
         effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 4 }, { flag: 'stared_back', value: true }]
-      }
+      },
+      { text: '不服输地瞪回去三秒', target: 'c2_n04', effects: [{ stat: 'courage', delta: 3 }, { stat: 'affection', delta: 2 }] }
     ]
   },
 
@@ -110,7 +109,6 @@ window.addNodes({
       { who: 'narrator', text: '今天下午的化学课，前座轻轻敲了两下她的桌角。一张对折的纸条递过来。' }
     ],
     choices: [
-      { text: '回借他笔记：“上次你说借我抄的。”', target: 'c2_n07', effects: [{ stat: 'affection', delta: 2 }] },
       { text: '回礼：把新买的笔借他一支', target: 'c2_n07', effects: [{ stat: 'affection', delta: 3 }] },
       {
         text: '在纸条角落，画一朵小小的火烧云',
@@ -118,7 +116,8 @@ window.addNodes({
         requirements: [{ stat: 'courage', op: '>=', value: 30 }],
         unavailableText: '需要 勇气值 ≥ 30（画之前的手抖得不听使唤）',
         effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 4 }, { flag: 'note_drawn', value: true }]
-      }
+      },
+      { text: '回借他笔记：“上次你说借我抄的。”', target: 'c2_n07', effects: [{ stat: 'affection', delta: 2 }] }
     ]
   },
 
@@ -144,12 +143,12 @@ window.addNodes({
       { who: 'narrator', text: '奶茶店的音乐忽然变得很吵，震得她耳朵嗡嗡响。' }
     ],
     choices: [
+      { text: '假装喝奶茶，把问题含混过去', target: 'c2_n09', effects: [{ stat: 'bestie', delta: 3 }] },
       { text: '（深吸一口气）“……嗯。”', target: 'c2_n09',
         effects: [{ stat: 'courage', delta: 8 }, { stat: 'bestie', delta: 6 }, { flag: 'admitted', value: true }],
         timer: { sec: 15, timeoutTarget: 'c2_n08t', effects: [{ stat: 'bestie', delta: 4 }, { stat: 'courage', delta: -3 }, { flag: 'ch2_timed_miss', value: true }] } },
       { text: '“没有啊！就是同桌……啊不，前桌关系好。”', target: 'c2_n09',
-        effects: [{ stat: 'bestie', delta: 2 }, { stat: 'courage', delta: -2 }, { flag: 'denied', value: true }] },
-      { text: '假装喝奶茶，把问题含混过去', target: 'c2_n09', effects: [{ stat: 'bestie', delta: 3 }] }
+        effects: [{ stat: 'bestie', delta: 2 }, { stat: 'courage', delta: -2 }, { flag: 'denied', value: true }] }
     ]
   },
   c2_n08t: {
@@ -182,16 +181,15 @@ window.addNodes({
   /* 15-体育课(CP8 分组) */
   c2_n10: {
     id: 'c2_n10', chapterId: 'ch02', bg: 'assets/img/15.webp',
-    sprites: [{ who: 'bestie', img: 'assets/img/cut/41.png', pos: 'left' }],
     lines: [
       { who: 'narrator', text: '体育课。老师宣布自由活动，但打篮球的要凑队，让大家自由分组。' },
       { who: 'narrator', text: '裴洲那边已经站了四个人，差一个。他朝阮栀扬了扬下巴：“来不来？凑角。”' },
       { who: 'bestie', text: '“喂喂，我这边也缺人——”苏糖在另一边招手。' }
     ],
     choices: [
-      { text: '走进裴洲的队（哪怕只是凑角）', target: 'c2_n11', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 3 }] },
       { text: '跟苏糖一队，姐妹要紧', target: 'c2_n11', effects: [{ stat: 'bestie', delta: 4 }] },
-      { text: '站中间不动，被随机分进了混合队', target: 'c2_n11', effects: [{ stat: 'courage', delta: 2 }, { flag: 'random_group', value: true }] }
+      { text: '站中间不动，被随机分进了混合队', target: 'c2_n11', effects: [{ stat: 'courage', delta: 2 }, { flag: 'random_group', value: true }] },
+      { text: '走进裴洲的队（哪怕只是凑角）', target: 'c2_n11', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 3 }] }
     ]
   },
 
@@ -205,9 +203,9 @@ window.addNodes({
       { who: 'heroine', text: '看我干嘛！我、我文静不代表我哑巴啊……' }
     ],
     choices: [
+      { text: '低头装写字，祈祷别点到自己', target: 'c2_n12', effects: [{ stat: 'courage', delta: -1 }] },
       { text: '硬着头皮发言：“接力怎么样？人多，人人都能上。”', target: 'c2_n12', effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 2 }, { flag: 'proposed_relay', value: true }] },
-      { text: '把发言权推给苏糖，自己在下面点头', target: 'c2_n12', effects: [{ stat: 'bestie', delta: 3 }] },
-      { text: '低头装写字，祈祷别点到自己', target: 'c2_n12', effects: [{ stat: 'courage', delta: -1 }] }
+      { text: '把发言权推给苏糖，自己在下面点头', target: 'c2_n12', effects: [{ stat: 'bestie', delta: 3 }] }
     ]
   },
 
@@ -251,9 +249,10 @@ window.addNodes({
       { who: 'bestie', text: '“看什么呢看什么呢。”苏糖顺着她的视线回头，了然地“哦——”了一声。' }
     ],
     choices: [
-      { text: '排到他身后，小声说：“要、要一份糖醋排骨吗？我帮你打。”', target: 'c2_n15', effects: [{ stat: 'affection', delta: 4 }, { stat: 'courage', delta: 3 }] },
       { text: '和苏糖远远等着，让他自己排', target: 'c2_n15', effects: [{ stat: 'bestie', delta: 2 }] },
-      { text: '多打了一份，假装不经意塞给他', target: 'c2_n15', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 2 }, { flag: 'extra_tray', value: true }] }
+      { text: '多打了一份，假装不经意塞给他', target: 'c2_n15', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 2 }, { flag: 'extra_tray', value: true }] },
+      { text: '排到他身后，小声说：“要、要一份糖醋排骨吗？我帮你打。”', target: 'c2_n15', effects: [{ stat: 'affection', delta: 4 }, { stat: 'courage', delta: 3 }] },
+      { text: '把自己那份糖醋排骨夹给他：“我不太饿。”（其实肚子叫了一声）', target: 'c2_n14_induced', effects: [{ stat: 'affection', delta: -2 }, { stat: 'bestie', delta: 1 }], decoy: true }
     ]
   },
 
@@ -267,21 +266,20 @@ window.addNodes({
     ],
     choices: [
       { text: '和他边走边聊笔记，走到岔路才道别', target: 'c2_n16', effects: [{ stat: 'affection', delta: 4 }, { stat: 'courage', delta: 2 }] },
-      { text: '在岔路口乖乖道别，目送他走', target: 'c2_n16', effects: [{ stat: 'affection', delta: 1 }] },
       {
         text: '鼓起勇气：“下周那家新奶茶店……一起去？我请客。”',
         target: 'c2_n16',
         requirements: [{ stat: 'bestie', op: '>=', value: 20 }],
         unavailableText: '需要 闺蜜线 ≥ 20（苏糖的火力支援给你攒的底气）',
         effects: [{ stat: 'affection', delta: 5 }, { stat: 'bestie', delta: 4 }, { stat: 'courage', delta: 4 }, { flag: 'invited_ta', value: true }]
-      }
+      },
+      { text: '在岔路口乖乖道别，目送他走', target: 'c2_n16', effects: [{ stat: 'affection', delta: 1 }] }
     ]
   },
 
   /* 章末钩子(88-人物-男主微笑表情 作为人物卡立绘;Codex审#5) */
   c2_n16: {
-    id: 'c2_n16', chapterId: 'ch02', bg: '', type: 'chapterEnd',
-    sprites: [{ who: 'hero', img: 'assets/img/88.webp', pos: 'center' }],
+    id: 'c2_n16', chapterId: 'ch02', bg: 'assets/img/88.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '晚上，阮栀打开书包整理明天要交的作业。' },
       { who: 'narrator', text: '一张不属于她的草稿纸从笔记本里滑了出来——上面画着半朵火烧云，笔触很生疏，像是照着什么东西描的。' },
@@ -291,5 +289,14 @@ window.addNodes({
     hookText: '半朵火烧云，两个很小的字。而下周就是运动会——听说，裴洲一口气报了三项。',
     next: 'c3_n01',
     nextLabel: '进入第三章 · 运动会'
+  },
+
+  /* R4 诱导选项反应:c2_n14 */
+  c2_n14_induced: {
+    id: 'c2_n14_induced', chapterId: 'ch02', bg: 'assets/img/14.webp',
+    lines: [
+      { who: 'hero', text: '“你先吃。排队这么久打来的，别拿来哄我。”' }
+    ],
+    next: 'c2_n15'
   }
 });

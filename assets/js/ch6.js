@@ -37,9 +37,9 @@ window.addNodes({
       { who: 'heroine', text: '周六。别迟到。——好一个“她肯定喜欢”。' }
     ],
     choices: [
-      { text: '追上去问：“她是谁？盒子里是什么？”', target: 'c6_n03', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 2 }, { flag: 'confronted_early', value: true }] },
       { text: '不说话，回座位，把作业本重重放下', target: 'c6_n03', effects: [{ stat: 'courage', delta: -1 }, { flag: 'mis_silent', value: true }] },
-      { text: '鼻子有点酸。抬头笑了一下，装作没事', target: 'c6_n03', effects: [{ stat: 'affection', delta: 1 }, { flag: 'mis_smile', value: true }] }
+      { text: '鼻子有点酸。抬头笑了一下，装作没事', target: 'c6_n03', effects: [{ stat: 'affection', delta: 1 }, { flag: 'mis_smile', value: true }] },
+      { text: '追上去问：“她是谁？盒子里是什么？”', target: 'c6_n03', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 2 }, { flag: 'confronted_early', value: true }] }
     ]
   },
 
@@ -53,9 +53,9 @@ window.addNodes({
       { who: 'heroine', text: '也许……本来就该是我多想。谁让他主动找过我呢。' }
     ],
     choices: [
+      { text: '翻到他三个月前借笔记那天的聊天记录，看了很久', target: 'c6_n04', effects: [{ stat: 'affection', delta: 3 }] },
       { text: '打字：“周六你有事吗？”（删掉）（又打上）（又删掉）', target: 'c6_n04', effects: [{ stat: 'courage', delta: 3 }, { flag: 'typed_but_not_sent', value: true }] },
-      { text: '锁屏，把脸埋进臂弯——等他来找自己', target: 'c6_n04', effects: [{ stat: 'courage', delta: -2 }, { flag: 'mis_wait_him', value: true }] },
-      { text: '翻到他三个月前借笔记那天的聊天记录，看了很久', target: 'c6_n04', effects: [{ stat: 'affection', delta: 3 }] }
+      { text: '锁屏，把脸埋进臂弯——等他来找自己', target: 'c6_n04', effects: [{ stat: 'courage', delta: -2 }, { flag: 'mis_wait_him', value: true }] }
     ]
   },
 
@@ -87,11 +87,11 @@ window.addNodes({
       { who: 'heroine', text: '他追出来了。可是——可是我现在，好难看。' }
     ],
     choices: [
+      { text: '别过脸：“没有淋到。……你也有事？”', target: 'c6_n06', effects: [{ stat: 'courage', delta: 1 }, { flag: 'mis_denied', value: true }] },
+      { text: '抹一把脸，强笑：“我没事呀，长大就淋点雨，没事的。”', target: 'c6_n06', effects: [{ stat: 'affection', delta: 2 }, { flag: 'mis_smile_rain', value: true }] },
       { text: '转过身，让雨水和眼泪一起：“我就是难过。”', target: 'c6_n06',
         effects: [{ stat: 'courage', delta: 8 }, { stat: 'affection', delta: 5 }, { flag: 'open_cried', value: true }],
-        timer: { sec: 12, timeoutTarget: 'c6_n05t', effects: [{ stat: 'courage', delta: -4 }, { flag: 'ch6_timed_miss', value: true }, { flag: 'mis_understood_deep', value: true }] } },
-      { text: '别过脸：“没有淋到。……你也有事？”', target: 'c6_n06', effects: [{ stat: 'courage', delta: 1 }, { flag: 'mis_denied', value: true }] },
-      { text: '抹一把脸，强笑：“我没事呀，长大就淋点雨，没事的。”', target: 'c6_n06', effects: [{ stat: 'affection', delta: 2 }, { flag: 'mis_smile_rain', value: true }] }
+        timer: { sec: 12, timeoutTarget: 'c6_n05t', effects: [{ stat: 'courage', delta: -4 }, { flag: 'ch6_timed_miss', value: true }, { flag: 'mis_understood_deep', value: true }] } }
     ]
   },
   c6_n05t: {
@@ -115,9 +115,10 @@ window.addNodes({
       { who: 'sidechar', text: '“他怂了三个月了，你又不是不知道。这小子，嘴比错题本还硬。”' }
     ],
     choices: [
+      { text: '“表妹？……真的只是表妹？”（还想再确认）', target: 'c6_n07', effects: [{ stat: 'affection', delta: 2 }, { stat: 'sidechar', delta: 3 }, { flag: 'truth_learned', value: true }] },
       { text: '“……那他自己怎么不说！”（又气又酸）', target: 'c6_n07', effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 3 }, { flag: 'truth_learned', value: true }] },
       { text: '安静地听完，小声道：“……谢谢你，顾野。”', target: 'c6_n07', effects: [{ stat: 'sidechar', delta: 5 }, { flag: 'truth_learned', value: true }] },
-      { text: '“表妹？……真的只是表妹？”（还想再确认）', target: 'c6_n07', effects: [{ stat: 'affection', delta: 2 }, { stat: 'sidechar', delta: 3 }, { flag: 'truth_learned', value: true }] }
+      { text: '“我知道了。你替他解释也没用。”（把气话留给顾野）', target: 'c6_n06_induced', effects: [{ stat: 'sidechar', delta: -2 }, { stat: 'courage', delta: -1 }], decoy: true }
     ]
   },
 
@@ -156,7 +157,6 @@ window.addNodes({
       { who: 'narrator', text: '纸条角上画着半朵火烧云。和草稿纸上那半朵，是同一支笔描的。' }
     ],
     choices: [
-      { text: '（“对不起。我不该不问就自己憋着。”（先道歉）', target: 'c6_n09', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }, { flag: 'reconciled_fast', value: true }] },
       {
         text: '“所以——你怂了三个月？那这半朵云，赔我。”（早对质过的俏皮账）',
         target: 'c6_n09',
@@ -164,14 +164,14 @@ window.addNodes({
         unavailableText: '需要走廊撞见时当场对质过（误会埋得太深，此刻还俏皮不起来）',
         effects: [{ stat: 'courage', delta: 7 }, { stat: 'affection', delta: 6 }, { flag: 'reconciled_fast', value: true }, { flag: 'playful_reconcile', value: true }]
       },
-      { text: '“……嗯。周六。”（声音还很轻，但没有躲他的眼睛）', target: 'c6_n09', effects: [{ stat: 'affection', delta: 3 }, { flag: 'reconciled_slow', value: true }] }
+      { text: '“……嗯。周六。”（声音还很轻，但没有躲他的眼睛）', target: 'c6_n09', effects: [{ stat: 'affection', delta: 3 }, { flag: 'reconciled_slow', value: true }] },
+      { text: '（“对不起。我不该不问就自己憋着。”（先道歉）', target: 'c6_n09', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }, { flag: 'reconciled_fast', value: true }] }
     ]
   },
 
   /* 章末钩子(88-人物-男主微笑表情 人物卡) */
   c6_n09: {
-    id: 'c6_n09', chapterId: 'ch06', bg: '', type: 'chapterEnd',
-    sprites: [{ who: 'hero', img: 'assets/img/88.webp', pos: 'center' }],
+    id: 'c6_n09', chapterId: 'ch06', bg: 'assets/img/88.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '周六，文化街。表妹、顾野、还有他——四个人挤在一堆材料中间，笑得像一家人。' },
       { who: 'narrator', text: '回程的地铁上，他递给她一枚新的小挂坠扣：同款火烧云，配好的新环。' },
@@ -180,5 +180,14 @@ window.addNodes({
     hookText: '写告白信、镜子前的练习、星空下的天台——第七章《告白季前夜》',
     next: 'c7_n01',
     nextLabel: '进入第七章 · 告白季前夜'
+  },
+
+  /* R4 诱导选项反应:c6_n06 */
+  c6_n06_induced: {
+    id: 'c6_n06_induced', chapterId: 'ch06', bg: 'assets/img/73.webp',
+    lines: [
+      { who: 'sidechar', text: '顾野把冰棍放低：“行，那你至少当面问他一次。”' }
+    ],
+    next: 'c6_n07'
   }
 });

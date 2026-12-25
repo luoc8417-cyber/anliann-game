@@ -27,33 +27,31 @@ window.addNodes({
 
   /* 42-立绘-男主朋友(人物卡:顾野)(CP2 配角线推进) */
   c5_x1: {
-    id: 'c5_x1', chapterId: 'ch05', bg: '', type: 'card',
-    sprites: [{ who: 'sidechar', img: 'assets/img/cut/42.png', pos: 'left' }],
+    id: 'c5_x1', chapterId: 'ch05', bg: 'assets/img/42.webp', type: 'card',
     lines: [
       { who: 'narrator', text: '刚填完报名表，一个吊儿郎当的声音从头顶插进来。' },
       { who: 'sidechar', text: '“哟，挂坠女孩。”顾野不知什么时候堵在摊桌旁，手里转着文化节筹备委的工牌，“我是筹备委的顾野。新来的，有没有兴趣被我也收进筹备委？”' },
       { who: 'sidechar', text: '“放心，工资没有，奶茶管够。——对了，裴洲让我们盯着点新生，别让人把文化节搞砸了。”' }
     ],
     choices: [
-      { text: '“被你收进筹备委的，都是什么人才啊？”', target: 'c5_x2', effects: [{ stat: 'sidechar', delta: 5 }, { stat: 'courage', delta: 2 }] },
       { text: '红着脸把报名表收回来：“我、我已经报了别的……”', target: 'c5_x2', effects: [{ stat: 'sidechar', delta: 2 }] },
-      { text: '反将一军：“盯他？那你可得先盯住你自己。”', target: 'c5_x2', effects: [{ stat: 'sidechar', delta: 4 }, { stat: 'courage', delta: 3 }] }
+      { text: '反将一军：“盯他？那你可得先盯住你自己。”', target: 'c5_x2', effects: [{ stat: 'sidechar', delta: 4 }, { stat: 'courage', delta: 3 }] },
+      { text: '“被你收进筹备委的，都是什么人才啊？”', target: 'c5_x2', effects: [{ stat: 'sidechar', delta: 5 }, { stat: 'courage', delta: 2 }] }
     ]
   },
 
   /* 41-立绘-闺蜜(人物卡:苏糖)(CP3) */
   c5_x2: {
-    id: 'c5_x2', chapterId: 'ch05', bg: '', type: 'card',
-    sprites: [{ who: 'bestie', img: 'assets/img/cut/41.png', pos: 'left' }],
+    id: 'c5_x2', chapterId: 'ch05', bg: 'assets/img/41.webp', type: 'card',
     lines: [
       { who: 'narrator', text: '顾野吹了声口哨走远了。苏糖从旁边冒出来，胳膊肘捅了捅她。' },
       { who: 'bestie', text: '“挂坠女孩？他叫我这么叫你的。十年了，没人这么叫过你。”' },
-      { who: 'bestie', text: '“说说呗，你跟裴洲，到底怎么回事。从奶茶店那次开始，你小子——不对，你丫头，耳朵就没白过。”' }
+      { who: 'bestie', text: '“说说呗，你跟裴洲，到底怎么回事。从奶茶店那次开始，你丫头，耳朵就没白过。”' }
     ],
     choices: [
+      { text: '坦白局：“我要是说出来，你嫌我没出息怎么办。”', target: 'c5_n02', effects: [{ stat: 'bestie', delta: 6 }, { flag: 'told_bestie_all', value: true }] },
       { text: '“就……借个笔记、补个习。真的。”（眼神乱飘）', target: 'c5_n02', effects: [{ stat: 'bestie', delta: 3 }] },
-      { text: '“……文化节结束前，别问。”（害羞式反击）', target: 'c5_n02', effects: [{ stat: 'bestie', delta: 4 }, { stat: 'courage', delta: 2 }] },
-      { text: '坦白局：“我要是说出来，你嫌我没出息怎么办。”', target: 'c5_n02', effects: [{ stat: 'bestie', delta: 6 }, { flag: 'told_bestie_all', value: true }] }
+      { text: '“……文化节结束前，别问。”（害羞式反击）', target: 'c5_n02', effects: [{ stat: 'bestie', delta: 4 }, { stat: 'courage', delta: 2 }] }
     ]
   },
 
@@ -107,21 +105,21 @@ window.addNodes({
       { who: 'hero', text: '“别紧张。”他压着嗓子入戏前，忽然小声说，“这次换我把台词先忘给你看。”' }
     ],
     choices: [
+      { text: '认真排：一个走位一个走位抠到导演点头', target: 'c5_a3', effects: [{ stat: 'courage', delta: 5 }, { flag: 'drama_diligent', value: true }] },
       { text: '入戏：把挂坠（道具）递过去，指尖“不小心”碰到', target: 'c5_a3', effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }] },
-      { text: '出戏：小声说“你刚才加词了”，耳尖发红', target: 'c5_a3', effects: [{ stat: 'affection', delta: 4 }] },
-      { text: '认真排：一个走位一个走位抠到导演点头', target: 'c5_a3', effects: [{ stat: 'courage', delta: 5 }, { flag: 'drama_diligent', value: true }] }
+      { text: '出戏：小声说“你刚才加词了”，耳尖发红', target: 'c5_a3', effects: [{ stat: 'affection', delta: 4 }] }
     ]
   },
 
   /* 68-文化节试服装(CP7;43立绘女主文化节服装) */
   c5_a3: {
-    id: 'c5_a3', chapterId: 'ch05', bg: 'assets/img/68.webp',
-    voice: 'voice-ch5-1',
+    id: 'c5_a3', chapterId: 'ch05', voiceOnLine: [{ line: 4, file: 'voice-ch5-1' }], bg: 'assets/img/68.webp',
     lines: [
       { who: 'narrator', text: '试服装日。阮栀换上剧组的戏服——月白色的裙裾，袖口绣着一小片火烧云。' },
       { who: 'narrator', text: '试衣帘拉开的那一刻，连导演都愣了一下：“……就这套。不用换了。”' },
       { who: 'narrator', text: '休息室门外，有人在轻轻拍手。裴洲，穿着他的男款戏服，蓝白配黑，站得笔直。' },
-      { who: 'hero', text: '“嗯。”他看了她两秒，移开视线，“云穿在身上了。”' }
+      { who: 'hero', text: '“嗯。”他看了她两秒，移开视线，“云穿在身上了。”' },
+      { who: 'heroine', text: '文化节那天……你会来看我表演吗？我……我等你。' }
     ],
     choices: [
       { text: '“什么云。……像吗？”转了个圈', target: 'c5_a4', effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }] },
@@ -139,15 +137,15 @@ window.addNodes({
       { who: 'bestie', text: '“阮栀！”（苏糖在侧幕比了个口型：你可以的。）' }
     ],
     choices: [
-      { text: '摸出书包里的挂坠，捏住，深呼吸上台', target: 'c5_a5', effects: [{ stat: 'courage', delta: 8 }, { flag: 'pendant_talisman', value: true }] },
       { text: '拉着裴洲的袖子：“陪我走一遍开场。”', target: 'c5_a5', effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 4 }] },
-      { text: '闭眼，在心里把火烧云的颜色数了一遍', target: 'c5_a5', effects: [{ stat: 'courage', delta: 5 }] }
+      { text: '闭眼，在心里把火烧云的颜色数了一遍', target: 'c5_a5', effects: [{ stat: 'courage', delta: 5 }] },
+      { text: '摸出书包里的挂坠，捏住，深呼吸上台', target: 'c5_a5', effects: [{ stat: 'courage', delta: 8 }, { flag: 'pendant_talisman', value: true }] }
     ]
   },
 
   /* 70-舞台表演(CP9) */
   c5_a5: {
-    id: 'c5_a5', chapterId: 'ch05', bg: 'assets/img/70.webp',
+    id: 'c5_a5', chapterId: 'ch05', voiceOnLine: [{ line: 3, file: 'r4-c5_a5-L3', trialOnly: true }], bg: 'assets/img/70.webp',
     cheer: true,
     lines: [
       { who: 'narrator', text: '幕布拉开。灯光落下来的一瞬间，世界只剩舞台和她。' },
@@ -156,9 +154,9 @@ window.addNodes({
       { who: 'hero', text: '“举灯举得挺称职。”他顿了顿，“——女三号，说出的台词比主角还亮。”' }
     ],
     choices: [
+      { text: '鞠躬，喘着气笑：“谢幕词还没背呢，帮我补一句？”', target: 'c5_z1', effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 3 }] },
       { text: '“因为那七句，我背了一百遍。”（眼睛发亮）', target: 'c5_z1', effects: [{ stat: 'affection', delta: 4 }, { stat: 'courage', delta: 3 }] },
-      { text: '“你递挂坠那下，比我排练的十次都自然。”（回敬他）', target: 'c5_z1', effects: [{ stat: 'affection', delta: 5 }] },
-      { text: '鞠躬，喘着气笑：“谢幕词还没背呢，帮我补一句？”', target: 'c5_z1', effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 3 }] }
+      { text: '“你递挂坠那下，比我排练的十次都自然。”（回敬他）', target: 'c5_z1', effects: [{ stat: 'affection', delta: 5 }] }
     ]
   },
 
@@ -170,8 +168,8 @@ window.addNodes({
       { who: 'narrator', text: '筹备委第一次例会。顾野把摊位图拍在桌上：“文化街，三号位，奶茶铺隔壁。阮栀，你负责——”' }
     ],
     choices: [
-      { text: '“负责什么？”（抢答）', target: 'c5_b2', effects: [{ stat: 'courage', delta: 4 }, { stat: 'sidechar', delta: 3 }] },
-      { text: '埋头记笔记，把摊位图折好收进书包', target: 'c5_b2', effects: [{ stat: 'bestie', delta: 2 }, { flag: 'committee_diligent', value: true }] }
+      { text: '埋头记笔记，把摊位图折好收进书包', target: 'c5_b2', effects: [{ stat: 'bestie', delta: 2 }, { flag: 'committee_diligent', value: true }] },
+      { text: '“负责什么？”（抢答）', target: 'c5_b2', effects: [{ stat: 'courage', delta: 4 }, { stat: 'sidechar', delta: 3 }] }
     ]
   },
 
@@ -184,25 +182,24 @@ window.addNodes({
       { who: 'narrator', text: '忙到傍晚，摊位的账忽然对不上了——少了五十块。' }
     ],
     choices: [
-      { text: '硬着头皮自查账目，逐笔核对', target: 'c5_b3', effects: [{ stat: 'courage', delta: 5 }, { flag: 'ledger_fix', value: true }] },
       { text: '找顾野帮忙： “筹备委的账房，靠你了。”', target: 'c5_b3', effects: [{ stat: 'sidechar', delta: 5 }, { flag: 'ledger_guye', value: true }] },
-      { text: '急得打转，苏糖拍拍她：“先吃饭，吃完再说。”', target: 'c5_b3', effects: [{ stat: 'bestie', delta: 4 }] }
+      { text: '急得打转，苏糖拍拍她：“先吃饭，吃完再说。”', target: 'c5_b3', effects: [{ stat: 'bestie', delta: 4 }] },
+      { text: '硬着头皮自查账目，逐笔核对', target: 'c5_b3', effects: [{ stat: 'courage', delta: 5 }, { flag: 'ledger_fix', value: true }] }
     ]
   },
 
   /* 42-立绘-男主朋友(人物卡:顾野·深夜)(CP7 配角线推进) */
   c5_b3: {
-    id: 'c5_b3', chapterId: 'ch05', bg: '', type: 'card',
-    sprites: [{ who: 'sidechar', img: 'assets/img/cut/42.png', pos: 'left' }],
+    id: 'c5_b3', chapterId: 'ch05', bg: 'assets/img/42.webp', type: 'card',
     lines: [
       { who: 'narrator', text: '文化节收尾的夜晚，筹备委清场。顾野拎着一袋关东煮路过，扔给她两串。' },
       { who: 'sidechar', text: '“账对上了？行啊你。”他靠在栏杆上，“说起来，裴洲初中丢挂坠那事，只有我知道全貌。他那时也——算了，不剧透。”' },
       { who: 'sidechar', text: '“等你集齐了线索再问他本人吧。少年嘛，嘴硬心软，跟你一样。”' }
     ],
     choices: [
+      { text: '认真道谢： “关东煮，还有线索。”（记下了“集齐线索”四个字）', target: 'c5_z1', effects: [{ stat: 'sidechar', delta: 3 }, { flag: 'clue_collector', value: true }] },
       { text: '“全貌？什么全貌？现在就讲！”', target: 'c5_z1', effects: [{ stat: 'sidechar', delta: 5 }, { flag: 'guye_hint', value: true }] },
-      { text: '“……他嘴硬心软？我看是你嘴硬。”（笑）', target: 'c5_z1', effects: [{ stat: 'sidechar', delta: 4 }, { stat: 'courage', delta: 2 }] },
-      { text: '认真道谢： “关东煮，还有线索。”（记下了“集齐线索”四个字）', target: 'c5_z1', effects: [{ stat: 'sidechar', delta: 3 }, { flag: 'clue_collector', value: true }] }
+      { text: '“……他嘴硬心软？我看是你嘴硬。”（笑）', target: 'c5_z1', effects: [{ stat: 'sidechar', delta: 4 }, { stat: 'courage', delta: 2 }] }
     ]
   },
 
@@ -217,14 +214,14 @@ window.addNodes({
     choices: [
       { text: '“……那，以后欠我的，都这么抵？”（接住奶茶）', target: 'c5_z2', effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }] },
       { text: '一起看烟火，没说话——但两个人的影子挨得很近', target: 'c5_z2', effects: [{ stat: 'affection', delta: 4 }] },
-      { text: '“烟火大会，缺一颗冉冉升起的新星吗？”（苏糖在旁边起哄）', target: 'c5_z2', effects: [{ stat: 'bestie', delta: 3 }, { stat: 'affection', delta: 3 }] }
+      { text: '“烟火大会，缺一颗冉冉升起的新星吗？”（苏糖在旁边起哄）', target: 'c5_z2', effects: [{ stat: 'bestie', delta: 3 }, { stat: 'affection', delta: 3 }] },
+      { text: '把奶茶推回去：“这杯算公账，我不收。”（把他的心意也当成账目）', target: 'c5_z1_induced', effects: [{ stat: 'affection', delta: -2 }, { stat: 'courage', delta: 1 }], decoy: true }
     ]
   },
 
   /* 章末钩子(87-人物-女主害羞表情 人物卡) */
   c5_z2: {
-    id: 'c5_z2', chapterId: 'ch05', bg: '', type: 'chapterEnd',
-    sprites: [{ who: 'heroine', img: 'assets/img/87.webp', pos: 'center' }],
+    id: 'c5_z2', chapterId: 'ch05', bg: 'assets/img/87.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '文化节结束后的周一，走廊里贴出了新的值日表和活动安排。' },
       { who: 'narrator', text: '阮栀的手机震了一下。是苏糖发来的消息，只有一个字：“看。”' },
@@ -233,5 +230,14 @@ window.addNodes({
     hookText: '走廊擦肩、没回的消息、独自回家的路——第六章《误会与冷战》',
     next: 'c6_n01',
     nextLabel: '进入第六章 · 误会与冷战'
+  },
+
+  /* R4 诱导选项反应:c5_z1 */
+  c5_z1_induced: {
+    id: 'c5_z1_induced', chapterId: 'ch05', bg: 'assets/img/27.webp',
+    lines: [
+      { who: 'hero', text: '“账目我已经对过了。这杯，是我自己想请你的。”' }
+    ],
+    next: 'c5_z2'
   }
 });

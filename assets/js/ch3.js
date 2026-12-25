@@ -36,10 +36,10 @@ window.addNodes({
       { who: 'narrator', text: '人群里，裴洲被几个男生簇拥着——他明天有单项，听说是年级第一的种子。' }
     ],
     choices: [
-      { text: '报【跳远】——靠自己跳一次', target: 'c3_rj1', effects: [{ stat: 'courage', delta: 6 }, { flag: 'signed_jump', value: true }] },
       { text: '报【4×100接力】——和全班一起冲', target: 'c3_rr1', effects: [{ stat: 'courage', delta: 4 }, { flag: 'signed_relay', value: true }] },
       { text: '报【啦啦队】——在看台上喊到嗓子哑', target: 'c3_rc1', effects: [{ stat: 'bestie', delta: 4 }, { flag: 'signed_cheer', value: true }] },
-      { text: '报【后勤组】——递水、拿毛巾、管药品箱', target: 'c3_rs1', effects: [{ stat: 'courage', delta: 2 }, { stat: 'bestie', delta: 2 }, { flag: 'signed_support', value: true }] }
+      { text: '报【后勤组】——递水、拿毛巾、管药品箱', target: 'c3_rs1', effects: [{ stat: 'courage', delta: 2 }, { stat: 'bestie', delta: 2 }, { flag: 'signed_support', value: true }] },
+      { text: '报【跳远】——靠自己跳一次', target: 'c3_rj1', effects: [{ stat: 'courage', delta: 6 }, { flag: 'signed_jump', value: true }] }
     ]
   },
 
@@ -52,8 +52,8 @@ window.addNodes({
       { who: 'narrator', text: '前两跳都不理想。第三跳之前，广播念到了名字：高一（2）班，阮栀。' }
     ],
     choices: [
-      { text: '深呼吸，拼全力跳出去', target: 'c3_rj2', effects: [{ stat: 'courage', delta: 6 }, { flag: 'jumped_hard', value: true }] },
-      { text: '稳住动作，安全完成就好', target: 'c3_rj2', effects: [{ stat: 'courage', delta: 1 }] }
+      { text: '稳住动作，安全完成就好', target: 'c3_rj2', effects: [{ stat: 'courage', delta: 1 }] },
+      { text: '深呼吸，拼全力跳出去', target: 'c3_rj2', effects: [{ stat: 'courage', delta: 6 }, { flag: 'jumped_hard', value: true }] }
     ]
   },
   c3_rj2: {
@@ -77,8 +77,8 @@ window.addNodes({
       { who: 'narrator', text: '交接棒练习反反复复，她的手心全是汗。裴洲在隔壁道次练他的单项，休息时朝这边看了一眼。' }
     ],
     choices: [
-      { text: '加练： “再来十次，练到不掉棒为止。”', target: 'c3_rr2', effects: [{ stat: 'courage', delta: 5 }] },
-      { text: '跟隔壁道的人搭话： “你们道次风大，顺风吧？”', target: 'c3_rr2', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 2 }] }
+      { text: '跟隔壁道的人搭话： “你们道次风大，顺风吧？”', target: 'c3_rr2', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 2 }] },
+      { text: '加练： “再来十次，练到不掉棒为止。”', target: 'c3_rr2', effects: [{ stat: 'courage', delta: 5 }] }
     ]
   },
   c3_rr2: {
@@ -112,8 +112,8 @@ window.addNodes({
       { who: 'narrator', text: '第一轮预赛开始，看台上加油声震天。阮栀捏着铃铛，心跳比铃铛还快。' }
     ],
     choices: [
-      { text: '放开嗓子，领喊“二年二班，一马当先！”', target: 'c3_rc2', effects: [{ stat: 'courage', delta: 5 }, { stat: 'bestie', delta: 3 }] },
-      { text: '小声摇铃铛，给自己人加油', target: 'c3_rc2', effects: [{ stat: 'bestie', delta: 2 }] }
+      { text: '小声摇铃铛，给自己人加油', target: 'c3_rc2', effects: [{ stat: 'bestie', delta: 2 }] },
+      { text: '放开嗓子，领喊“二年二班，一马当先！”', target: 'c3_rc2', effects: [{ stat: 'courage', delta: 5 }, { stat: 'bestie', delta: 3 }] }
     ]
   },
   c3_rc2: {
@@ -137,8 +137,8 @@ window.addNodes({
       { who: 'narrator', text: '第一场比赛结束，运动员们涌向后勤桌。递水还是递毛巾，先给谁，是个大学问。' }
     ],
     choices: [
-      { text: '先把水递给裴洲那桌', target: 'c3_rs2', effects: [{ stat: 'affection', delta: 4 }] },
-      { text: '先给累着的苏糖递毛巾', target: 'c3_rs2', effects: [{ stat: 'bestie', delta: 4 }] }
+      { text: '先给累着的苏糖递毛巾', target: 'c3_rs2', effects: [{ stat: 'bestie', delta: 4 }] },
+      { text: '先把水递给裴洲那桌', target: 'c3_rs2', effects: [{ stat: 'affection', delta: 4 }] }
     ]
   },
   c3_rs2: {
@@ -155,7 +155,7 @@ window.addNodes({
 
   /* 63-受伤贴创可贴(CP4 限时10秒) */
   c3_n06: {
-    id: 'c3_n06', chapterId: 'ch03', bg: 'assets/img/63.webp',
+    id: 'c3_n06', chapterId: 'ch03', voiceOnLine: [{ line: 2, file: 'r4-c3_n06-L2', trialOnly: true }], bg: 'assets/img/63.webp',
     amb: 'playground', heart: true,
     lines: [
       { who: 'narrator', text: '下午，乱哄哄的检录处。阮栀帮同学搬垫子，膝盖磕在台阶棱上，擦破了一大块皮。' },
@@ -192,7 +192,6 @@ window.addNodes({
   c3_n07: {
     id: 'c3_n07', chapterId: 'ch03', bg: 'assets/img/19.webp',
     amb: 'playground',
-    sprites: [{ who: 'sidechar', img: 'assets/img/cut/42.png', pos: 'left' }],
     lines: [
       { who: 'narrator', text: '傍晚，看台上的人潮散了一半。阮栀蹲在台阶上数明天要还的毛巾。' },
       { who: 'narrator', text: '“哎。”一个陌生的男生拖着长音在她旁边坐下，笑得像只狐狸，' },
@@ -200,9 +199,10 @@ window.addNodes({
       { who: 'sidechar', text: '“他那个人，面冷。他国中丢过一枚很重要的挂坠，找了整整一个礼拜没找到。所以那天看见你在路边翻……啧。”' }
     ],
     choices: [
-      { text: '脸涨红：“你、你们男生都这么大声说话吗……”', target: 'c3_n08', effects: [{ stat: 'affection', delta: 2 }] },
+      { text: '小声问：“他……是个什么样的人？”', target: 'c3_n08', effects: [{ stat: 'sidechar', delta: 6 }, { flag: 'asked_about_him', value: true }] },
       { text: '反将一军：“知情者？知情什么？”', target: 'c3_n08', effects: [{ stat: 'courage', delta: 4 }, { stat: 'sidechar', delta: 3 }] },
-      { text: '小声问：“他……是个什么样的人？”', target: 'c3_n08', effects: [{ stat: 'sidechar', delta: 6 }, { flag: 'asked_about_him', value: true }] }
+      { text: '脸涨红：“你、你们男生都这么大声说话吗……”', target: 'c3_n08', effects: [{ stat: 'affection', delta: 2 }] },
+      { text: '“你替他把话说完吧。”（把顾野当成裴洲的传声筒）', target: 'c3_n07_induced', effects: [{ stat: 'sidechar', delta: -2 }, { stat: 'courage', delta: -1 }], decoy: true }
     ]
   },
 
@@ -210,15 +210,14 @@ window.addNodes({
   c3_n08: {
     id: 'c3_n08', chapterId: 'ch03', bg: 'assets/img/04.webp',
     amb: 'playground',
-    sprites: [{ who: 'hero', img: 'assets/img/cut/40.png', pos: 'right', dim: true }],
     lines: [
       { who: 'narrator', text: '运动会最后一天。检录、跑道、沙坑、看台，整个校园都在沸腾。' },
       { who: 'narrator', text: '裴洲的单项决赛安排在最后一场。他做热身的时候，远处的看台上，班级加油牌摇成一片。' }
     ],
     choices: [
+      { text: '鬼使神差往跑道边走了两步，站在裁判线附近', target: 'c3_n09', effects: [{ stat: 'affection', delta: 3 }, { flag: 'wandered', value: true }] },
       { text: '留在看台，把嗓子喊哑', target: 'c3_n09', effects: [{ stat: 'courage', delta: 3 }] },
-      { text: '溜去后勤桌陪苏糖，给她留半包饼干', target: 'c3_n09', effects: [{ stat: 'bestie', delta: 3 }] },
-      { text: '鬼使神差往跑道边走了两步，站在裁判线附近', target: 'c3_n09', effects: [{ stat: 'affection', delta: 3 }, { flag: 'wandered', value: true }] }
+      { text: '溜去后勤桌陪苏糖，给她留半包饼干', target: 'c3_n09', effects: [{ stat: 'bestie', delta: 3 }] }
     ]
   },
 
@@ -253,16 +252,15 @@ window.addNodes({
       { who: 'narrator', text: '她摸了摸书包里那枚换了新环扣的挂坠，又想起草稿纸角上那半朵生疏的云。' }
     ],
     choices: [
-      { text: '给苏糖发消息：明天奶茶店，我请', target: 'c3_n11', effects: [{ stat: 'bestie', delta: 4 }] },
+      { text: '对着晚霞发了一会儿呆，把想说的话都咽回去', target: 'c3_n11', effects: [{ stat: 'courage', delta: -1 }, { flag: 'swallowed_words', value: true }] },
       { text: '翻开手机，给“裴洲”发了一条：谢谢昨天的金牌，还有创可贴', target: 'c3_n11', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 3 }, { flag: 'sent_thanks', value: true }] },
-      { text: '对着晚霞发了一会儿呆，把想说的话都咽回去', target: 'c3_n11', effects: [{ stat: 'courage', delta: -1 }, { flag: 'swallowed_words', value: true }] }
+      { text: '给苏糖发消息：明天奶茶店，我请', target: 'c3_n11', effects: [{ stat: 'bestie', delta: 4 }] }
     ]
   },
 
   /* 章末钩子(37-立绘-女主校服 作为人物卡立绘;Codex审#5) */
   c3_n11: {
-    id: 'c3_n11', chapterId: 'ch03', bg: '', type: 'chapterEnd',
-    sprites: [{ who: 'heroine', img: 'assets/img/cut/37.png', pos: 'center' }],
+    id: 'c3_n11', chapterId: 'ch03', bg: 'assets/img/37.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '运动会散场后的第二天，期中考试成绩单下发了。' },
       { who: 'narrator', text: '阮栀盯着成绩单上自己的化学分数，离及格线，差一点点。' },
@@ -271,5 +269,14 @@ window.addNodes({
     hookText: '成绩单、补习、还有雨天的屋檐——',
     next: 'c4_n01',
     nextLabel: '进入第四章 · 期中与补习'
+  },
+
+  /* R4 诱导选项反应:c3_n07 */
+  c3_n07_induced: {
+    id: 'c3_n07_induced', chapterId: 'ch03', bg: 'assets/img/19.webp', amb: 'playground',
+    lines: [
+      { who: 'sidechar', text: '顾野把笑收了收：“这句还是该让他自己说。”' }
+    ],
+    next: 'c3_n08'
   }
 });

@@ -25,7 +25,7 @@ window.addNodes({
 
   /* 57-卧室书桌端详挂坠:链子松了(CP1) */
   c1_n02: {
-    id: 'c1_n02', chapterId: 'ch01', bg: 'assets/img/57.webp',
+    id: 'c1_n02', chapterId: 'ch01', voiceOnLine: [{ line: 2, file: 'r4-c1_n02-L2', trialOnly: true }], bg: 'assets/img/57.webp',
     lines: [
       { who: 'narrator', text: '当晚回到家，阮栀把挂坠从书包里拿出来，坐在书桌前，借着台灯端详。' },
       { who: 'narrator', text: '指尖碰到硬物的瞬间，心却沉了半拍。' },
@@ -33,8 +33,8 @@ window.addNodes({
       { who: 'heroine', text: '(要不要今晚就修?可这环扣裂得厉害，我手笨……)' }
     ],
     choices: [
-      { text: '现在就动手，把链子重新穿好', target: 'c1_n04', effects: [{ stat: 'courage', delta: 6 }] },
-      { text: '先收起来，明天再让妈妈帮忙修', target: 'c1_n04', effects: [{ stat: 'courage', delta: 2 }, { flag: 'fixed_later', value: true }] }
+      { text: '先收起来，明天再让妈妈帮忙修', target: 'c1_n04', effects: [{ stat: 'courage', delta: 2 }, { flag: 'fixed_later', value: true }] },
+      { text: '现在就动手，把链子重新穿好', target: 'c1_n04', effects: [{ stat: 'courage', delta: 6 }] }
     ]
   },
 
@@ -47,9 +47,9 @@ window.addNodes({
       { who: 'narrator', text: '路的尽头，一个穿蓝白校服的少年骑着自行车朝她过来。她低下头，不想被认出来。' }
     ],
     choices: [
-      { text: '继续找，不到天黑不放弃', target: 'c1_n06', effects: [{ stat: 'courage', delta: 4 }] },
       { text: '先去校门口的失物箱翻一遍', target: 'c1_n06', effects: [{ stat: 'bestie', delta: 2 }] },
-      { text: '把书包每个夹层再翻一遍', target: 'c1_n06', effects: [{ stat: 'courage', delta: 2 }, { flag: 'careful', value: true }] }
+      { text: '把书包每个夹层再翻一遍', target: 'c1_n06', effects: [{ stat: 'courage', delta: 2 }, { flag: 'careful', value: true }] },
+      { text: '继续找，不到天黑不放弃', target: 'c1_n06', effects: [{ stat: 'courage', delta: 4 }] }
     ]
   },
 
@@ -64,8 +64,6 @@ window.addNodes({
       { who: 'heroine', text: '那是……我的挂坠！火烧云的挂坠！' }
     ],
     choices: [
-      { text: '伸手去接，连声说"谢谢"', target: 'c1_n07a', effects: [{ stat: 'courage', delta: 10 }, { stat: 'affection', delta: 4 }, { flag: 'chased', value: true }] },
-      { text: '僵在原地，声音卡在喉咙里', target: 'c1_n07b', effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 2 }] },
       {
         text: '……（大脑一片空白，脚像钉在了原地）',
         target: 'c1_n07c',
@@ -75,7 +73,9 @@ window.addNodes({
           timeoutTarget: 'c1_n07c',
           effects: [{ stat: 'courage', delta: -5 }, { flag: 'missed_chase', value: true }]
         }
-      }
+      },
+      { text: '伸手去接，连声说"谢谢"', target: 'c1_n07a', effects: [{ stat: 'courage', delta: 10 }, { stat: 'affection', delta: 4 }, { flag: 'chased', value: true }] },
+      { text: '僵在原地，声音卡在喉咙里', target: 'c1_n07b', effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 2 }] }
     ]
   },
   c1_n07a: {
@@ -131,7 +131,6 @@ window.addNodes({
       { who: 'hero', text: '"这种东西，丢了就难找了。妥善保管。"' }
     ],
     choices: [
-      { text: '鼓起勇气，准备开口', target: 'c1_n09a', effects: [{ stat: 'courage', delta: 3 }] },
       { text: '攥紧掌心里的挂坠，深吸一口气', target: 'c1_n09a', effects: [{ stat: 'courage', delta: 2 }, { stat: 'affection', delta: 1 }] },
       {
         text: '"那——交换个联系方式？下次还你人情。"',
@@ -139,7 +138,9 @@ window.addNodes({
         requirements: [{ stat: 'courage', op: '>=', value: 20 }],
         unavailableText: '需要 勇气值 ≥ 20（当前不够，日常选择可以攒勇气）',
         effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }, { flag: 'contact_exchanged', value: true }]
-      }
+      },
+      { text: '鼓起勇气，准备开口', target: 'c1_n09a', effects: [{ stat: 'courage', delta: 3 }] },
+      { text: '“不用麻烦你了，我自己想办法找你。”（把联系方式的机会轻轻放过）', target: 'c1_n09_induced', effects: [{ stat: 'affection', delta: -1 }, { stat: 'courage', delta: 2 }], decoy: true }
     ]
   },
 
@@ -164,9 +165,9 @@ window.addNodes({
       { who: 'narrator', text: '末班车快来了。站牌上的到站数字，跳了一下。' }
     ],
     choices: [
+      { text: '给妈妈发消息：今天晚一点回家', target: 'c1_n11', effects: [{ stat: 'courage', delta: 1 }, { stat: 'bestie', delta: 1 }] },
       { text: '深吸一口气，整理好校服，体面上车', target: 'c1_n11', effects: [{ stat: 'courage', delta: 2 }] },
-      { text: '发呆错过了这一班——却鬼使神差地多看了一会儿晚霞', target: 'c1_n11', effects: [{ stat: 'affection', delta: 2 }, { flag: 'missed_bus', value: true }] },
-      { text: '给妈妈发消息：今天晚一点回家', target: 'c1_n11', effects: [{ stat: 'courage', delta: 1 }, { stat: 'bestie', delta: 1 }] }
+      { text: '发呆错过了这一班——却鬼使神差地多看了一会儿晚霞', target: 'c1_n11', effects: [{ stat: 'affection', delta: 2 }, { flag: 'missed_bus', value: true }] }
     ]
   },
 
@@ -179,8 +180,8 @@ window.addNodes({
       { who: 'narrator', text: '翻转挂坠的一瞬间，她愣住了——背面刻着极小的字，被岁月磨得只剩浅浅的痕迹。' }
     ],
     choices: [
-      { text: '凑近台灯，小心翼翼地辨认刻字', target: 'c1_n11a', effects: [{ stat: 'courage', delta: 2 }, { flag: 'pendant_secret_seen', value: true }] },
       { text: '把它收进抽屉最里层，睡觉', target: 'c1_n12', effects: [{ stat: 'courage', delta: 0 }] },
+      { text: '凑近台灯，小心翼翼地辨认刻字', target: 'c1_n11a', effects: [{ stat: 'courage', delta: 2 }, { flag: 'pendant_secret_seen', value: true }] },
       { text: '拍照发给妈妈，问她还记得这枚挂坠吗', target: 'c1_n12', effects: [{ flag: 'asked_mom', value: true }] }
     ]
   },
@@ -205,8 +206,8 @@ window.addNodes({
       { who: 'heroine', text: '而她自己的名字下面，跟着的是：高一（2）班，靠窗第三排。裴洲……？！' }
     ],
     choices: [
-      { text: '把座位表存下来，又反复确认了一遍', target: 'c1_n13', effects: [{ stat: 'courage', delta: 4 }] },
-      { text: '盯着那个（3）班看了很久', target: 'c1_n13', effects: [{ stat: 'courage', delta: 1 }] }
+      { text: '盯着那个（3）班看了很久', target: 'c1_n13', effects: [{ stat: 'courage', delta: 1 }] },
+      { text: '把座位表存下来，又反复确认了一遍', target: 'c1_n13', effects: [{ stat: 'courage', delta: 4 }] }
     ]
   },
 
@@ -222,5 +223,14 @@ window.addNodes({
     hookText: '分班调整那天，她的新座位就在他的正后方。',
     next: 'c2_n01',
     nextLabel: '进入第二章 · 同班同学'
+  },
+
+  /* R4 诱导选项反应:c1_n09 */
+  c1_n09_induced: {
+    id: 'c1_n09_induced', chapterId: 'ch01', bg: 'assets/img/09.webp',
+    lines: [
+      { who: 'heroine', text: '我只是……不想显得太主动。可他骑车走远以后，掌心里的挂坠忽然变得好轻。' }
+    ],
+    next: 'c1_n09a'
   }
 });

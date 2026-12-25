@@ -18,8 +18,7 @@ window.addNodes({
 
   /* 人物卡(39-立绘-男主校服)(CP1) */
   c8_n00: {
-    id: 'c8_n00', chapterId: 'ch08', bg: '', type: 'card',
-    sprites: [{ who: 'hero', img: 'assets/img/cut/39.png', pos: 'center' }],
+    id: 'c8_n00', chapterId: 'ch08', bg: 'assets/img/39.webp', type: 'card',
     lines: [
       { who: 'narrator', text: '毕业礼当天。天空蓝得晃眼，校服的白衬衫在风里鼓成小小的帆。' },
       { who: 'narrator', text: '三年，就这样到了要说再见的一天。' },
@@ -40,9 +39,9 @@ window.addNodes({
       { who: 'narrator', text: '苏糖朝她招手：“栀栀！这边！——哎，你旁边那个空位，是谁来着？”' }
     ],
     choices: [
-      { text: '站到苏糖身边，把那个“空位”留给付假的同学', target: 'c8_n02', effects: [{ stat: 'bestie', delta: 4 }] },
       { text: '鼓足勇气，站到……他旁边（后排空位）', target: 'c8_n02', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }, { flag: 'photo_beside_him', value: true }] },
-      { text: '抢中间！ “班级C位，非我莫属！”（破罐破摔式外向）', target: 'c8_n02', effects: [{ stat: 'courage', delta: 5 }, { stat: 'bestie', delta: 2 }] }
+      { text: '抢中间！ “班级C位，非我莫属！”（破罐破摔式外向）', target: 'c8_n02', effects: [{ stat: 'courage', delta: 5 }, { stat: 'bestie', delta: 2 }] },
+      { text: '站到苏糖身边，把那个“空位”留给付假的同学', target: 'c8_n02', effects: [{ stat: 'bestie', delta: 4 }] }
     ]
   },
 
@@ -55,9 +54,9 @@ window.addNodes({
       { who: 'heroine', text: '帽子飞出去之前，我好像听见有人在喊我的名字……' }
     ],
     choices: [
+      { text: '接住帽子，转头帮苏糖捡她飞出去的学士穗', target: 'c8_n03', effects: [{ stat: 'bestie', delta: 4 }] },
       { text: '朝那个声音的方向挥手', target: 'c8_n03', effects: [{ stat: 'affection', delta: 4 }, { stat: 'courage', delta: 3 }] },
-      { text: '把帽子抛得比谁都高，喊：“高三——再见！”', target: 'c8_n03', effects: [{ stat: 'courage', delta: 5 }] },
-      { text: '接住帽子，转头帮苏糖捡她飞出去的学士穗', target: 'c8_n03', effects: [{ stat: 'bestie', delta: 4 }] }
+      { text: '把帽子抛得比谁都高，喊：“高三——再见！”', target: 'c8_n03', effects: [{ stat: 'courage', delta: 5 }] }
     ]
   },
 
@@ -77,17 +76,16 @@ window.addNodes({
 
   /* 人物卡(42-立绘-男主朋友·顾野)(CP5 配角线收束) */
   c8_n04: {
-    id: 'c8_n04', chapterId: 'ch08', bg: '', type: 'card',
-    sprites: [{ who: 'sidechar', img: 'assets/img/cut/42.png', pos: 'left' }],
+    id: 'c8_n04', chapterId: 'ch08', bg: 'assets/img/42.webp', type: 'card',
     lines: [
       { who: 'narrator', text: '校门口，顾野靠在自行车上等她，手里晃着一串钥匙扣。' },
       { who: 'sidechar', text: '“挂坠女孩。毕业快乐。”他把钥匙扣扔过来，“筹备委的编外人员，转正礼。”' },
       { who: 'sidechar', text: '“替我谢谢那朵云。”他跨上车，骑出去两步，又回头喊，“——裴洲在校门口等你！他攥了半小时的东西了！”' }
     ],
     choices: [
-      { text: '“知情者先生，回见！”挥手，朝校门口跑', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 6 }, { stat: 'courage', delta: 4 }] },
       { text: '郑重鞠躬：“这三个月，多谢关照。”（然后狂奔）', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 5 }, { stat: 'courage', delta: 3 }] },
-      { text: '回头喊：“顾野——下次奶茶，你请！”', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 4 }, { stat: 'bestie', delta: 1 }] }
+      { text: '回头喊：“顾野——下次奶茶，你请！”', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 4 }, { stat: 'bestie', delta: 1 }] },
+      { text: '“知情者先生，回见！”挥手，朝校门口跑', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 6 }, { stat: 'courage', delta: 4 }] }
     ]
   },
 
@@ -100,15 +98,16 @@ window.addNodes({
       { who: 'heroine', text: '这次，还要再让它“刚好擦过”吗。' }
     ],
     choices: [
+      { text: '装作没感觉到，但耳朵已经红透了', target: 'c8_n06', effects: [{ stat: 'affection', delta: 3 }] },
       { text: '反手，把那只手握住。', target: 'c8_n06', effects: [{ stat: 'courage', delta: 8 }, { stat: 'affection', delta: 5 }, { flag: 'held_hand', value: true }] },
       { text: '把手背到身后，故意快走两步', target: 'c8_n06', effects: [{ stat: 'courage', delta: 1 }, { flag: 'hid_hand', value: true }] },
-      { text: '装作没感觉到，但耳朵已经红透了', target: 'c8_n06', effects: [{ stat: 'affection', delta: 3 }] }
+      { text: '把手缩进袖口：“等拆完信再说。”（把牵手的时机推迟）', target: 'c8_n05_induced', effects: [{ stat: 'affection', delta: -2 }, { stat: 'courage', delta: 1 }], decoy: true }
     ]
   },
 
   /* 35-樱花树下告白(CP7 走到树下) */
   c8_n06: {
-    id: 'c8_n06', chapterId: 'ch08', bg: 'assets/img/35.webp',
+    id: 'c8_n06', chapterId: 'ch08', voiceOnLine: [{ line: 2, file: 'r4-c8_n06-L2', trialOnly: true }], bg: 'assets/img/35.webp',
     heart: true,
     lines: [
       { who: 'narrator', text: '他带她来的地方，是校园里那棵老樱花树。花瓣落得像粉色的雪。' },
@@ -141,7 +140,6 @@ window.addNodes({
       },
       {
         text: '我喜欢你。从火烧云那天起，就一直喜欢你。',
-        voice: 'voice-ch8-1',
         target: 'c8_e_sweet1',
         requirements: [{ stat: 'affection', op: '>=', value: 70 }, { stat: 'courage', op: '>=', value: 60 }],
         unavailableText: '需要 好感度 ≥ 70 且 勇气值 ≥ 60（这句话需要攒够了底气）',
@@ -182,25 +180,35 @@ window.addNodes({
   /* ---- 甜蜜告白线:78拥抱场景 + 尾声(CP8.5) ---- */
   c8_e_sweet1: {
     id: 'c8_e_sweet1', chapterId: 'ch08', bg: 'assets/img/78.webp',
-    voiceOnLine: [{ line: 1, file: 'voice-ch8-2' }],
+    voiceOnLine: [{ line: 1, file: 'voice-ch8-1' }, { line: 2, file: 'voice-ch8-2' }],
     lines: [
       { who: 'narrator', text: '他愣了两秒，然后，那个攒了三个学期的答案，终于有了着落——' },
+      { who: 'heroine', text: '我喜欢你。从火烧云那天起，就一直喜欢你。' },
       { who: 'hero', text: '宝宝，你的暗恋，我早就看见了。这次，换我先说——我喜欢你！' },
       { who: 'narrator', text: '他说完，把信塞回她手里，声音在抖，手臂却收得很紧。樱花落在两个人肩上，毕业礼的欢呼声从很远的地方涌过来。' }
     ],
     choices: [
+      { text: '（“毕业快乐，裴洲。”（认认真真，像交出人生大事）', target: 'c8_e_sweet', effects: [{ stat: 'courage', delta: 3 }, { stat: 'affection', delta: 2 }] },
       { text: '“那——志愿表，我们要填同一座城市的。”（破涕为笑）', target: 'c8_e_sweet', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 3 }, { flag: 'sweet_future', value: true }] },
-      { text: '把脸埋进他肩窝里，闷闷地说：“……抱紧点。”', target: 'c8_e_sweet', effects: [{ stat: 'affection', delta: 3 }] },
-      { text: '（“毕业快乐，裴洲。”（认认真真，像交出人生大事）', target: 'c8_e_sweet', effects: [{ stat: 'courage', delta: 3 }, { stat: 'affection', delta: 2 }] }
+      { text: '把脸埋进他肩窝里，闷闷地说：“……抱紧点。”', target: 'c8_e_sweet', effects: [{ stat: 'affection', delta: 3 }] }
     ]
   },
 
   /* ---- 结局节点(6+1) ---- */
-  c8_e_sweet:  { id: 'c8_e_sweet',  chapterId: 'ch08', bg: '', type: 'ending', endingId: 'sweet', voice: 'voice-ending-1',      lines: [] },
-  c8_e_him:    { id: 'c8_e_him',    chapterId: 'ch08', bg: '', type: 'ending', endingId: 'himfirst', voice: 'voice-ending-2',   lines: [] },
-  c8_e_miss:   { id: 'c8_e_miss',   chapterId: 'ch08', bg: '', type: 'ending', endingId: 'missed', voice: 'voice-ending-3',     lines: [] },
-  c8_e_growth: { id: 'c8_e_growth', chapterId: 'ch08', bg: '', type: 'ending', endingId: 'growth', voice: 'voice-ending-4',     lines: [] },
-  c8_e_bestie: { id: 'c8_e_bestie', chapterId: 'ch08', bg: '', type: 'ending', endingId: 'bestieEnd', voice: 'voice-ending-5',  lines: [] },
-  c8_e_friend: { id: 'c8_e_friend', chapterId: 'ch08', bg: '', type: 'ending', endingId: 'friendzone', voice: 'voice-ending-6', lines: [] },
-  c8_e_secret: { id: 'c8_e_secret', chapterId: 'ch08', bg: '', type: 'ending', endingId: 'secret', voice: 'voice-ending-7',     lines: [] }
+  c8_e_sweet:  { id: 'c8_e_sweet',  chapterId: 'ch08', voiceOnLine: [{ line: 0, file: 'voice-ending-1' }], bg: '', type: 'ending', endingId: 'sweet', lines: [{ who: 'heroine', text: '原来，暗恋也会有回音。谢谢你，走向了我。' }] },
+  c8_e_him:    { id: 'c8_e_him',    chapterId: 'ch08', voiceOnLine: [{ line: 0, file: 'voice-ending-2' }], bg: '', type: 'ending', endingId: 'himfirst', lines: [{ who: 'hero', text: '我先告白了，所以这一次，你不许再躲了。宝宝，做我女朋友吧！' }] },
+  c8_e_miss:   { id: 'c8_e_miss',   chapterId: 'ch08', voiceOnLine: [{ line: 0, file: 'voice-ending-3' }], bg: '', type: 'ending', endingId: 'missed', lines: [{ who: 'heroine', text: '如果那天我勇敢一点……是不是，就不会错过你了。' }] },
+  c8_e_growth: { id: 'c8_e_growth', chapterId: 'ch08', voiceOnLine: [{ line: 0, file: 'voice-ending-4' }], bg: '', type: 'ending', endingId: 'growth', lines: [{ who: 'heroine', text: '我们都要成为更好的人。等那一天，再相遇吧。' }] },
+  c8_e_bestie: { id: 'c8_e_bestie', chapterId: 'ch08', voiceOnLine: [{ line: 0, file: 'voice-ending-5' }], bg: '', type: 'ending', endingId: 'bestieEnd', lines: [{ who: 'bestie', text: '喂！哭什么呀，有我陪你呢！走，请你喝奶茶，管够！' }] },
+  c8_e_friend: { id: 'c8_e_friend', chapterId: 'ch08', voiceOnLine: [{ line: 0, file: 'voice-ending-6', trialOnly: true }], bg: '', type: 'ending', endingId: 'friendzone', lines: [{ who: 'hero', text: '朋友以上，恋人未满。我们慢慢来，不着急。' }] },
+  c8_e_secret: { id: 'c8_e_secret', chapterId: 'ch08', voiceOnLine: [{ line: 0, file: 'voice-ending-7' }], bg: '', type: 'ending', endingId: 'secret', lines: [{ who: 'hero', text: '挂坠里的秘密，我一直都知道。宝宝，我也暗恋你，很久了。' }] },
+
+  /* R4 诱导选项反应:c8_n05 */
+  c8_n05_induced: {
+    id: 'c8_n05_induced', chapterId: 'ch08', bg: 'assets/img/79.webp',
+    lines: [
+      { who: 'narrator', text: '他没有追问，只把步子放慢，和她并肩走到樱花树下。' }
+    ],
+    next: 'c8_n06'
+  }
 });

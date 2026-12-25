@@ -12,30 +12,20 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
   font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   overflow:hidden;}
 #app{position:fixed;inset:0;z-index:1;}
-/* 舞台侧填充层(#side-fill):容器外空区=同场景图模糊延展,提亮避免发黑(江月第三轮B) */
-#side-fill{position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:var(--scene-bg,none);background-size:cover;background-position:center;
-  filter:blur(28px) brightness(.88) saturate(1.25);transform:scale(1.12);
-  opacity:0;transition:opacity .45s;}
-body.stage-portrait #side-fill,body.stage-landscape #side-fill{opacity:1;}
 .screen{position:absolute;inset:0;display:none;z-index:1;}
 .screen.active{display:block;}
 .hidden{display:none !important;}
 
-/* ===== 江月第三轮: 真横竖屏舞台容器(竖版=9:16居中,横版=16:9居中;侧边同图模糊延展,不留黑边) ===== */
-body.stage-portrait .screen{left:50%;right:auto;top:0;bottom:0;transform:translateX(-50%);width:min(100vw,calc(100vh * 9 / 16));}
-body.stage-landscape .screen{top:50%;bottom:auto;left:0;right:0;transform:translateY(-50%);height:min(100vh,calc(100vw * 9 / 16));}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:var(--scene-bg,none);background-size:cover;background-position:center;
-  filter:blur(30px) brightness(.85) saturate(1.2);transform:scale(1.15);
-  opacity:0;transition:opacity .45s;}
-body.stage-portrait::before,body.stage-landscape::before{opacity:1;}
+/* ===== 江月第四轮一.2/二.2/二.3: 画面全屏铺满 =====
+ * 取消第三轮的比例舞台与模糊填充:.screen 一律铺满整个视口,不用模糊填充凑边、不留黑边紫边;
+ * 横竖两套整图由引擎装图接口按方向选图(-横/-竖)。body.stage-landscape / body.stage-portrait
+ * 两个状态类保留,只用于下面的横竖布局差异。 */
 
 /* ================= 首页(江月主页排版细则) ================= */
 #screen-title.active{display:block;}
 .title-bg{position:absolute;inset:0;
-  background:url("../img/homepage-key-visual.webp") center/contain no-repeat;
-  /* 江月第三轮B: contain保住两人的脸和挂坠不被裁切;非16:9窗口的空边由body::before模糊主视觉填充,无黑边 */
+  background:url("../img/homepage-key-visual.webp") center/cover no-repeat;
+  /* 江月第四轮一.3: 主视觉全屏铺满,不用模糊填充凑边;横竖同图与竖屏铺满方式由引擎装图接口按方向切换 */
   background-color:transparent;}
 .title-shade{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top, rgba(24,12,26,.55) 0%, rgba(24,12,26,.12) 34%, transparent 55%);}
@@ -108,7 +98,6 @@ body.stage-portrait::before,body.stage-landscape::before{opacity:1;}
 .bg-layer{position:absolute;inset:0;background-size:cover;background-position:center;
   background-color:#241a2c;transition:opacity .34s ease;}
 .bg-layer.fade-out{opacity:0;}
-.bg-layer.blur-fill{background-size:cover;filter:blur(26px) brightness(.82) saturate(1.1);transform:scale(1.14);}
 .bg-layer::after{content:"";position:absolute;inset:0;
   background:linear-gradient(to top, rgba(20,12,24,.5) 0%, transparent 38%);}
 .sprite-layer{position:absolute;inset:0;pointer-events:none;}
@@ -206,6 +195,8 @@ body.stage-portrait::before,body.stage-landscape::before{opacity:1;}
   background:rgba(18,12,22,.6);backdrop-filter:blur(3px);padding:20px;}
 .overlay-box{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);
   padding:24px;width:min(92vw,420px);max-height:86vh;overflow:auto;}
+/* 关闭按钮贴在浮层可视底部(江月第四轮 D-10: 设置页多一行"音频版本"后,矮屏不用滚动也能点到关闭) */
+.overlay-box > .btn-ghost{position:sticky;bottom:0;background:var(--panel);}
 .overlay-box.wide{width:min(94vw,720px);}
 .overlay-title{margin:0 0 16px;font-size:20px;color:#a44b6c;text-align:center;}
 .overlay-menu{display:flex;flex-direction:column;gap:11px;margin-bottom:14px;}
@@ -282,31 +273,37 @@ body.stage-portrait::before,body.stage-landscape::before{opacity:1;}
   .title-menu-wrap{bottom:1vh;}
   .title-menu{gap:3px;}
   .title-menu .btn{padding:4px 10px;font-size:12px;}
-  .text{font-size:15.5px;}
+  /* 江月第四轮 D-03: 窄屏只做对话/选项的尺寸重排(贴底、两侧留 12px),面板样式沿用 */
+  .dialogue{left:12px;right:12px;bottom:12px;margin:0;width:calc(100% - 24px);padding:10px 14px 14px;font-size:15px;}
+  .text{font-size:15px;}
+  .choices{top:auto;bottom:12px;width:calc(100% - 24px);gap:8px;}
+  .choice{padding:10px 14px;font-size:14px;line-height:1.45;}
   .sprite{height:64%;}
   .sprite.on-card{height:52%;bottom:22%;}
 }
 
-/* ================= 画面方向舞台(玩家可选 横版/竖版/自动;容器规则见文件顶部) ================= */
+/* ================= 画面方向舞台(玩家可选 横版/竖版/自动;画面本身一律铺满视口) ================= */
 /* 竖版舞台:紧凑手机式布局 */
 body.stage-portrait .title-bg{background-position:center 30%;}
 body.stage-portrait .title-top{top:3vh;}
-body.stage-portrait .title-logo{width:min(90%,480px);}
+body.stage-portrait .title-logo{width:min(84vw,360px);}
 body.stage-portrait .title-heart{margin:6px auto 0;font-size:12px;}
 body.stage-portrait .game-sub{font-size:12px;letter-spacing:3px;}
 body.stage-portrait .title-menu-wrap{bottom:1vh;}
 body.stage-portrait .title-menu{gap:3px;width:min(70%,190px);}
 body.stage-portrait .title-menu .btn{padding:4px 10px;font-size:12px;}
-body.stage-portrait .dialogue{width:min(94%,520px);padding:10px 16px 14px;}
-body.stage-portrait .text{font-size:15.5px;}
-body.stage-portrait .choices{width:min(94%,480px);}
+/* 江月第四轮 D-03: 竖屏对话/选项只做尺寸重排(贴底、两侧留 12px),半透明面板/圆角/描边沿用 */
+body.stage-portrait .dialogue{left:12px;right:12px;bottom:12px;margin:0;width:calc(100% - 24px);padding:10px 14px 14px;font-size:15px;}
+body.stage-portrait .text{font-size:15px;}
+body.stage-portrait .choices{top:auto;bottom:12px;width:calc(100% - 24px);gap:8px;}
+body.stage-portrait .choice{padding:10px 14px;font-size:14px;line-height:1.45;}
 body.stage-portrait .sprite{height:64%;}
 body.stage-portrait .sprite.on-card{height:52%;bottom:22%;}
 body.stage-portrait .stats-panel{width:220px;}
 body.stage-portrait .timer-bar{width:min(88%,360px);}
 /* 横版舞台:宽屏影院式布局(人物卡节点放大利用画面 — 江月第三轮补充#5) */
-body.stage-landscape .title-logo{width:min(62%,600px);}
-body.stage-landscape .title-top{top:4.5vh;}
+body.stage-landscape .title-logo{width:min(47vw,600px);}
+body.stage-landscape .title-top{top:4vh;}
 body.stage-landscape .dialogue{width:min(94%,860px);}
 body.stage-landscape .choices{width:min(94%,560px);}
 body.stage-landscape .sprite{height:78%;}
@@ -322,3 +319,13 @@ body.stage-landscape .stats-panel{width:252px;}
 /* 确认框按钮(江月第三轮#七) */
 .confirm-btns{display:flex;gap:12px;justify-content:center;margin-top:8px;}
 .confirm-btns .btn{padding:11px 26px;font-size:15px;}
+
+/* ================= 首页按钮位置(江月第四轮一.3 / 差异清单 D-01) =================
+ * 四按钮居中竖排;填充、描边、阴影沿用上面的 .title-menu .btn(半透明描边),不另造配色。
+ * 清单给的组中心(横屏 78vh / 竖屏 63vh)实测会盖住挂坠和手:当前主视觉里男主的手在画面高 60-67%、
+ * 挂坠 69.5-75%、红穗到 78.7%。按清单"不通过时只微调整组 top、不得遮挡主体",改为整组贴底,
+ * 顶边始终在红穗之下;单按钮最高 40px、间距 4px,画面不够高时按 (20vh-20px)/4 缩小。结局屏的 .title-menu 不受影响。 */
+#screen-title .title-menu-wrap{left:50%;right:auto;top:auto;bottom:8px;width:210px;padding:0;transform:translateX(-50%);}
+#screen-title .title-menu{width:100%;gap:4px;}
+#screen-title .title-menu .btn{height:max(20px,min(40px,calc((20vh - 20px) / 4)));padding:0 10px;}
+body.stage-portrait #screen-title .title-menu-wrap{width:min(74vw,290px);}

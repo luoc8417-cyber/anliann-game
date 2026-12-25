@@ -11,12 +11,16 @@
  *  - 场景切换淡入淡出; 心动节点光晕
  *  - 首页: 主视觉铺满 + 花瓣/光点动效 + 半透明描边按钮 + 右上角音乐/音效开关
  *  - 限时: 第1章放宽到15s; 倒计时最后3秒播倒计时音效, 选中/超时立即停止
+ * v1.4(江月第四轮·差异清单 docs/round4-codex/差异清单-第四轮.md):
+ *  - 画面全屏铺满: 取消比例舞台与模糊填充; 横竖同图装图接口(-横/-竖, 见下方"装图接口")
+ *  - 去立绘(剧情数据不再有 sprites); 语音只按台词行触发(含结局); 回溯/读档不重播
+ *  - 音频版本开关: 江月版(默认)/试版, 只换素材路径, 四层音量与淡入淡出不变
  * ============================================================ */
 (function () {
   'use strict';
 
   var SCHEMA_VERSION = 1;
-  var GAME_VERSION = '1.3.0';
+  var GAME_VERSION = '1.4.0';
   var SAVE_PREFIX = 'bnjyyl.slot.';
   var GALLERY_KEY = 'bnjyyl.gallery';
   var AUTOSAVE_KEY = 'bnjyyl.autosave';
@@ -41,6 +45,18 @@
     bestieEnd: 'bgm-ending-daily', friendzone: 'bgm-ending-daily'
   };
   var AMBIENCE = { classroom: 'amb-classroom', milkytea: 'amb-milktea', rain: 'amb-rain', playground: 'amb-playground' };
+
+  /* 音频版本(江月第四轮一.7 / Codex data/audio-plan.json): jiangyue=江月原版(默认), trial=试版(只用于对比)。
+   * 试版只换素材路径: BGM/音效=audio/trial/ 下的 codex-*.wav, 语音=audio/voice-trial/;
+   * 四层音量、开关、首次点击出声、淡入淡出全部沿用江月版规则。环境音只有江月版。 */
+  var VARIANT_KEY = 'bnjyyl.audio.variant';
+  var VARIANTS = ['jiangyue', 'trial'];
+  var TRIAL_SFX = {
+    'sfx-click': 'codex-sfx-select', 'sfx-value-up': 'codex-sfx-value-up', 'sfx-value-down': 'codex-sfx-value-down',
+    'sfx-page': 'codex-sfx-page', 'sfx-countdown': 'codex-sfx-countdown', 'sfx-save': 'codex-sfx-save',
+    'sfx-ending-unlock': 'codex-sfx-ending-unlock', 'sfx-heartbeat': 'codex-sfx-heart', 'sfx-bell': 'codex-sfx-bell',
+    'sfx-cheer': 'codex-sfx-cheer'
+  };
 
   /* ---------------- 运行时状态 ---------------- */
   var S = null;
@@ -89,14 +105,18 @@
       }
     } catch (e) {}
   }
+  /* 当前有效方向: 手动横版/竖版优先, 自动模式跟随视口宽高(江月第四轮三.1) */
+  function isLandscape() {
+    if (orientMode === 'landscape') return true;
+    if (orientMode === 'portrait') return false;
+    return physicalLandscape();
+  }
   function applyOrient() {
-    var landscape;
-    if (orientMode === 'landscape') landscape = true;
-    else if (orientMode === 'portrait') landscape = false;
-    else landscape = physicalLandscape();
+    var landscape = isLandscape();
     document.body.classList.toggle('stage-landscape', landscape);
     document.body.classList.toggle('stage-portrait', !landscape);
     updateOrientUI();
+    refreshOrientArt(); // 转屏/手动切换横竖后, 按新方向换整图
   }
   function scheduleOrient() {
     clearTimeout(orientApplyTimer);
@@ -126,6 +146,7 @@
 
   var AU = {
     unlocked: false,
+    variant: 'jiangyue',
     music: true, sfx: true, voice: true,
     bgmA: null, bgmB: null, activeB: null, standbyB: null, amb: null, voiceEl: null,
     bgmFile: null, bgmTarget: null,
@@ -242,9 +263,30 @@
       if (typeof s.sfx === 'boolean') AU.sfx = s.sfx;
       if (typeof s.voice === 'boolean') AU.voice = s.voice;
     } catch (e) {}
+    try {
+      var v = String(localStorage.getItem(VARIANT_KEY) || '').replace(/^["']|["']$/g, '');
+      if (VARIANTS.indexOf(v) >= 0) AU.variant = v;
+    } catch (e) {}
   }
   function auSaveSettings() {
     try { localStorage.setItem(AUDIO_KEY, JSON.stringify({ music: AU.music, sfx: AU.sfx, voice: AU.voice })); } catch (e) {}
+  }
+  function isTrial() { return AU.variant === 'trial'; }
+  /* 设置页"音频版本"一键切换(切回江月原版的唯一入口): 立即换当前BGM, 之后的音效/语音按新版本播 */
+  function setAudioVariant(v) {
+    if (VARIANTS.indexOf(v) < 0) return;
+    AU.variant = v;
+    try { localStorage.setItem(VARIANT_KEY, v); } catch (e) {}
+    updateVariantUI();
+    if (AU.unlocked && AU.bgmTarget) { AU.bgmFile = null; auBGM(AU.bgmTarget); } // 同一曲名换素材文件: 走1.5s交叉淡入淡出
+    toast('音频版本:' + (isTrial() ? '试版(对比用)' : '江月版'));
+  }
+  function updateVariantUI() {
+    if (el.setVariant) {
+      el.setVariant.querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-variant') === AU.variant);
+      });
+    }
   }
   function auEnsure() {
     if (AU.bgmA) return;
@@ -290,7 +332,7 @@
     AU.activeB = newEl; AU.standbyB = oldEl;
     AU.bgmFile = name;
     try {
-      newEl.src = AUDIO + 'bgm/' + name + '.mp3';
+      newEl.src = isTrial() ? AUDIO + 'trial/bgm/codex-' + name + '.wav' : AUDIO + 'bgm/' + name + '.mp3';
       newEl.loop = true;
       newEl.volume = 0;
       var pr = newEl.play();
@@ -333,7 +375,7 @@
     var act = AU.activeB;
     if (act && !act.paused) { AU.ducking = true; act.volume = VOL_DUCK; act._fadeTo = VOL_DUCK; }
     try {
-      AU.voiceEl = new Audio(AUDIO + 'voice/' + name + '.mp3');
+      AU.voiceEl = new Audio(isTrial() ? AUDIO + 'voice-trial/' + name + '.mp3' : AUDIO + 'voice/' + name + '.mp3');
       AU.voiceEl.volume = VOL_VOICE;
       var pr = AU.voiceEl.play();
       if (pr && pr.catch) pr.catch(function () {});
@@ -351,7 +393,8 @@
     if (!AU.unlocked || !AU.sfx) return null;
     if (window.__game) window.__game.trace.sfx.push(name + '@' + (S ? S.nodeId : 'ui'));
     try {
-      var a = new Audio(AUDIO + 'sfx/' + name + '.mp3');
+      var trial = isTrial() && TRIAL_SFX[name]; // 试版音效按事件映射; 没有试版对应文件的音效仍播江月版
+      var a = new Audio(trial ? AUDIO + 'trial/sfx/' + TRIAL_SFX[name] + '.wav' : AUDIO + 'sfx/' + name + '.mp3');
       a.volume = VOL_SFX;
       var pr = a.play();
       if (pr && pr.catch) pr.catch(function () {});
@@ -364,6 +407,7 @@
     if (el.setMusic) el.setMusic.setAttribute('data-on', AU.music ? '1' : '0');
     if (el.setSfx) el.setSfx.setAttribute('data-on', AU.sfx ? '1' : '0');
     if (el.setVoice) el.setVoice.setAttribute('data-on', AU.voice ? '1' : '0');
+    updateVariantUI();
     if (el.tglMusic) el.tglMusic.classList.toggle('off', !AU.music);
     if (el.tglSfx) el.tglSfx.classList.toggle('off', !AU.sfx);
     // 音乐开关: 停/启 BGM+环境音
@@ -434,7 +478,9 @@
       return true;
     });
     if (typeof st.lineIndex !== 'number' || st.lineIndex < 0 || !isFinite(st.lineIndex)) st.lineIndex = 0;
+    // 已播语音表(江月第四轮 D-06): 旧档缺项=空数组; 只留字符串并去重, 读档后同一行不重播
     if (!Array.isArray(st.voicePlayed)) st.voicePlayed = [];
+    st.voicePlayed = st.voicePlayed.filter(function (f, i, a) { return typeof f === 'string' && a.indexOf(f) === i; });
     return st;
   }
   function lsGet(key) {
@@ -466,8 +512,7 @@
     });
     if (name === 'title') {
       auBGM('bgm-homepage'); auAmb(null);
-      // 首页舞台侧填充也用主视觉模糊(不留暗边; 绝对URL)
-      setSceneBgVar('assets/img/homepage-key-visual.webp');
+      refreshOrientArt(); // 首页主视觉也走横竖装图接口(回标题时按当前方向取图)
     }
   }
   function openOverlay(id) { $(id).classList.remove('hidden'); }
@@ -519,7 +564,8 @@
       nodeId: S.nodeId,
       stats: JSON.parse(JSON.stringify(S.stats)),
       flags: JSON.parse(JSON.stringify(S.flags)),
-      chapterId: S.chapterId
+      chapterId: S.chapterId,
+      voicePlayed: (S.voicePlayed || []).slice() // 江月第四轮 D-06: 快照带已播语音副本, 回溯恢复用
     });
     if (S.history.length > 60) S.history.shift();
   }
@@ -581,10 +627,9 @@
       auBGM(ENDING_BGM[n.endingId] || 'bgm-ending-daily');
       auAmb(null);
       auSfx('sfx-ending-unlock');
-      if (n.voice && S.voicePlayed.indexOf(n.voice) < 0) {
-        S.voicePlayed.push(n.voice);
-        setTimeout(function () { auVoice(n.voice); }, 800);
-      }
+      // 江月第四轮 D-06: 结局语音绑在该节点 lines[0](voiceOnLine), 不再用节点级 voice; 解锁音效后0.8秒播一次
+      var ev = (n.voiceOnLine || [])[0];
+      if (ev && takeLineVoice(ev)) setTimeout(function () { auVoice(ev.file); }, 800);
       showEnding(n);
       return;
     }
@@ -625,11 +670,9 @@
   }
 
   function renderScene(n) {
-    var isCard = (!n.bg) && (n.sprites || []).length > 0;
-    var bgUrl = n.bg ? 'url("' + n.bg + '")' : (isCard ? 'url("' + n.sprites[0].img + '")' : '');
-    setBg(bgUrl, isCard); // 卡片节点: 同图模糊延展铺满,不留黑板
-    if (n.bg) preloadImg(n.bg);
-    var cardMode = isCard || n.type === 'card' || n.type === 'chapterEnd' || n.type === 'router';
+    // 江月第四轮二.1/三.3: 去立绘,人物用江月整图;背景经横竖装图接口铺满全屏(不再做立绘模糊延展)
+    setBg(n.bg || '');
+    var cardMode = n.type === 'card' || n.type === 'chapterEnd' || n.type === 'router';
     el.spriteLayer.innerHTML = '';
     (n.sprites || []).forEach(function (sp) {
       var img = document.createElement('img');
@@ -642,32 +685,120 @@
     el.choices.classList.toggle('card-mode', cardMode && phase !== 'choices');
   }
 
-  /* CSS自定义属性里的相对URL按样式表位置解析, 必须转绝对URL(江月第三轮B修复) */
-  function absUrl(rel) { try { return new URL(rel, location.href).href; } catch (e) { return rel; } }
-  function setSceneBgVar(bgPath) {
-    document.body.style.setProperty('--scene-bg', bgPath ? 'url("' + absUrl(bgPath) + '")' : 'none');
+  /* ================= 装图接口(江月第四轮三.1;定义见 docs/round4-codex/data/image-interface.json) =================
+   * 江月的横竖同图放 assets/img/round4/,命名 <编号>-横.<ext> / <编号>-竖.<ext>
+   * (编号=旧图文件名:场景 00~88、首页 homepage、结局 80~86)。清单 assets/js/img-bundle.js 由
+   * tools/build-img-manifest.js 扫描生成;装入新图后运行一次即可,不用改剧情数据。
+   * 选图: 手动横版/竖版优先,自动模式按视口;目标方向缺图 → 回退同编号另一方向图 → 再回退旧版原图。
+   * 过渡期(竖图未到): 旧版 16:9 图横屏 cover 铺满,竖屏按 100% 100% 铺满(会变形,竖图到位即替换);
+   * 不做模糊填充、不留边、不加纯色边。 */
+  var BUNDLE = (window.IMG_BUNDLE && window.IMG_BUNDLE.files) || {};
+  var artCache = {};
+  var artNotes = [];
+  var TITLE_ART = 'assets/img/homepage-key-visual.webp';
+
+  function bundleKey(rel) {
+    var m = /([^\/]+?)(?:\.[A-Za-z0-9]+)?$/.exec(rel || '');
+    if (!m) return null;
+    return /^homepage/.test(m[1]) ? 'homepage' : m[1];
   }
-  function setBg(url, blur) {
-    if (url === el.bgLayer._curUrl) { el.bgLayer.classList.toggle('blur-fill', !!blur); return; }
-    el.bgLayer._curUrl = url;
-    // 舞台侧填充: 同图模糊延展(江月第三轮: 容器外不留黑边)
-    var m = url && url.match(/url\(["']?([^"')]+)["']?\)/);
-    setSceneBgVar(m ? m[1] : null);
-    el.bgLayer.classList.add('fade-out');           // 场景切换淡出淡入
-    setTimeout(function () {
-      el.bgLayer.style.backgroundImage = url;
-      el.bgLayer.classList.toggle('blur-fill', !!blur);
-      el.bgLayer.classList.remove('fade-out');
-    }, 340);
+  function artNote(msg) {
+    if (artNotes.indexOf(msg) < 0) { artNotes.push(msg); console.warn('[装图接口] ' + msg); }
+  }
+  /* 解析一张图在当前方向该用哪个文件、怎么铺 */
+  function resolveArt(rel) {
+    var key = bundleKey(rel), o = isLandscape() ? '横' : '竖', other = o === '横' ? '竖' : '横';
+    var b = BUNDLE[key];
+    if (b && b[o]) return { url: b[o], fit: 'cover', key: key, orient: o };
+    if (b && b[other]) {
+      artNote('缺 ' + key + '-' + o + ' 图, 回退 ' + key + '-' + other);
+      return { url: b[other], fit: '100% 100%', key: key, orient: other };
+    }
+    return { url: rel, fit: o === '横' ? 'cover' : '100% 100%', key: key, orient: '横' }; // 旧版原图=横版 16:9
+  }
+  /* 预加载: 加载完成(或确认失败)后才回调,避免空帧;同一文件只请求一次 */
+  function loadArt(url, cb) {
+    var im = artCache[url];
+    if (!im) {
+      im = artCache[url] = new Image();
+      im._cbs = [];
+      im.onload = function () { im._ok = true; artFlush(im); };
+      im.onerror = function () { im._bad = true; artFlush(im); };
+      im.src = url;
+    }
+    if (im._ok || im._bad) { cb(); return; }
+    im._cbs.push(cb);
+  }
+  function artFlush(im) { var cbs = im._cbs; im._cbs = []; cbs.forEach(function (f) { f(); }); }
+  /* 清单里的图实际缺失: 撤掉该清单项, 让下一次解析回退 */
+  function artMissing(art, rel) {
+    var im = artCache[art.url];
+    if (!im || !im._bad || art.url === rel) return false;
+    artNote('图片加载失败, 回退原图: ' + art.url);
+    if (BUNDLE[art.key]) delete BUNDLE[art.key][art.orient];
+    return true;
+  }
+  function resolveAndLoad(rel, onReady) {
+    var art = resolveArt(rel);
+    loadArt(art.url, function () {
+      if (artMissing(art, rel)) resolveAndLoad(rel, onReady);
+      else onReady(art);
+    });
+  }
+  function paintArt(elm, art) {
+    elm.style.backgroundImage = 'url("' + art.url + '")';
+    elm.style.backgroundSize = art.fit;
+  }
+  /* 预热同编号的另一方向图,转屏时立即能换 */
+  function warmOther(art) {
+    var b = BUNDLE[art.key], o2 = art.orient === '横' ? '竖' : '横';
+    if (b && b[o2]) loadArt(b[o2], function () {});
+  }
+  function setTitleBg() { setArt(el.titleBg, TITLE_ART); }
+  function setEndingArt(rel) {
+    el.endingArt._curSrc = rel;
+    setArt(el.endingArt, rel);
+  }
+  /* 给背景元素按当前方向装图;序号防止转屏/连续切换时旧图后到覆盖新图 */
+  function setArt(elm, rel) {
+    var tok = elm._artTok = (elm._artTok || 0) + 1;
+    resolveAndLoad(rel, function (art) { if (tok === elm._artTok) paintArt(elm, art); });
+  }
+  /* 转屏/手动切换横竖后,给当前屏的背景按新方向重新取图 */
+  function refreshOrientArt() {
+    if (curScreen === 'title') setTitleBg();
+    else if (curScreen === 'game') { if (el.bgLayer && el.bgLayer._curSrc) setBg(el.bgLayer._curSrc); }
+    else if (curScreen === 'ending' && el.endingArt && el.endingArt._curSrc) setEndingArt(el.endingArt._curSrc);
   }
 
-  var preloaded = {};
+  /* 游戏场景背景: rel=剧情里的原图路径;同一场景只是方向变了时不重播淡出淡入 */
+  function setBg(rel) {
+    var same = !!rel && el.bgLayer._curSrc === rel;
+    el.bgLayer._curSrc = rel || null;
+    var tok = el.bgLayer._artTok = (el.bgLayer._artTok || 0) + 1;
+    if (!rel) { // 没有背景的节点(结局屏自带整图): 淡出后清空
+      el.bgLayer.classList.add('fade-out');
+      setTimeout(function () { if (tok === el.bgLayer._artTok) { el.bgLayer.style.backgroundImage = 'none'; el.bgLayer.classList.remove('fade-out'); } }, 340);
+      return;
+    }
+    if (!same) el.bgLayer.classList.add('fade-out');           // 场景切换淡出淡入(旧版规则保留)
+    var t0 = Date.now();
+    resolveAndLoad(rel, function (art) {
+      if (tok !== el.bgLayer._artTok) return;                   // 期间又切了场景: 这次作废
+      warmOther(art);
+      var wait = same ? 0 : Math.max(0, 340 - (Date.now() - t0)); // 等 .34s 淡出走完再换图
+      setTimeout(function () {
+        if (tok !== el.bgLayer._artTok) return;
+        paintArt(el.bgLayer, art);
+        el.bgLayer.classList.remove('fade-out');
+      }, wait);
+    });
+  }
+
+  /* 预载(与装图接口共用缓存): 开机 probeImages 预载过的图, 装图时不必再等加载 */
   function preloadImg(src) {
-    if (!src || preloaded[src]) return;
-    preloaded[src] = 1;
-    var im = new Image();
-    im.onerror = function () { console.warn('[渲染缺图]', src); };
-    im.src = src;
+    if (!src || artCache[src]) return;
+    loadArt(src, function () { if (artCache[src]._bad) console.warn('[渲染缺图]', src); });
   }
 
   /* ---------------- 打字机 ---------------- */
@@ -675,6 +806,15 @@
   function currentLine() {
     var n = currentNode();
     return (n.lines || [])[S.lineIndex] || { who: 'narrator', text: '' };
+  }
+
+  /* 行级语音该不该播(江月第四轮 D-06): 这一行绑了语音、本局还没播过, 才登记并返回 true。
+     trialOnly 的条目只在"试版"音频版本播, 江月版直接跳过。回溯/读档靠 voicePlayed 保证同一行不重播。 */
+  function takeLineVoice(v) {
+    if (!v || (S.voicePlayed || []).indexOf(v.file) >= 0) return false;
+    if (v.trialOnly && !isTrial()) return false;
+    (S.voicePlayed = S.voicePlayed || []).push(v.file);
+    return true;
   }
 
   function startTyping() {
@@ -686,10 +826,7 @@
     // 江月第三轮补充: 语音只绑对应台词行,走到该行才播一次(回溯/重进不重复)
     var vn = currentNode();
     (vn.voiceOnLine || []).forEach(function (v) {
-      if (v.line === S.lineIndex && (S.voicePlayed || []).indexOf(v.file) < 0) {
-        (S.voicePlayed = S.voicePlayed || []).push(v.file);
-        auVoice(v.file);
-      }
+      if (v.line === S.lineIndex && takeLineVoice(v)) auVoice(v.file);
     });
     phase = 'typing';
     clearInterval(typeTimer);
@@ -898,6 +1035,11 @@
     S.stats = JSON.parse(JSON.stringify(snap.stats));
     S.flags = JSON.parse(JSON.stringify(snap.flags));
     S.chapterId = snap.chapterId;
+    // 江月第四轮 D-06: 恢复快照里的已播语音表,并保留回退点之后播过的(取并集)——
+    // 回溯后从头重绘该节点(resume),已经播过的行不重播;没走过的新分支行照常到行才播
+    var played = Array.isArray(snap.voicePlayed) ? snap.voicePlayed.slice() : [];
+    (S.voicePlayed || []).forEach(function (f) { if (typeof f === 'string' && played.indexOf(f) < 0) played.push(f); });
+    S.voicePlayed = played;
     el.chapterLabel.textContent = chapterTitle(snap.chapterId);
     updateStatsPanel();
     enterNode(snap.nodeId, { skipEnterEffects: true, noPushHistory: true }); // 恢复入口: 不重放enterEffects、不重压栈
@@ -913,7 +1055,8 @@
     phase = 'ending';
     var end = story().endings[n.endingId];
     unlockEnding(n.endingId);
-    el.endingArt.style.backgroundImage = end && end.img ? 'url("' + end.img + '")' : '';
+    if (end && end.img) setEndingArt(end.img); // 结局图也走横竖装图接口(江月第四轮三.1)
+    else { el.endingArt._curSrc = null; el.endingArt.style.backgroundImage = ''; }
     el.endingTag.textContent = end && end.tag ? end.tag : '结局';
     el.endingTitle.textContent = end ? end.title : n.endingId;
     el.endingDesc.textContent = end ? end.desc : '';
@@ -1150,11 +1293,23 @@
     window.addEventListener('resize', scheduleOrient);
     window.addEventListener('orientationchange', function () { setTimeout(applyOrient, 250); });
     window.addEventListener('deviceorientation', function () { if (orientMode === 'auto') scheduleOrient(); });
+    // 江月第四轮 D-01: 屏幕方向对象的 change 事件也重算(部分浏览器不发 orientationchange)
+    try {
+      if (screen.orientation && screen.orientation.addEventListener) {
+        screen.orientation.addEventListener('change', function () { setTimeout(applyOrient, 250); });
+      }
+    } catch (e) {}
 
     // 设置浮层开关
     el.setMusic.addEventListener('click', function () { AU.music = !AU.music; applyAudioSettings(); });
     el.setSfx.addEventListener('click', function () { AU.sfx = !AU.sfx; applyAudioSettings(); });
     el.setVoice.addEventListener('click', function () { AU.voice = !AU.voice; applyAudioSettings(); });
+    // 音频版本: 江月版 / 试版(江月第四轮 D-10)
+    if (el.setVariant) {
+      el.setVariant.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () { auSfx('sfx-click'); setAudioVariant(b.getAttribute('data-variant')); });
+      });
+    }
 
     // 游戏内顶栏
     el.btnStats.addEventListener('click', function () { el.statsPanel.classList.toggle('hidden'); });
@@ -1242,11 +1397,13 @@
       endingTitle: $('ending-title'),
       endingDesc: $('ending-desc'),
       endingStats: $('ending-stats'),
+      titleBg: $('title-bg'),
       titlePetals: $('title-petals'),
       tglMusic: $('tgl-music'),
       tglSfx: $('tgl-sfx'),
       tglOrient: $('tgl-orient'),
       setOrient: $('set-orient'),
+      setVariant: $('set-variant'),
       confirmMsg: $('confirm-msg'),
       setMusic: $('set-music'),
       setSfx: $('set-sfx'),
@@ -1274,6 +1431,8 @@
     get au() { return AU; },
     get phase() { return phase; },
     get screen() { return curScreen; },
+    get landscape() { return isLandscape(); },
+    get art() { return { bundleKeys: Object.keys(BUNDLE).length, notes: artNotes.slice(), bg: el.bgLayer ? el.bgLayer._curSrc : null }; },
     trace: { sfx: [], voice: [] },
     goto: function (id) {
       var n = node(id);
