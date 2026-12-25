@@ -249,7 +249,7 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
   background:rgba(30,18,36,.92);color:#fff;font-size:14px;padding:11px 20px;border-radius:12px;
   box-shadow:var(--shadow);max-width:80vw;text-align:center;}
 
-/* 窄屏(手机竖屏): 标题与菜单不重叠不溢出,主视觉保住两人 */
+/* 窄屏(手机竖屏)回退:未显式选择舞台模式时跟随物理屏幕 */
 @media (max-width:560px){
   .title-bg{background-position:center 30%;}
   .title-top{top:3.5vh;}
@@ -263,3 +263,41 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
   .sprite{height:64%;}
   .sprite.on-card{height:52%;bottom:22%;}
 }
+
+/* ================= 画面方向舞台(玩家可选 横版/竖版/自动) ================= */
+/* 竖版舞台:紧凑手机式布局 */
+body.stage-portrait .title-bg{background-position:center 30%;}
+body.stage-portrait .title-top{top:3.5vh;}
+body.stage-portrait .title-logo{width:min(84vw,360px);}
+body.stage-portrait .title-heart{margin:7px auto 4px;font-size:13px;}
+body.stage-portrait .game-sub{font-size:12px;letter-spacing:3px;}
+body.stage-portrait .title-menu-wrap{bottom:3vh;}
+body.stage-portrait .title-menu{gap:9px;width:min(84vw,300px);}
+body.stage-portrait .title-menu .btn{padding:11px 14px;font-size:15px;}
+body.stage-portrait .dialogue{width:min(94vw,520px);padding:10px 16px 14px;}
+body.stage-portrait .text{font-size:15.5px;}
+body.stage-portrait .choices{width:min(94vw,480px);}
+body.stage-portrait .sprite{height:64%;}
+body.stage-portrait .sprite.on-card{height:52%;bottom:22%;}
+body.stage-portrait .stats-panel{width:220px;}
+body.stage-portrait .timer-bar{width:min(88vw,360px);}
+/* 横版舞台:宽屏影院式布局 */
+body.stage-landscape .title-logo{width:min(58vw,460px);}
+body.stage-landscape .title-top{top:5vh;}
+body.stage-landscape .dialogue{width:min(94vw,860px);}
+body.stage-landscape .choices{width:min(94vw,560px);}
+body.stage-landscape .sprite{height:78%;}
+body.stage-landscape .stats-panel{width:252px;}
+/* 方向切换分段控件(设置页) */
+.seg{display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid #d8c8d2;}
+.seg button{appearance:none;border:0;cursor:pointer;font:inherit;font-size:13px;
+  padding:7px 12px;background:#f3e9ef;color:#7a6a76;}
+.seg button + button{border-left:1px solid #e5d7e0;}
+.seg button.on{background:linear-gradient(135deg,var(--accent),#d45f84);color:#fff;}
+.set-hint{font-size:11.5px;color:#a4939f;line-height:1.6;margin:2px 0 10px;}
+/* 首页方向切换按钮的当前模式提示 */
+.tgl.orient-landscape::after,.tgl.orient-portrait::after,.tgl.orient-auto::after{
+  content:"";position:absolute;}
+#tgl-orient{position:relative;}
+#tgl-orient .mini{position:absolute;bottom:-3px;right:-3px;font-size:9px;line-height:1;
+  background:rgba(30,18,36,.9);border-radius:6px;padding:1px 3px;color:#ffd9a3;}

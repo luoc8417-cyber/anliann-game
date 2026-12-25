@@ -16,7 +16,7 @@
   'use strict';
 
   var SCHEMA_VERSION = 1;
-  var GAME_VERSION = '1.2.0';
+  var GAME_VERSION = '1.3.0';
   var SAVE_PREFIX = 'bnjyyl.slot.';
   var GALLERY_KEY = 'bnjyyl.gallery';
   var AUTOSAVE_KEY = 'bnjyyl.autosave';
@@ -50,6 +50,76 @@
   var timerState = null;
   var missingImages = [];
   var el = {};
+
+  /* ---------------- 画面方向(自动/横版/竖版) ---------------- */
+  var ORIENT_KEY = 'bnjyyl.orient';
+  var ORIENT_MODES = ['auto', 'landscape', 'portrait'];
+  var ORIENT_LABEL = { auto: '自动', landscape: '横版', portrait: '竖版' };
+  var orientMode = 'auto';
+  var orientApplyTimer = null;
+
+  function loadOrient() {
+    var m = null;
+    try { m = localStorage.getItem(ORIENT_KEY); } catch (e) {}
+    orientMode = (ORIENT_MODES.indexOf(m) >= 0) ? m : 'auto';
+  }
+  function saveOrient() {
+    try { localStorage.setItem(ORIENT_KEY, orientMode); } catch (e) {}
+  }
+  function physicalLandscape() {
+    // 视口宽高比优先(用户实际看到的形状); 正方形视口时才退回屏幕方向角
+    if (window.innerWidth && window.innerHeight && window.innerWidth !== window.innerHeight) {
+      return window.innerWidth > window.innerHeight;
+    }
+    try {
+      if (window.screen && screen.orientation && typeof screen.orientation.angle === 'number') {
+        var a = ((screen.orientation.angle % 360) + 360) % 360;
+        if (a === 90 || a === 270) return true;
+      }
+    } catch (e) {}
+    return true;
+  }
+  function applyOrient() {
+    var landscape;
+    if (orientMode === 'landscape') landscape = true;
+    else if (orientMode === 'portrait') landscape = false;
+    else landscape = physicalLandscape();
+    document.body.classList.toggle('stage-landscape', landscape);
+    document.body.classList.toggle('stage-portrait', !landscape);
+    // Android/Chrome: 尝试锁定物理方向(iOS 不支持会静默失败)
+    try {
+      if (window.screen && screen.orientation && typeof screen.orientation.lock === 'function') {
+        var want = orientMode === 'auto' ? 'any' : (landscape ? 'landscape' : 'portrait');
+        var pr = screen.orientation.lock(want);
+        if (pr && pr.then) pr.then(null, function () {});
+      }
+    } catch (e) {}
+    updateOrientUI();
+  }
+  function scheduleOrient() {
+    clearTimeout(orientApplyTimer);
+    orientApplyTimer = setTimeout(applyOrient, 120); // 防抖
+  }
+  function setOrientMode(m) {
+    if (ORIENT_MODES.indexOf(m) < 0) return;
+    orientMode = m;
+    saveOrient();
+    applyOrient();
+    toast('画面方向:' + ORIENT_LABEL[m] + (m === 'auto' ? '(跟随设备/陀螺仪)' : ''));
+  }
+  function updateOrientUI() {
+    if (el.tglOrient) {
+      el.tglOrient.title = '画面方向:' + ORIENT_LABEL[orientMode];
+      var mini = el.tglOrient.querySelector('.mini');
+      if (!mini) { mini = document.createElement('span'); mini.className = 'mini'; el.tglOrient.appendChild(mini); }
+      mini.textContent = orientMode === 'auto' ? '自' : (orientMode === 'landscape' ? '横' : '竖');
+    }
+    if (el.setOrient) {
+      el.setOrient.querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-orient') === orientMode);
+      });
+    }
+  }
 
   var AU = {
     unlocked: false,
@@ -311,6 +381,13 @@
       document.removeEventListener('pointerdown', handler, true);
       AU.unlocked = true;
       auEnsure();
+      // iOS 需要用户手势申请方向/陀螺仪权限(自动模式跟随设备朝向用)
+      try {
+        if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          var pr = DeviceOrientationEvent.requestPermission();
+          if (pr && pr.then) pr.then(null, function () {});
+        }
+      } catch (e) {}
       if (curScreen === 'title') auBGM('bgm-homepage');
       else if (curScreen === 'game' && S) {
         auBGM(CHAPTER_BGM[S.chapterId] || null);
@@ -1019,6 +1096,20 @@
     // 首页右上角快捷开关
     el.tglMusic.addEventListener('click', function () { AU.music = !AU.music; applyAudioSettings(); });
     el.tglSfx.addEventListener('click', function () { AU.sfx = !AU.sfx; applyAudioSettings(); if (AU.sfx) auSfx('sfx-click'); });
+    // 画面方向: 首页快捷切换(自动→横版→竖版循环) + 设置页分段选择
+    el.tglOrient.addEventListener('click', function () {
+      var i = ORIENT_MODES.indexOf(orientMode);
+      setOrientMode(ORIENT_MODES[(i + 1) % ORIENT_MODES.length]);
+    });
+    if (el.setOrient) {
+      el.setOrient.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () { setOrientMode(b.getAttribute('data-orient')); });
+      });
+    }
+    // 自动模式跟随设备方向: 视口变化/屏幕旋转/陀螺仪事件
+    window.addEventListener('resize', scheduleOrient);
+    window.addEventListener('orientationchange', function () { setTimeout(applyOrient, 250); });
+    window.addEventListener('deviceorientation', function () { if (orientMode === 'auto') scheduleOrient(); });
 
     // 设置浮层开关
     el.setMusic.addEventListener('click', function () { AU.music = !AU.music; applyAudioSettings(); });
@@ -1101,15 +1192,19 @@
       titlePetals: $('title-petals'),
       tglMusic: $('tgl-music'),
       tglSfx: $('tgl-sfx'),
+      tglOrient: $('tgl-orient'),
+      setOrient: $('set-orient'),
       setMusic: $('set-music'),
       setSfx: $('set-sfx'),
       setVoice: $('set-voice')
     };
     if (!window.STORY) { toast('剧情数据 story.js 未加载', 5000); return; }
     auLoadSettings();
+    loadOrient();
     validateStory();
     bindEvents();
     applyAudioSettings();
+    applyOrient();
     makePetals();
     refreshContinueBtn();
     showScreen('title');
