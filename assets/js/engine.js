@@ -77,7 +77,16 @@
         if (a === 90 || a === 270) return true;
       }
     } catch (e) {}
-    return true;
+    return false; // Codex审: 无有效角度时的中性默认(竖版舞台)
+  }
+  function lockOrientation(landscape) {
+    // Codex审: 仅手动选择时尝试锁定物理方向(Android/Chrome生效;iOS静默失败)
+    try {
+      if (window.screen && screen.orientation && typeof screen.orientation.lock === 'function') {
+        var pr = screen.orientation.lock(landscape ? 'landscape' : 'portrait');
+        if (pr && pr.then) pr.then(null, function () {});
+      }
+    } catch (e) {}
   }
   function applyOrient() {
     var landscape;
@@ -86,14 +95,6 @@
     else landscape = physicalLandscape();
     document.body.classList.toggle('stage-landscape', landscape);
     document.body.classList.toggle('stage-portrait', !landscape);
-    // Android/Chrome: 尝试锁定物理方向(iOS 不支持会静默失败)
-    try {
-      if (window.screen && screen.orientation && typeof screen.orientation.lock === 'function') {
-        var want = orientMode === 'auto' ? 'any' : (landscape ? 'landscape' : 'portrait');
-        var pr = screen.orientation.lock(want);
-        if (pr && pr.then) pr.then(null, function () {});
-      }
-    } catch (e) {}
     updateOrientUI();
   }
   function scheduleOrient() {
@@ -105,6 +106,7 @@
     orientMode = m;
     saveOrient();
     applyOrient();
+    if (m !== 'auto') lockOrientation(m === 'landscape');
     toast('画面方向:' + ORIENT_LABEL[m] + (m === 'auto' ? '(跟随设备/陀螺仪)' : ''));
   }
   function updateOrientUI() {
@@ -381,11 +383,13 @@
       document.removeEventListener('pointerdown', handler, true);
       AU.unlocked = true;
       auEnsure();
-      // iOS 需要用户手势申请方向/陀螺仪权限(自动模式跟随设备朝向用)
+      // iOS 需要用户手势申请方向/陀螺仪权限; Codex审: 处理授权结果,
+      // 被拒/失败时自动模式仍靠视口 resize/orientationchange 跟随(陀螺仪只是辅助)
       try {
         if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
           var pr = DeviceOrientationEvent.requestPermission();
-          if (pr && pr.then) pr.then(null, function () {});
+          var onDenied = function () { toast('陀螺仪未授权——方向将跟随屏幕旋转,自动模式不受影响', 3000); };
+          if (pr && pr.then) pr.then(function (res) { if (res !== 'granted') onDenied(); }, onDenied);
         }
       } catch (e) {}
       if (curScreen === 'title') auBGM('bgm-homepage');
