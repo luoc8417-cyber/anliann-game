@@ -1,0 +1,170 @@
+/* ============================================================
+ * 第七章 · 告白季前夜(勇气值结算;隐藏支线"挂坠的来历"解锁条件判定)
+ * 时间线: 开头一句跳过高二,进入高三告白季。
+ * 选择点 8 个(CP1 闺蜜军师会 / CP2 选告白礼物 / CP3 礼物包装·附信犹豫 /
+ *  CP4 写告白信 / CP5 镜子前练习 / CP6 限时·天台勇气结算 /
+ *  CP7 挂坠来历(隐藏判定) / CP8 星空天台夜谈)
+ * 限时选择 1 个: CP6 上不上天台(10秒,超时走"临阵退缩"分支)
+ * 用图: 76闺蜜打气 / 75选告白礼物 / 32写告白信 / 33镜子前练习告白 /
+ *       08天台晚霞 / 77挂坠来历揭晓 / 34星空天台 / 39章末人物卡(男主校服立绘)
+ * 隐藏条件: flag pendant_secret_seen(第1章CP7辨认刻字)
+ *         + flag pendant_clue(第3章颁奖顾野线索) → 解锁"挂坠的来历"
+ * ============================================================ */
+window.addNodes({
+
+  /* 76-闺蜜打气(CP1) */
+  c7_n01: {
+    id: 'c7_n01', chapterId: 'ch07', bg: 'assets/img/76.webp',
+    amb: 'milkytea',
+    lines: [
+      { who: 'narrator', text: '高三，在文化节的烟火声里悄悄开了场。告白季——一年里最让人期待、又最让人发怵的时节。' },
+      { who: 'narrator', text: '奶茶店里，苏糖把一支笔拍在桌上，像军师拍作战地图。' },
+      { who: 'bestie', text: '“听好了阮栀军师：第一，礼物；第二，信；第三，时机。三样齐了，再去天台——”' },
+      { who: 'bestie', text: '“你去年欠我的那顿奶茶，就用好消息抵吧。”' }
+    ],
+    choices: [
+      { text: '“军师费心。事成之后，奶茶管够。”（笑）', target: 'c7_n02', effects: [{ stat: 'bestie', delta: 5 }, { stat: 'courage', delta: 3 }] },
+      { text: '“万一……我说万一，临阵退缩了呢？”（声音低下去）', target: 'c7_n02', effects: [{ stat: 'bestie', delta: 3 }, { flag: 'doubt_self', value: true }] },
+      { text: '把错题本推过去：“先帮我看看，这句怎么措辞。”', target: 'c7_n02', effects: [{ stat: 'bestie', delta: 4 }, { stat: 'courage', delta: 2 }] }
+    ]
+  },
+
+  /* 75-选告白礼物(CP2) */
+  c7_n02: {
+    id: 'c7_n02', chapterId: 'ch07', bg: 'assets/img/75.webp',
+    lines: [
+      { who: 'narrator', text: '周末，文具店的礼盒区。苏糖拿着一堆商品来回晃。' },
+      { who: 'bestie', text: '“钢笔？俗。围巾？太早。——哎，你看那个，手工diy的云的套件，诶这不巧了嘛。”' },
+      { who: 'heroine', text: '火烧云……挂坠上那朵云的形状，和这个套件，几乎一模一样。' }
+    ],
+    choices: [
+      { text: '买那套“火烧云”手作套件，亲手做给他', target: 'c7_n03', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 3 }, { flag: 'gift_cloud', value: true }] },
+      { text: '买一支和他同款的新环扣——“旧的配好了，新的接上”', target: 'c7_n03', effects: [{ stat: 'affection', delta: 4 }, { flag: 'gift_clasp', value: true }] },
+      { text: '把预算全押在包装和信纸上，礼物本身从简', target: 'c7_n03', effects: [{ stat: 'courage', delta: 2 }, { flag: 'gift_paper', value: true }] }
+    ]
+  },
+
+  /* 75-变体:包装与信(CP3) */
+  c7_n03: {
+    id: 'c7_n03', chapterId: 'ch07', bg: 'assets/img/75.webp',
+    lines: [
+      { who: 'narrator', text: '台灯下，包装纸的边角料堆了一小堆。苏糖织毛衣一样地盯着她包礼物。' },
+      { who: 'bestie', text: '“信呢？信呢？光有礼物没信，那是行贿，不是告白。”' },
+      { who: 'heroine', text: '写什么好呢。“见字如面”太老派，“在吗”又太没出息……' }
+    ],
+    choices: [
+      { text: '写。把三个月没敢说的话，都放进信封', target: 'c7_n04', effects: [{ stat: 'courage', delta: 5 }, { flag: 'letter_written', value: true }] },
+      { text: '先写个草稿，改三遍再誊清', target: 'c7_n04', effects: [{ stat: 'courage', delta: 3 }, { flag: 'letter_draft', value: true }] },
+      { text: '“信……到时候当面说，行不行？”（挠头）', target: 'c7_n04', effects: [{ stat: 'bestie', delta: 2 }, { flag: 'letter_skip', value: true }] }
+    ]
+  },
+
+  /* 32-写告白信(CP4) */
+  c7_n04: {
+    id: 'c7_n04', chapterId: 'ch07', bg: 'assets/img/32.webp',
+    lines: [
+      { who: 'narrator', text: '笔尖落在纸上的那一刻，心跳比笔尖还快。' },
+      { who: 'narrator', text: '“裴洲：见字如面。其实这封信，我写了整整一个学期——从借出去的错题本那一页开始。”' },
+      { who: 'narrator', text: '苏糖凑过来看了一眼，猛地捂住嘴，眼睛瞪得溜圆。' }
+    ],
+    choices: [
+      { text: '继续写，写到他看懂为止', target: 'c7_n05', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 3 }, { flag: 'letter_deep', value: true }] },
+      { text: '在信的末尾画一朵小小的火烧云', target: 'c7_n05', effects: [{ stat: 'affection', delta: 5 }, { flag: 'letter_cloud', value: true }] },
+      { text: '写到这里就卡住，求助军师', target: 'c7_n05', effects: [{ stat: 'bestie', delta: 4 }] }
+    ]
+  },
+
+  /* 33-镜子前练习告白(CP5;87立绘表情) */
+  c7_n05: {
+    id: 'c7_n05', chapterId: 'ch07', bg: 'assets/img/33.webp',
+    voice: 'voice-ch7-1',
+    lines: [
+      { who: 'narrator', text: '晚上，对着镜子练习。第一遍，声音小得像蚊子哼。第二遍，念到自己的名字就笑场。' },
+      { who: 'narrator', text: '镜子里的人耳尖通红，眼神却一次比一次亮。' },
+      { who: 'heroine', text: '“裴洲。我喜欢你。从挂坠捡到的那天起。”——第七遍，终于完整。' }
+    ],
+    choices: [
+      { text: '把这句录下来，设成明天早上的闹钟', target: 'c7_n06', effects: [{ stat: 'courage', delta: 6 }, { flag: 'alarm_confession', value: true }] },
+      { text: '对着镜子敬了个歪歪扭扭的礼：“阮栀，明天见。”', target: 'c7_n06', effects: [{ stat: 'courage', delta: 4 }, { stat: 'bestie', delta: 2 }] },
+      { text: '还是没底，给苏糖发消息：“万一他……不喜欢我呢？”', target: 'c7_n06', effects: [{ stat: 'bestie', delta: 4 }, { flag: 'doubt_self', value: true }] }
+    ]
+  },
+
+  /* 08-天台晚霞(CP6 限时10秒·勇气值结算) */
+  c7_n06: {
+    id: 'c7_n06', chapterId: 'ch07', bg: 'assets/img/08.webp',
+    heart: true,
+    lines: [
+      { who: 'narrator', text: '告白季的第一个傍晚，天台。晚霞把云烧得和记忆里那枚挂坠一个颜色。' },
+      { who: 'narrator', text: '手机震了一下。是他：“上天台。有东西给你。”' },
+      { who: 'heroine', text: '他也在紧张。可是——可是我现在，上去吗？万一、万一我还没准备好……' }
+    ],
+    choices: [
+      { text: '推开天台的门，走出去', target: 'c7_n07',
+        effects: [{ stat: 'courage', delta: 8 }, { stat: 'affection', delta: 4 }, { flag: 'went_rooftop', value: true }],
+        timer: { sec: 10, timeoutTarget: 'c7_n06t', effects: [{ stat: 'courage', delta: -4 }, { flag: 'ch7_timed_miss', value: true }] } },
+      { text: '先回消息：“等我两分钟。”（在楼梯间把呼吸调匀）', target: 'c7_n07', effects: [{ stat: 'courage', delta: 4 }, { flag: 'went_rooftop', value: true }] },
+      { text: '回：“天台见。”然后深呼吸，数到三', target: 'c7_n07', effects: [{ stat: 'courage', delta: 5 }, { flag: 'went_rooftop', value: true }] }
+    ]
+  },
+  c7_n06t: {
+    id: 'c7_n06t', chapterId: 'ch07', bg: 'assets/img/08.webp',
+    lines: [
+      { who: 'narrator', text: '她盯着那个“上天台”看了很久很久，久到晚霞塌成了夜色。' },
+      { who: 'narrator', text: '最后回的是：“……有点困，明天再说？”下楼的时候，每一步都在后悔。' },
+      { who: 'heroine', text: '明天。还有明天。——可告白季，没有那么多明天。' }
+    ],
+    next: 'c7_n07'
+  },
+
+  /* 77-挂坠来历揭晓(CP7 隐藏判定) */
+  c7_n07: {
+    id: 'c7_n07', chapterId: 'ch07', bg: 'assets/img/77.webp',
+    lines: [
+      { who: 'narrator', text: '天台上，晚风把晚霞吹成温柔的紫。他靠在栏杆边，手里捏着一个小盒子。' },
+      { who: 'hero', text: '“环扣。上次说给你配的。”盒子递过来，他忽然又开口，“——其实，看见你这枚挂坠的时候，我就想起来一件事。”' },
+      { who: 'hero', text: '“我奶奶，也有一枚。一模一样的火烧云。”' }
+    ],
+    choices: [
+      {
+        text: '（“……我奶奶也有一枚。”（把书包里那枚的刻字讲给他听）',
+        target: 'c7_n08',
+        requireFlag: { pendant_secret_seen: true, pendant_clue: true },
+        unavailableText: '需要更早的线索：第1章夜里辨认过刻字 + 第3章顾野提过挂坠（碎片没集齐）',
+        effects: [{ stat: 'affection', delta: 8 }, { stat: 'courage', delta: 5 }, { flag: 'pendant_origin', value: true }]
+      },
+      { text: '“真的？——难怪他说，丢了就难找了。”（打岔）', target: 'c7_n08', effects: [{ stat: 'affection', delta: 3 }] },
+      { text: '接过盒子，小声道谢，没敢接这句话', target: 'c7_n08', effects: [{ stat: 'affection', delta: 2 }, { stat: 'courage', delta: 1 }] }
+    ]
+  },
+
+  /* 34-星空天台(CP8 夜谈) */
+  c7_n08: {
+    id: 'c7_n08', chapterId: 'ch07', bg: 'assets/img/34.webp',
+    heart: true,
+    lines: [
+      { who: 'narrator', text: '夜色落下来，星星一颗一颗爬满天幕。天台上安静得能听见彼此的呼吸。' },
+      { who: 'narrator', text: '告白季才刚刚开始。有些话已经在喉咙口排着队，可今晚，谁都没有先说。' },
+      { who: 'hero', text: '“那个——毕业礼之前，我有件事想办。”他望着天，“……你陪陪我，行吗？”' }
+    ],
+    choices: [
+      { text: '“好啊。你的事，我都陪。”（眼睛亮亮地答应）', target: 'c7_n09', effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }] },
+      { text: '“什么事？现在能说吗？”（故作镇定）', target: 'c7_n09', effects: [{ stat: 'courage', delta: 3 }] },
+      { text: '星星掉进眼睛里，她“嗯”了一声，耳尖发烫', target: 'c7_n09', effects: [{ stat: 'affection', delta: 4 }] }
+    ]
+  },
+
+  /* 章末钩子(39-立绘-男主校服 人物卡) */
+  c7_n09: {
+    id: 'c7_n09', chapterId: 'ch07', bg: '', type: 'chapterEnd',
+    sprites: [{ who: 'hero', img: 'assets/img/cut/39.png', pos: 'center' }],
+    lines: [
+      { who: 'narrator', text: '下天台的时候，他把那枚新环扣塞回她手心，很轻地说：' },
+      { who: 'hero', text: '“毕业礼那天。我把奶奶的故事，还有——我的答案，都带来。”' },
+      { who: 'heroine', text: '答案？什么答案。他的心跳，怎么比我的还乱。' }
+    ],
+    hookText: '樱花树下、毕业合影、抛向天空的学士帽——第八章《告白与毕业》',
+    next: 'c8_n00',
+    nextLabel: '进入第八章 · 告白与毕业'
+  }
+});
