@@ -15,9 +15,9 @@ window.addNodes({
   c2_n01: {
     id: 'c2_n01', chapterId: 'ch02', bg: 'assets/img/44.webp',
     amb: 'classroom',
-    sprites: [{ who: 'heroine', img: 'assets/img/cut/37.png', pos: 'left' }],
+    sprites: [{ who: 'heroine', img: 'assets/img/cut/37.png', pos: 'left' }, { who: 'hero', img: 'assets/img/cut/39.png', pos: 'right', dim: true }],
     lines: [
-      { who: 'narrator', text: '开学第二周，班里调整座位。阮栀抱着书包站在新位置——第三排中间。' },
+      { who: 'narrator', text: '分班调整那天，阮栀被调进了高一（3）班。她抱着书包站在新位置——第三排中间。' },
       { who: 'narrator', text: '前座那个背影，白得晃眼的校服，她化成灰都认得。' },
       { who: 'heroine', text: '裴洲……昨天的“路边好人”，今天成了我的前桌。' },
       { who: 'heroine', text: '完了，以后上课抬头低头，全是他。' }
@@ -31,11 +31,12 @@ window.addNodes({
   /* 02-教室初见(正式作为同学打招呼;立绘39男主校服) */
   c2_n02: {
     id: 'c2_n02', chapterId: 'ch02', bg: 'assets/img/02.webp',
-    amb: 'classroom', voice: 'voice-ch2-1',
+    amb: 'classroom', voiceOnLine: [{ line: 2, file: 'voice-ch2-1' }],
     lines: [
       { who: 'narrator', text: '前座转过身来，果然正是他。晨光落在课桌上，他手里还转着笔。' },
       { who: 'hero', text: '“后座。这么巧。”' },
-      { who: 'hero', text: '“挂坠还戴着？环扣我托人配过了，改天给你。——阮栀，对吧。座位表我看过好几遍。”' },
+      { who: 'heroine', text: '原来……我们是同班同学呀。以后，请多指教。' },
+      { who: 'hero', text: '“挂坠还戴着？环扣裂着，先别戴。”他顿了顿，忽然说，“分班表发下来那天，我翻来覆去看了好几遍——想看看，你在哪个班。”' },
       { who: 'heroine', text: '他、他连我的名字都……？' }
     ],
     choices: [

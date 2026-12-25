@@ -84,18 +84,18 @@ window.addNodes({
   c3_rr2: {
     id: 'c3_rr2', chapterId: 'ch03', bg: 'assets/img/17.webp',
     enterEffects: [{ stat: 'affection', delta: 3 }],
-    amb: 'playground', voice: 'voice-ch3-1', cheer: true,
+    amb: 'playground', cheer: true, voiceOnLine: [{ line: 2, file: 'voice-ch3-1' }],
     lines: [
       { who: 'narrator', text: '正式比赛。第三棒被超了半条道，到阮栀手里时，班级还落后两个身位。' },
       { who: 'narrator', text: '她听见看台上全班在喊她的名字，也听见另一个声音，比谁都响——' },
-      { who: 'hero', text: '“阮栀！别停！”' }
+      { who: 'hero', text: '加油！最后一圈了！阮栀，我在终点等你！' }
     ],
     next: 'c3_rr3'
   },
   /* 冲线后节点(语音 voice-ch3-2 对应段落;同段变体共用17图) */
   c3_rr3: {
     id: 'c3_rr3', chapterId: 'ch03', bg: 'assets/img/17.webp',
-    amb: 'playground', voice: 'voice-ch3-2',
+    amb: 'playground', voiceOnLine: [{ line: 1, file: 'voice-ch3-2' }],
     lines: [
       { who: 'narrator', text: '冲线。班级第二——差一点点，但没有一个人停下来。' },
       { who: 'heroine', text: '我……我跑到了！你看见了吗，我真的跑到了！' }

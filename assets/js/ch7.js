@@ -17,7 +17,7 @@ window.addNodes({
     id: 'c7_n01', chapterId: 'ch07', bg: 'assets/img/76.webp',
     amb: 'milkytea',
     lines: [
-      { who: 'narrator', text: '高三，在文化节的烟火声里悄悄开了场。告白季——一年里最让人期待、又最让人发怵的时节。' },
+      { who: 'narrator', text: '高二，就这样悄悄过去了。高三——在没人察觉的时候，开了场。告白季，一年里最让人期待、又最让人发怵的时节。' },
       { who: 'narrator', text: '奶茶店里，苏糖把一支笔拍在桌上，像军师拍作战地图。' },
       { who: 'bestie', text: '“听好了阮栀军师：第一，礼物；第二，信；第三，时机。三样齐了，再去天台——”' },
       { who: 'bestie', text: '“你去年欠我的那顿奶茶，就用好消息抵吧。”' }
@@ -46,7 +46,7 @@ window.addNodes({
 
   /* 75-变体:包装与信(CP3) */
   c7_n03: {
-    id: 'c7_n03', chapterId: 'ch07', bg: 'assets/img/75.webp',
+    id: 'c7_n03', chapterId: 'ch07', bg: 'assets/img/32.webp',
     lines: [
       { who: 'narrator', text: '台灯下，包装纸的边角料堆了一小堆。苏糖织毛衣一样地盯着她包礼物。' },
       { who: 'bestie', text: '“信呢？信呢？光有礼物没信，那是行贿，不是告白。”' },
@@ -77,11 +77,12 @@ window.addNodes({
   /* 33-镜子前练习告白(CP5;87立绘表情) */
   c7_n05: {
     id: 'c7_n05', chapterId: 'ch07', bg: 'assets/img/33.webp',
-    voice: 'voice-ch7-1',
+    voiceOnLine: [{ line: 3, file: 'voice-ch7-1' }],
     lines: [
       { who: 'narrator', text: '晚上，对着镜子练习。第一遍，声音小得像蚊子哼。第二遍，念到自己的名字就笑场。' },
       { who: 'narrator', text: '镜子里的人耳尖通红，眼神却一次比一次亮。' },
-      { who: 'heroine', text: '“裴洲。我喜欢你。从挂坠捡到的那天起。”——第七遍，终于完整。' }
+      { who: 'heroine', text: '“裴洲。我喜欢你。从挂坠捡到的那天起。”——第七遍，终于完整。' },
+      { who: 'heroine', text: '明天就是告白季了……这一次，我不想再错过了。' }
     ],
     choices: [
       { text: '把这句录下来，设成明天早上的闹钟', target: 'c7_n06', effects: [{ stat: 'courage', delta: 6 }, { flag: 'alarm_confession', value: true }] },

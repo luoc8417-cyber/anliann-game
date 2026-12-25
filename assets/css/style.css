@@ -11,22 +11,37 @@
 html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
   font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   overflow:hidden;}
-#app{position:fixed;inset:0;}
-.screen{position:absolute;inset:0;display:none;}
+#app{position:fixed;inset:0;z-index:1;}
+/* 舞台侧填充层(#side-fill):容器外空区=同场景图模糊延展,提亮避免发黑(江月第三轮B) */
+#side-fill{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:var(--scene-bg,none);background-size:cover;background-position:center;
+  filter:blur(28px) brightness(.88) saturate(1.25);transform:scale(1.12);
+  opacity:0;transition:opacity .45s;}
+body.stage-portrait #side-fill,body.stage-landscape #side-fill{opacity:1;}
+.screen{position:absolute;inset:0;display:none;z-index:1;}
 .screen.active{display:block;}
 .hidden{display:none !important;}
+
+/* ===== 江月第三轮: 真横竖屏舞台容器(竖版=9:16居中,横版=16:9居中;侧边同图模糊延展,不留黑边) ===== */
+body.stage-portrait .screen{left:50%;right:auto;top:0;bottom:0;transform:translateX(-50%);width:min(100vw,calc(100vh * 9 / 16));}
+body.stage-landscape .screen{top:50%;bottom:auto;left:0;right:0;transform:translateY(-50%);height:min(100vh,calc(100vw * 9 / 16));}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:var(--scene-bg,none);background-size:cover;background-position:center;
+  filter:blur(30px) brightness(.85) saturate(1.2);transform:scale(1.15);
+  opacity:0;transition:opacity .45s;}
+body.stage-portrait::before,body.stage-landscape::before{opacity:1;}
 
 /* ================= 首页(江月主页排版细则) ================= */
 #screen-title.active{display:block;}
 .title-bg{position:absolute;inset:0;
-  background:url("../img/homepage-key-visual.webp") center/cover no-repeat;
-  /* 窗口变窄时保住两人和挂坠: 焦点略偏上中 */
-  background-position:center 38%;}
+  background:url("../img/homepage-key-visual.webp") center/contain no-repeat;
+  /* 江月第三轮B: contain保住两人的脸和挂坠不被裁切;非16:9窗口的空边由body::before模糊主视觉填充,无黑边 */
+  background-color:transparent;}
 .title-shade{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top, rgba(24,12,26,.55) 0%, rgba(24,12,26,.12) 34%, transparent 55%);}
 /* 标题区(顶部天空): logo透明图(含副标题)+心形装饰 —— 江月第三轮: 图放大居中天空区,HTML副标题已删(图内自带) */
 .title-top{position:absolute;top:4vh;left:0;right:0;z-index:3;text-align:center;pointer-events:none;padding:0 12px;}
-.title-logo{width:min(88vw,680px);max-width:94vw;height:auto;display:block;margin:0 auto;
+.title-logo{width:min(86%,640px);max-width:94%;height:auto;display:block;margin:0 auto;
   filter:drop-shadow(0 4px 18px rgba(90,30,60,.45));
   animation:titleBreath 4.5s ease-in-out infinite;}
 .title-heart{margin:8px auto 0;font-size:14px;color:#ff8fae;letter-spacing:8px;
@@ -39,7 +54,7 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 /* 菜单区: 整体下移+缩小,不挡男主递挂坠的手和挂坠(江月第三轮#3 + Codex实测:
    挂坠/手在画面高60-79%,按钮组压到~120px沉底,顶边<80%即完全避开) */
 .title-menu-wrap{position:absolute;left:0;right:0;bottom:1vh;z-index:3;display:flex;justify-content:center;padding:0 12px;}
-.title-menu{display:flex;flex-direction:column;gap:3px;width:min(60vw,210px);margin:0 auto;}
+.title-menu{display:flex;flex-direction:column;gap:3px;width:min(56%,210px);margin:0 auto;}
 .title-menu .btn{padding:4px 10px;font-size:12px;border-radius:10px;letter-spacing:1px;}
 /* 半透明描边按钮 */
 .title-menu .btn,.title-menu .btn:disabled{
@@ -50,11 +65,15 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
   letter-spacing:3px;}
 .title-menu .btn:hover{background:rgba(255,255,255,.22);}
 .title-menu .btn:disabled{border-color:rgba(255,235,225,.3);color:rgba(255,255,255,.45);}
-/* 首页右上角小开关 */
-.title-toggles{position:absolute;top:14px;right:14px;z-index:4;display:flex;gap:8px;}
-.tgl{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,235,225,.7);
-  background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer;backdrop-filter:blur(3px);}
-.tgl.off{opacity:.45;text-decoration:line-through;}
+/* 首页右上角快捷开关(江月第三轮补充#3: 放大、高对比、徽标放进按钮内) */
+.title-toggles{position:absolute;top:12px;right:12px;z-index:4;display:flex;gap:8px;}
+.tgl{width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,235,225,.7);
+  background:rgba(24,14,30,.78);color:#fff;font-size:17px;cursor:pointer;backdrop-filter:blur(4px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  text-shadow:0 1px 3px rgba(0,0,0,.55);}
+.tgl:hover{background:rgba(24,14,30,.92);}
+.tgl.off{opacity:.55;}
+.tgl .mini{position:static;font-size:10px;line-height:1;color:#ffd9a3;background:none;padding:0;}
 /* 花瓣/光点动效 */
 .title-petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;}
 .petal{position:absolute;top:-6vh;border-radius:60% 40% 55% 45%;
@@ -145,14 +164,14 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 
 /* 限时条 */
 .timer-bar{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:7;
-  width:min(80vw,420px);background:rgba(30,18,36,.8);border-radius:12px;padding:8px 12px;}
+  width:min(80%,420px);background:rgba(30,18,36,.8);border-radius:12px;padding:8px 12px;}
 .timer-label{color:#ffd9a3;font-size:12px;margin-bottom:5px;text-align:center;}
 .timer-track{height:8px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;}
 .timer-fill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#ffd9a3,#e7799a);}
 
-/* 对话框(江月#5: 压矮,随内容收缩) */
+/* 对话框(江月#5: 压矮,随内容收缩;宽度跟随舞台容器) */
 .dialogue{position:absolute;left:0;right:0;bottom:0;z-index:5;
-  margin:0 auto 14px;width:min(94vw,860px);
+  margin:0 auto 14px;width:min(94%,860px);
   background:var(--panel);border-radius:16px;box-shadow:var(--shadow);
   padding:12px 20px 16px;cursor:pointer;backdrop-filter:blur(6px);
   border:1px solid rgba(255,255,255,.5);}
@@ -169,7 +188,7 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 /* 选项 */
 .choices{position:absolute;left:0;right:0;bottom:0;top:0;z-index:6;
   display:flex;flex-direction:column;justify-content:center;gap:12px;
-  padding:0 16px;width:min(94vw,560px);margin:0 auto;}
+  padding:0 16px;width:min(94%,560px);margin:0 auto;}
 /* 人物卡/章末卡: 按钮沉底,避开人物脸 */
 .choices.card-mode{justify-content:flex-end;padding-bottom:26px;}
 .choice{appearance:none;border:0;cursor:pointer;font:inherit;text-align:left;
@@ -242,7 +261,9 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
   padding:4px 14px;border-radius:20px;background:linear-gradient(135deg,var(--gold),var(--accent));margin-bottom:12px;}
 .ending-title{margin:0 0 12px;font-size:26px;color:#a44b6c;}
 .ending-desc{margin:0 0 16px;font-size:15px;line-height:1.85;color:#5a4c56;}
-.ending-stats{margin-bottom:20px;font-size:13px;color:#8a7a86;line-height:1.9;}
+.ending-stats{margin-bottom:14px;font-size:13px;color:#8a7a86;line-height:1.9;}
+/* 结局页制作组字幕(江月第三轮#六/补充: 四人齐全,沫空在前) */
+.ending-credits{margin-bottom:18px;font-size:11.5px;color:#a4939f;line-height:1.9;letter-spacing:.5px;}
 .ending-box .title-menu{width:auto;}
 .ending-box .btn{background:linear-gradient(135deg,var(--accent),#d45f84);border:0;}
 
@@ -255,7 +276,7 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 @media (max-width:560px){
   .title-bg{background-position:center 30%;}
   .title-top{top:3vh;}
-  .title-logo{width:min(90vw,480px);}
+  .title-logo{width:min(90%,480px);}
   .title-heart{margin:6px auto 0;font-size:12px;}
   .game-sub{font-size:12px;letter-spacing:3px;}
   .title-menu-wrap{bottom:1vh;}
@@ -266,29 +287,30 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
   .sprite.on-card{height:52%;bottom:22%;}
 }
 
-/* ================= 画面方向舞台(玩家可选 横版/竖版/自动) ================= */
+/* ================= 画面方向舞台(玩家可选 横版/竖版/自动;容器规则见文件顶部) ================= */
 /* 竖版舞台:紧凑手机式布局 */
 body.stage-portrait .title-bg{background-position:center 30%;}
 body.stage-portrait .title-top{top:3vh;}
-body.stage-portrait .title-logo{width:min(90vw,480px);}
+body.stage-portrait .title-logo{width:min(90%,480px);}
 body.stage-portrait .title-heart{margin:6px auto 0;font-size:12px;}
 body.stage-portrait .game-sub{font-size:12px;letter-spacing:3px;}
 body.stage-portrait .title-menu-wrap{bottom:1vh;}
-body.stage-portrait .title-menu{gap:3px;width:min(64vw,190px);}
+body.stage-portrait .title-menu{gap:3px;width:min(70%,190px);}
 body.stage-portrait .title-menu .btn{padding:4px 10px;font-size:12px;}
-body.stage-portrait .dialogue{width:min(94vw,520px);padding:10px 16px 14px;}
+body.stage-portrait .dialogue{width:min(94%,520px);padding:10px 16px 14px;}
 body.stage-portrait .text{font-size:15.5px;}
-body.stage-portrait .choices{width:min(94vw,480px);}
+body.stage-portrait .choices{width:min(94%,480px);}
 body.stage-portrait .sprite{height:64%;}
 body.stage-portrait .sprite.on-card{height:52%;bottom:22%;}
 body.stage-portrait .stats-panel{width:220px;}
-body.stage-portrait .timer-bar{width:min(88vw,360px);}
-/* 横版舞台:宽屏影院式布局 */
-body.stage-landscape .title-logo{width:min(62vw,600px);}
+body.stage-portrait .timer-bar{width:min(88%,360px);}
+/* 横版舞台:宽屏影院式布局(人物卡节点放大利用画面 — 江月第三轮补充#5) */
+body.stage-landscape .title-logo{width:min(62%,600px);}
 body.stage-landscape .title-top{top:4.5vh;}
-body.stage-landscape .dialogue{width:min(94vw,860px);}
-body.stage-landscape .choices{width:min(94vw,560px);}
+body.stage-landscape .dialogue{width:min(94%,860px);}
+body.stage-landscape .choices{width:min(94%,560px);}
 body.stage-landscape .sprite{height:78%;}
+body.stage-landscape .sprite.on-card{height:80%;bottom:14%;}
 body.stage-landscape .stats-panel{width:252px;}
 /* 方向切换分段控件(设置页) */
 .seg{display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid #d8c8d2;}
@@ -297,9 +319,6 @@ body.stage-landscape .stats-panel{width:252px;}
 .seg button + button{border-left:1px solid #e5d7e0;}
 .seg button.on{background:linear-gradient(135deg,var(--accent),#d45f84);color:#fff;}
 .set-hint{font-size:11.5px;color:#a4939f;line-height:1.6;margin:2px 0 10px;}
-/* 首页方向切换按钮的当前模式提示 */
-.tgl.orient-landscape::after,.tgl.orient-portrait::after,.tgl.orient-auto::after{
-  content:"";position:absolute;}
-#tgl-orient{position:relative;}
-#tgl-orient .mini{position:absolute;bottom:-3px;right:-3px;font-size:9px;line-height:1;
-  background:rgba(30,18,36,.9);border-radius:6px;padding:1px 3px;color:#ffd9a3;}
+/* 确认框按钮(江月第三轮#七) */
+.confirm-btns{display:flex;gap:12px;justify-content:center;margin-top:8px;}
+.confirm-btns .btn{padding:11px 26px;font-size:15px;}

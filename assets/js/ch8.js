@@ -63,9 +63,9 @@ window.addNodes({
 
   /* 36-变体:合影之后(CP4 苏糖告别) */
   c8_n03: {
-    id: 'c8_n03', chapterId: 'ch08', bg: 'assets/img/36.webp',
+    id: 'c8_n03', chapterId: 'ch08', bg: 'assets/img/89.webp',
     lines: [
-      { who: 'narrator', text: '散场前，苏糖在操场看台下面等着她，手里攥着两瓶汽水。' },
+      { who: 'narrator', text: '抛帽的喧腾还没落下去，苏糖就在操场边上等着她了，手里攥着两瓶汽水。' },
       { who: 'bestie', text: '“十年应交，毕业快乐。”她把一瓶塞过来，“——认识你，是我这辈子最赚的买卖。”' }
     ],
     choices: [
@@ -125,7 +125,7 @@ window.addNodes({
   /* 35-变体(CP8 终局判定:6+1结局) */
   c8_n07: {
     id: 'c8_n07', chapterId: 'ch08', bg: 'assets/img/35.webp',
-    heart: true, voice: 'voice-ch8-1',
+    heart: true,
     lines: [
       { who: 'narrator', text: '风把花瓣卷成小小的漩涡。两封信都在彼此手里，谁都没有先拆。' },
       { who: 'narrator', text: '“阮栀。”他叫她的名字，声音轻得会被风刮走，“——毕业快乐。”' },
@@ -140,7 +140,8 @@ window.addNodes({
         effects: [{ stat: 'affection', delta: 5 }]
       },
       {
-        text: '“裴洲——我喜欢你。从挂坠捡到的那天起，到现在。”',
+        text: '我喜欢你。从火烧云那天起，就一直喜欢你。',
+        voice: 'voice-ch8-1',
         target: 'c8_e_sweet1',
         requirements: [{ stat: 'affection', op: '>=', value: 70 }, { stat: 'courage', op: '>=', value: 60 }],
         unavailableText: '需要 好感度 ≥ 70 且 勇气值 ≥ 60（这句话需要攒够了底气）',
@@ -181,11 +182,11 @@ window.addNodes({
   /* ---- 甜蜜告白线:78拥抱场景 + 尾声(CP8.5) ---- */
   c8_e_sweet1: {
     id: 'c8_e_sweet1', chapterId: 'ch08', bg: 'assets/img/78.webp',
-    voice: 'voice-ch8-2',
+    voiceOnLine: [{ line: 1, file: 'voice-ch8-2' }],
     lines: [
       { who: 'narrator', text: '他愣了两秒，然后，那个攒了三个学期的答案，终于有了着落——' },
-      { who: 'hero', text: '“……我也是。”他把信塞回她手里，声音在抖，手臂却收得很紧，“从你把挂坠捡起来那天，我也是。”' },
-      { who: 'narrator', text: '樱花落在两个人肩上。毕业礼的欢呼声从很远的地方涌过来。' }
+      { who: 'hero', text: '宝宝，你的暗恋，我早就看见了。这次，换我先说——我喜欢你！' },
+      { who: 'narrator', text: '他说完，把信塞回她手里，声音在抖，手臂却收得很紧。樱花落在两个人肩上，毕业礼的欢呼声从很远的地方涌过来。' }
     ],
     choices: [
       { text: '“那——志愿表，我们要填同一座城市的。”（破涕为笑）', target: 'c8_e_sweet', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 3 }, { flag: 'sweet_future', value: true }] },

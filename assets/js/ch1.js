@@ -1,74 +1,71 @@
 /* ============================================================
  * 第一章 · 火烧云与挂坠(初遇)
- * 选择点 8 个(CP1 修挂坠 / CP2 找挂坠·三支汇入同段 / CP3 限时·追不追上去 /
+ * 选择点 8 个(CP1 修挂坠 / CP2 找挂坠 / CP3 限时·接过挂坠的瞬间 /
  *  CP4 答谢方式 / CP5 校门口对话 / CP6 公交站 / CP7 夜里看挂坠 / CP8 座位表)
- * 限时选择 1 个: CP3 追不追上去道谢(12秒,超时走"错过"分支 missed_chase)
- * 用图: 00开场火烧云 / 57发现链子松 / 01放学找挂坠 / 56发现他拾到挂坠·追自行车 /
- *       52递还挂坠特写 / 09校门口黄昏 / 11公交站台 / 10卧室夜晚看挂坠 /
- *       50校门口清晨(座位表) / 87章末卡(女主害羞表情)
+ * 限时选择 1 个: CP3(15秒,超时走"错过"分支 missed_chase)
+ * 用图(江月第三轮F/Codex实测画面内容后重排,一段一图):
+ *  00 序章·闪回(两人在晚霞下递还挂坠,明确标注) / 57 卧室书桌端详挂坠·链子松 /
+ *  01 放学路独自翻找(远处少年骑车而来) / 56 他停在她身旁·她蹲翻书包 /
+ *  52 递还挂坠特写 / 09 校门口黄昏·报名字 / 11 公交站台 / 10 卧室床上看挂坠 /
+ *  50 校门口清晨空景(座位表, n12+n13同段)
  * ============================================================ */
 window.addNodes({
 
-  /* 00-画风样板-火烧云挂坠:开场 */
+  /* 00-画风样板-火烧云挂坠:序章闪回(画面=两人在晚霞下递还挂坠;按4.1规则明确标注) */
   c1_n01: {
     id: 'c1_n01', chapterId: 'ch01', bg: 'assets/img/00.webp',
     lines: [
-      { who: 'narrator', text: '放学后的天空烧成一片橙红，把整条放学路都染成了暖色。' },
-      { who: 'narrator', text: '阮栀站在教室窗边，捏着书包带子发呆。人越多，她越想把自己缩进壳里。' },
-      { who: 'heroine', text: '今天的火烧云……像奶奶留下的那枚挂坠的颜色。' },
-      { who: 'narrator', text: '那枚火烧云挂坠是奶奶留给她的唯一念想。高中生活已经乱糟糟的了，她只想把重要的东西牢牢抓在手里。' }
+      { who: 'narrator', text: '(序章 · 闪回——那个被晚霞烧红的傍晚)' },
+      { who: 'narrator', text: '晚霞底下，一个男生举着一枚小小的挂坠，女生低着头看它。放学的流程和自行车流从旁边过去，世界忽然变得很安静。' },
+      { who: 'narrator', text: '三年来，阮栀只看他的背影看到过无数次。她从没想过，弄丢最重要东西的那天，会离他这么近。' },
+      { who: 'heroine', text: '(那一晚的火烧云……就像妈妈送我的挂坠的颜色。)' }
     ],
     next: 'c1_n02'
   },
 
-  /* 57-挂坠在书包里发现:链子松了(CP1) */
+  /* 57-卧室书桌端详挂坠:链子松了(CP1) */
   c1_n02: {
     id: 'c1_n02', chapterId: 'ch01', bg: 'assets/img/57.webp',
     lines: [
-      { who: 'narrator', text: '她拉开书包拉链想再看一眼挂坠——指尖碰到硬物的瞬间，心却沉了半拍。' },
+      { who: 'narrator', text: '当晚回到家，阮栀把挂坠从书包里拿出来，坐在书桌前，借着台灯端详。' },
+      { who: 'narrator', text: '指尖碰到硬物的瞬间，心却沉了半拍。' },
       { who: 'heroine', text: '挂坠的链子……松了。环扣裂了一道口子，随时会断的样子。' },
-      { who: 'heroine', text: '要不要现在就修？可放学路上人好多……' }
+      { who: 'heroine', text: '(要不要今晚就修?可这环扣裂得厉害，我手笨……)' }
     ],
     choices: [
       { text: '现在就动手，把链子重新穿好', target: 'c1_n04', effects: [{ stat: 'courage', delta: 6 }] },
-      { text: '先收起来，回家再让奶奶帮忙修', target: 'c1_n04', effects: [{ stat: 'courage', delta: 2 }, { flag: 'fixed_later', value: true }] }
+      { text: '先收起来，明天再让妈妈帮忙修', target: 'c1_n04', effects: [{ stat: 'courage', delta: 2 }, { flag: 'fixed_later', value: true }] }
     ]
   },
 
-
-
-  /* 01-放学找挂坠(CP2 三种找法) */
+  /* 01-放学路独自翻找(画面:女主前景翻找,右侧少年骑车而来)(CP2) */
   c1_n04: {
     id: 'c1_n04', chapterId: 'ch01', bg: 'assets/img/01.webp',
     lines: [
-      { who: 'narrator', text: '第二天放学，阮栀走在放学路上，翻开书包想再看一眼挂坠——不在内袋里。' },
-      { who: 'heroine', text: '明明昨天还在的……难道掉在路上了？！' },
-      { who: 'narrator', text: '她把书包倒了个底朝天。课本、水杯、半包饼干……而侧袋的拉链，似乎并没有完全拉上。' }
+      { who: 'narrator', text: '第二天放学，阮栀沿着放学路一段一段地找。挂坠不在书包内袋里——明明昨天还在的。' },
+      { who: 'heroine', text: '难道掉在路上了?！' },
+      { who: 'narrator', text: '路的尽头，一个穿蓝白校服的少年骑着自行车朝她过来。她低下头，不想被认出来。' }
     ],
     choices: [
-      { text: '自己沿着放学路慢慢找一遍', target: 'c1_n06', effects: [{ stat: 'courage', delta: 4 }] },
-      { text: '请值日生帮忙一起查失物箱', target: 'c1_n06', effects: [{ stat: 'bestie', delta: 2 }] },
-      { text: '再翻一遍书包夹层，不肯放弃', target: 'c1_n06', effects: [{ stat: 'courage', delta: 2 }, { flag: 'careful', value: true }] }
+      { text: '继续找，不到天黑不放弃', target: 'c1_n06', effects: [{ stat: 'courage', delta: 4 }] },
+      { text: '先去校门口的失物箱翻一遍', target: 'c1_n06', effects: [{ stat: 'bestie', delta: 2 }] },
+      { text: '把书包每个夹层再翻一遍', target: 'c1_n06', effects: [{ stat: 'courage', delta: 2 }, { flag: 'careful', value: true }] }
     ]
   },
 
-
-
-
-  /* 56-发现拾到挂坠的人·追不追上去(CP3 限时12秒) */
+  /* 56-他停在她身旁·她蹲翻书包(画面吻合)(CP3 限时15秒) */
   c1_n06: {
     id: 'c1_n06', chapterId: 'ch01', bg: 'assets/img/56.webp',
     heart: true,
     lines: [
       { who: 'narrator', text: '她沿放学路找了个遍，掀开过失物箱，也翻过书包夹层——那枚小小的火烧云挂坠，杳无音讯。' },
-      { who: 'narrator', text: '拐过校门口的小路，她猛地停住——' },
-      { who: 'narrator', text: '路灯下，一个穿蓝白校服的少年停在自行车旁，修长的手指捏着一样东西，正对着灯光看。' },
-      { who: 'heroine', text: '那是……我的挂坠！火烧云的挂坠！' },
-      { who: 'narrator', text: '少年似乎察觉有人看他，回过头来。暮色里，他的眼睛很亮。' }
+      { who: 'narrator', text: '她蹲下来，把书包底朝天地抖着做最后的努力。自行车停在了她旁边。' },
+      { who: 'narrator', text: '少年在她身旁弯下腰，摊开手——掌心里，那枚小小的火烧云挂坠映着晚霞。环扣，裂着。' },
+      { who: 'heroine', text: '那是……我的挂坠！火烧云的挂坠！' }
     ],
     choices: [
-      { text: '拔腿追上去，大喊“等等！”', target: 'c1_n07a', effects: [{ stat: 'courage', delta: 10 }, { stat: 'affection', delta: 4 }, { flag: 'chased', value: true }] },
-      { text: '站在原地，扬声喊住他', target: 'c1_n07b', effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 2 }] },
+      { text: '伸手去接，连声说"谢谢"', target: 'c1_n07a', effects: [{ stat: 'courage', delta: 10 }, { stat: 'affection', delta: 4 }, { flag: 'chased', value: true }] },
+      { text: '僵在原地，声音卡在喉咙里', target: 'c1_n07b', effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 2 }] },
       {
         text: '……（大脑一片空白，脚像钉在了原地）',
         target: 'c1_n07c',
@@ -84,64 +81,61 @@ window.addNodes({
   c1_n07a: {
     id: 'c1_n07a', chapterId: 'ch01', bg: 'assets/img/56.webp',
     lines: [
-      { who: 'narrator', text: '“等等！——那个挂坠、挂坠是我的！”' },
-      { who: 'narrator', text: '她的声音劈了叉，自己也吓了一跳。少年回过头，却没有不耐烦，反而把自行车蹬向她这边。' },
-      { who: 'hero', text: '“我正要找失主。你在路边翻了快二十分钟了吧。”' }
+      { who: 'narrator', text: '"谢谢——"她伸手去接，慌乱间指尖擦过他的掌心，两个人都顿了一下。' },
+      { who: 'hero', text: '"我正要找失主。你在路边翻了快二十分钟了吧。"' },
+      { who: 'narrator', text: '他把挂坠放回她掌心，反而皱起眉，检查起那道裂开的环扣。' }
     ],
     next: 'c1_n08'
   },
   c1_n07b: {
     id: 'c1_n07b', chapterId: 'ch01', bg: 'assets/img/56.webp',
     lines: [
-      { who: 'narrator', text: '“等、等一下——！”她扬声喊住，声音在路口散开。' },
-      { who: 'narrator', text: '少年停下车，回头看见一个涨红了脸的女生，愣了一下，然后慢慢骑了回来。' },
-      { who: 'hero', text: '“你的？我正要找失主。它在地上躺着，环扣都裂了。”' }
+      { who: 'narrator', text: '她张了张嘴，只挤出极轻的一句"谢、谢谢"。' },
+      { who: 'hero', text: '"环扣裂了。"少年看了她两秒，把挂坠递到她眼前，"这样拿着，还会再掉的。"' }
     ],
     next: 'c1_n08'
   },
   c1_n07c: {
     id: 'c1_n07c', chapterId: 'ch01', bg: 'assets/img/56.webp',
     lines: [
-      { who: 'narrator', text: '她张了张嘴。少年的车已经启动了，车尾汇进晚高峰的车流，眨眼就没了影子。' },
-      { who: 'heroine', text: '完了……挂坠、挂坠还在他手上……' },
-      { who: 'narrator', text: '她站在原地，鼻子发酸。那是奶奶留给她的东西啊。' }
+      { who: 'narrator', text: '她的大脑一片空白，脚像钉在了原地。少年叹了口气，把挂坠轻轻放进她的掌心。' },
+      { who: 'hero', text: '"很重要的样子。拿好。"' },
+      { who: 'heroine', text: '(完了……好不容易遇见他，自己只会点头。)' }
     ],
     next: 'c1_n08'
   },
 
-  /* 52-递还挂坠特写(CP4 答谢方式) */
+  /* 52-递还挂坠特写(CP4 答谢方式;语音行级绑定) */
   c1_n08: {
     id: 'c1_n08', chapterId: 'ch01', bg: 'assets/img/52.webp',
-    voice: 'voice-ch1-1',
+    voiceOnLine: [{ line: 1, file: 'voice-ch1-2' }, { line: 3, file: 'voice-ch1-1' }],
     lines: [
-      { who: 'narrator', text: '少年捏着那枚挂坠，就着灯光检查裂开的环扣，眉头微微皱着。' },
-      { who: 'hero', text: '“环扣裂了，还会再掉的。——喏，拿好。”' },
-      { who: 'narrator', text: '挂坠带着一点他的手心的温度，落回她掌心里。路灯嗡嗡地响，她的心跳却比路灯还吵。' },
-      { who: 'heroine', text: '“谢、谢谢……！”' }
+      { who: 'narrator', text: '少年捏着那枚挂坠，就着晚霞检查裂开的环扣，眉头微微皱着。' },
+      { who: 'hero', text: '同学，你找的是这个？环扣裂了，拿好，别再弄丢了。' },
+      { who: 'narrator', text: '挂坠带着一点他手心的温度，落回她掌心里。晚风一阵一阵地吹，她的心跳却比风还吵。' },
+      { who: 'heroine', text: '那个……我、我……谢、谢谢你……把挂坠，还、还给我……它对我……很重要……真、真的谢谢你……' }
     ],
     choices: [
-      { text: '“为了答谢——请你喝奶茶吧！”', target: 'c1_n09', effects: [{ stat: 'affection', delta: 6 }] },
-      { text: '“请问你是哪个班的？我想还你这个人情。”', target: 'c1_n09', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 4 }] },
+      { text: '"为了答谢——请你喝奶茶吧！"', target: 'c1_n09', effects: [{ stat: 'affection', delta: 6 }] },
+      { text: '"请问你是哪个班的？我想还你这个人情。"', target: 'c1_n09', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 4 }] },
       { text: '鞠一躬，落荒而逃', target: 'c1_n09', effects: [{ stat: 'courage', delta: 2 }, { flag: 'shy_run', value: true }] }
     ]
   },
 
-  /* 09-校门口黄昏(CP5 对话) */
+  /* 09-校门口黄昏(CP5 对话;画面:她回头看,他扶车,人流) */
   c1_n09: {
     id: 'c1_n09', chapterId: 'ch01', bg: 'assets/img/09.webp',
-    voice: 'voice-ch1-2',
     lines: [
       { who: 'narrator', text: '校门口的人潮一波一波。少年跨上自行车，却并没有立刻骑走。' },
-      { who: 'hero', text: '“裴洲。非衣裴，五洲的洲。——你还没说你叫什么。”' },
-      { who: 'hero', text: '“这种东西，丢了就难找了。妥善保管。”' },
-      { who: 'narrator', text: '火烧云的最后一点光塌下去，他的白衬衫在校门口很显眼。' }
+      { who: 'hero', text: '"裴洲。非衣裴，五洲的洲。——你还没说你叫什么。"' },
+      { who: 'hero', text: '"这种东西，丢了就难找了。妥善保管。"' }
     ],
     choices: [
-      { text: '“……阮栀。栀子的栀。阮嘛，左耳旁一个元。”', target: 'c1_n10', effects: [{ stat: 'affection', delta: 3 }] },
-      { text: '点点头，没敢多说话', target: 'c1_n10', effects: [{ stat: 'courage', delta: 2 }] },
+      { text: '鼓起勇气，准备开口', target: 'c1_n09a', effects: [{ stat: 'courage', delta: 3 }] },
+      { text: '攥紧掌心里的挂坠，深吸一口气', target: 'c1_n09a', effects: [{ stat: 'courage', delta: 2 }, { stat: 'affection', delta: 1 }] },
       {
-        text: '“那……交换个联系方式？下次还你人情。”',
-        target: 'c1_n10',
+        text: '"那——交换个联系方式？下次还你人情。"',
+        target: 'c1_n09a',
         requirements: [{ stat: 'courage', op: '>=', value: 20 }],
         unavailableText: '需要 勇气值 ≥ 20（当前不够，日常选择可以攒勇气）',
         effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }, { flag: 'contact_exchanged', value: true }]
@@ -149,11 +143,24 @@ window.addNodes({
     ]
   },
 
-  /* 11-公交站台(CP6 日常) */
+  /* 报姓名对话节点(江月第三轮4.7: 她报姓名=实际对白行;同段变体共用09图) */
+  c1_n09a: {
+    id: 'c1_n09a', chapterId: 'ch01', bg: 'assets/img/09.webp',
+    lines: [
+      { who: 'heroine', text: '"……阮栀。栀子的栀。"' },
+      { who: 'narrator', text: '"阮栀。"他把这两个字又念了一遍，很轻，却像在把它记下来，"裴洲。——记住了。"' },
+      { who: 'narrator', text: '路灯一盏一盏亮起来。他跨上自行车，回头冲她挥了挥手。' },
+      { who: 'heroine', text: '(他们的名字，就这样交换完了。比归还一枚挂坠简单得多——可她的心跳，比还挂坠那会儿还要乱。)' }
+    ],
+    next: 'c1_n10'
+  },
+
+  /* 11-公交站台(CP6 日常;画面:她抱书包坐着,裴洲站在后方) */
   c1_n10: {
     id: 'c1_n10', chapterId: 'ch01', bg: 'assets/img/11.webp',
     lines: [
-      { who: 'narrator', text: '公交车站。阮栀攥着挂坠等车，脑海里全是路灯下那个捏着挂坠检查环扣的少年。' },
+      { who: 'narrator', text: '公交车站。阮栀攥着挂坠等车，脑海里全是晚霞下那个捏着挂坠检查环扣的少年。' },
+      { who: 'narrator', text: '身后不远处，那个骑车的少年也推着车，在等同一班车站牌。' },
       { who: 'narrator', text: '末班车快来了。站牌上的到站数字，跳了一下。' }
     ],
     choices: [
@@ -163,46 +170,56 @@ window.addNodes({
     ]
   },
 
-  /* 10-卧室夜晚看挂坠(CP7 刻字线索) */
+  /* 10-卧室夜晚看挂坠(CP7 刻字线索;画面:坐在床上捧着挂坠) */
   c1_n11: {
     id: 'c1_n11', chapterId: 'ch01', bg: 'assets/img/10.webp',
     lines: [
-      { who: 'narrator', text: '夜里，台灯的光圈把书桌罩得很暖。阮栀把挂坠放在掌心，链子上那道裂口在灯下清清楚楚。' },
-      { who: 'heroine', text: '奶奶……我今天把它弄丢了一次。还好，遇到了一个好人。' },
+      { who: 'narrator', text: '末班车把她送回了家。阮栀坐回床上，拧亮小台灯，把挂坠放在掌心——链子上那道裂口在灯下清清楚楚。' },
+      { who: 'heroine', text: '妈妈……我今天把它弄丢了一次。还好，遇到了一个好人。' },
       { who: 'narrator', text: '翻转挂坠的一瞬间，她愣住了——背面刻着极小的字，被岁月磨得只剩浅浅的痕迹。' }
     ],
     choices: [
-      { text: '凑到台灯下，小心翼翼地辨认刻字', target: 'c1_n12', effects: [{ stat: 'courage', delta: 2 }, { flag: 'pendant_secret_seen', value: true }] },
+      { text: '凑近台灯，小心翼翼地辨认刻字', target: 'c1_n11a', effects: [{ stat: 'courage', delta: 2 }, { flag: 'pendant_secret_seen', value: true }] },
       { text: '把它收进抽屉最里层，睡觉', target: 'c1_n12', effects: [{ stat: 'courage', delta: 0 }] },
-      { text: '拍照发给妈妈，问这是什么时候的事', target: 'c1_n12', effects: [{ flag: 'asked_mom', value: true }] }
+      { text: '拍照发给妈妈，问她还记得这枚挂坠吗', target: 'c1_n12', effects: [{ flag: 'asked_mom', value: true }] }
     ]
   },
 
-  /* 50-校门口清晨(CP8 座位表) */
+  /* 刻字辨认结果(江月第三轮4.4: 给半句信息;同段变体共用10图) */
+  c1_n11a: {
+    id: 'c1_n11a', chapterId: 'ch01', bg: 'assets/img/10.webp',
+    lines: [
+      { who: 'narrator', text: '刻字很浅，台灯下只辨得出半个字：「栀」。剩下的，被岁月磨平了。' },
+      { who: 'heroine', text: '(栀……那是我的名字。妈妈送挂坠的时候，为什么刻了它？)' },
+      { who: 'narrator', text: '她的心没来由地跳了一下。这个念头，后来纠缠了她很久。' }
+    ],
+    next: 'c1_n12'
+  },
+
+  /* 50-校门口清晨空景(CP8 座位表;与n13同段共用50图) */
   c1_n12: {
     id: 'c1_n12', chapterId: 'ch01', bg: 'assets/img/50.webp',
     lines: [
-      { who: 'narrator', text: '第二天清晨，校门口很安静。手机震了震——班群里，班主任发来了分班座位表。' },
-      { who: 'narrator', text: '有人抢先发了截图，圈出两个挨在一起的名字——' },
-      { who: 'heroine', text: '裴洲……？！' }
+      { who: 'narrator', text: '第二天清晨，校门口很安静。手机震了震——开学第一天，班主任把分班座位表发进了班群，有人截了图，圈出了名字。' },
+      { who: 'narrator', text: '裴洲——高一（3）班，前排。' },
+      { who: 'heroine', text: '而她自己的名字下面，跟着的是：高一（2）班，靠窗第三排。裴洲……？！' }
     ],
     choices: [
-      { text: '放大截图，一行一行地找', target: 'c1_n13', effects: [{ stat: 'courage', delta: 4 }] },
-      { text: '深吸一口气，再点开大图', target: 'c1_n13', effects: [{ stat: 'courage', delta: 1 }] }
+      { text: '把座位表存下来，又反复确认了一遍', target: 'c1_n13', effects: [{ stat: 'courage', delta: 4 }] },
+      { text: '盯着那个（3）班看了很久', target: 'c1_n13', effects: [{ stat: 'courage', delta: 1 }] }
     ]
   },
 
-  /* 章末钩子(87-人物-女主害羞表情 作为人物卡立绘;Codex审#5) */
+  /* 章末钩子(与n12同段:座位表;画面50空景=她在安静校门口看手机) */
   c1_n13: {
-    id: 'c1_n13', chapterId: 'ch01', bg: '', type: 'chapterEnd',
-    sprites: [{ who: 'heroine', img: 'assets/img/87.webp', pos: 'center' }],
+    id: 'c1_n13', chapterId: 'ch01', bg: 'assets/img/50.webp', type: 'chapterEnd',
     lines: [
-      { who: 'narrator', text: '座位表上，两行字挨得很近——' },
-      { who: 'narrator', text: '「裴洲 —— 高一（2）班 · 前排」' },
-      { who: 'narrator', text: '「阮栀 —— 高一（2）班 · 裴洲后座」' },
-      { who: 'heroine', text: '后、后座？！这不就是……每天都要面对的位置吗。' }
+      { who: 'narrator', text: '座位表上，两个名字隔着一个班的距离——' },
+      { who: 'narrator', text: '「裴洲 —— 高一（3）班 · 前排」' },
+      { who: 'narrator', text: '「阮栀 —— 高一（2）班 · 靠窗第三排」' },
+      { who: 'heroine', text: '他在三班。前座后座……要等分班调整的那一天了。' }
     ],
-    hookText: '这一次，不再是路边的偶遇——他的后座，她的日常。',
+    hookText: '分班调整那天，她的新座位就在他的正后方。',
     next: 'c2_n01',
     nextLabel: '进入第二章 · 同班同学'
   }

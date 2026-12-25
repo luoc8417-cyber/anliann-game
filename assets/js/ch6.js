@@ -140,16 +140,17 @@ window.addNodes({
   /* 和好场景拆分: n08a他来解释(voice-ch6-2) / n08b她开口(voice-ch6-1)+选择 */
   c6_n08a: {
     id: 'c6_n08a', chapterId: 'ch06', bg: 'assets/img/74.webp',
-    amb: 'classroom', voice: 'voice-ch6-2',
+    amb: 'classroom', voiceOnLine: [{ line: 1, file: 'voice-ch6-2' }],
     lines: [
       { who: 'narrator', text: '第二天放学，教室只剩两个人。夕阳把课桌切成两半，他站在她桌前，手里捏着那张对折的纸条。' },
-      { who: 'hero', text: '“……周六。文化街。表妹陪我去买材料，缺一个——”他顿了顿，耳根红了，“缺一个同行的。”' }
+      { who: 'hero', text: '阮栀，别躲着我。有什么误会，我们当面说清楚，好吗？' },
+      { who: 'narrator', text: '他说着，把一张对折的纸条推过来——展开着，「周六，文化街」几个字用力得几乎划破纸背。' }
     ],
     next: 'c6_n08b'
   },
   c6_n08b: {
     id: 'c6_n08b', chapterId: 'ch06', bg: 'assets/img/74.webp',
-    amb: 'classroom', voice: 'voice-ch6-1',
+    amb: 'classroom', voiceOnLine: [{ line: 0, file: 'voice-ch6-1' }],
     lines: [
       { who: 'heroine', text: '对不起……我不是故意不理你的。我只是，不知道该怎么开口。' },
       { who: 'narrator', text: '纸条角上画着半朵火烧云。和草稿纸上那半朵，是同一支笔描的。' }

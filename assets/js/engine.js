@@ -61,6 +61,7 @@
   function loadOrient() {
     var m = null;
     try { m = localStorage.getItem(ORIENT_KEY); } catch (e) {}
+    if (m) m = String(m).replace(/^["']|["']$/g, '').trim(); // 容错: 带引号的旧格式
     orientMode = (ORIENT_MODES.indexOf(m) >= 0) ? m : 'auto';
   }
   function saveOrient() {
@@ -463,12 +464,24 @@
     ['screen-title', 'screen-game', 'screen-ending'].forEach(function (id) {
       $(id).classList.toggle('active', id === 'screen-' + name);
     });
-    if (name === 'title') { auBGM('bgm-homepage'); auAmb(null); }
+    if (name === 'title') {
+      auBGM('bgm-homepage'); auAmb(null);
+      // 首页舞台侧填充也用主视觉模糊(不留暗边; 绝对URL)
+      setSceneBgVar('assets/img/homepage-key-visual.webp');
+    }
   }
   function openOverlay(id) { $(id).classList.remove('hidden'); }
   function closeOverlay(id) { $(id).classList.add('hidden'); }
   function closeAllOverlays() {
-    ['menu-overlay', 'slots-overlay', 'gallery-overlay', 'settings-overlay'].forEach(closeOverlay);
+    ['menu-overlay', 'slots-overlay', 'gallery-overlay', 'settings-overlay', 'confirm-overlay'].forEach(closeOverlay);
+  }
+
+  /* 自绘确认框(江月第三轮#七: 不再依赖 window.confirm) */
+  var confirmCb = null;
+  function askConfirm(msg, cb) {
+    el.confirmMsg.textContent = msg;
+    confirmCb = cb;
+    openOverlay('confirm-overlay');
   }
 
   var toastTimer = null;
@@ -629,9 +642,17 @@
     el.choices.classList.toggle('card-mode', cardMode && phase !== 'choices');
   }
 
+  /* CSS自定义属性里的相对URL按样式表位置解析, 必须转绝对URL(江月第三轮B修复) */
+  function absUrl(rel) { try { return new URL(rel, location.href).href; } catch (e) { return rel; } }
+  function setSceneBgVar(bgPath) {
+    document.body.style.setProperty('--scene-bg', bgPath ? 'url("' + absUrl(bgPath) + '")' : 'none');
+  }
   function setBg(url, blur) {
     if (url === el.bgLayer._curUrl) { el.bgLayer.classList.toggle('blur-fill', !!blur); return; }
     el.bgLayer._curUrl = url;
+    // 舞台侧填充: 同图模糊延展(江月第三轮: 容器外不留黑边)
+    var m = url && url.match(/url\(["']?([^"')]+)["']?\)/);
+    setSceneBgVar(m ? m[1] : null);
     el.bgLayer.classList.add('fade-out');           // 场景切换淡出淡入
     setTimeout(function () {
       el.bgLayer.style.backgroundImage = url;
@@ -662,6 +683,14 @@
     el.text.textContent = '';
     el.advanceHint.classList.remove('show');
     el.dialogue.classList.remove('hidden'); // 出选项时隐藏,回到对白时恢复
+    // 江月第三轮补充: 语音只绑对应台词行,走到该行才播一次(回溯/重进不重复)
+    var vn = currentNode();
+    (vn.voiceOnLine || []).forEach(function (v) {
+      if (v.line === S.lineIndex && (S.voicePlayed || []).indexOf(v.file) < 0) {
+        (S.voicePlayed = S.voicePlayed || []).push(v.file);
+        auVoice(v.file);
+      }
+    });
     phase = 'typing';
     clearInterval(typeTimer);
     var i = 0, full = line.text || '';
@@ -799,6 +828,11 @@
     pushHistorySnapshot(); // 选择前压快照(若进入时已压且顶部相同则去重跳过)
     applyEffects(c.effects, true); // 带飘字+数值音效
     if (c.setFlags) for (var f in c.setFlags) S.flags[f] = c.setFlags[f];
+    // 选项级语音(江月第三轮: 走到该台词才播,如终局告白句)
+    if (c.voice && (S.voicePlayed || []).indexOf(c.voice) < 0) {
+      (S.voicePlayed = S.voicePlayed || []).push(c.voice);
+      auVoice(c.voice);
+    }
     hideChoices();
     phase = 'idle';
     enterNode(c.target);
@@ -1062,7 +1096,7 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        var openOv = ['menu-overlay', 'slots-overlay', 'gallery-overlay', 'settings-overlay'].filter(function (id) { return !$(id).classList.contains('hidden'); });
+        var openOv = ['menu-overlay', 'slots-overlay', 'gallery-overlay', 'settings-overlay', 'confirm-overlay'].filter(function (id) { return !$(id).classList.contains('hidden'); });
         if (openOv.length) closeAllOverlays();
         else if (phase === 'typing' || phase === 'lineComplete' || phase === 'choices') openMenu();
         return;
@@ -1087,9 +1121,11 @@
         if (act === 'new') {
           auSfx('sfx-click');
           if (lsGet(AUTOSAVE_KEY)) {
-            if (!window.confirm('已有自动存档,开始新游戏会覆盖它(手动档保留)。继续?')) return;
+            // 江月第三轮#七: 自绘确认框(window.confirm 在部分内嵌浏览器被吞)
+            askConfirm('已有存档，开始新游戏会覆盖当前进度，确定吗？', function () { newGame(); });
+          } else {
+            newGame();
           }
-          newGame();
         }
         else if (act === 'continue') { auSfx('sfx-click'); continueGame(); }
         else if (act === 'gallery') { auSfx('sfx-click'); renderGallery(); openOverlay('gallery-overlay'); }
@@ -1158,6 +1194,19 @@
       });
     });
 
+    // 确认框按钮(江月第三轮#七)
+    $('confirm-yes').addEventListener('click', function () {
+      auSfx('sfx-click');
+      closeOverlay('confirm-overlay');
+      var cb = confirmCb; confirmCb = null;
+      if (cb) cb();
+    });
+    $('confirm-no').addEventListener('click', function () {
+      auSfx('sfx-click');
+      closeOverlay('confirm-overlay');
+      confirmCb = null;
+    });
+
     auFirstGesture();
   }
 
@@ -1198,6 +1247,7 @@
       tglSfx: $('tgl-sfx'),
       tglOrient: $('tgl-orient'),
       setOrient: $('set-orient'),
+      confirmMsg: $('confirm-msg'),
       setMusic: $('set-music'),
       setSfx: $('set-sfx'),
       setVoice: $('set-voice')

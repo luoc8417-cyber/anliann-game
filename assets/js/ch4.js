@@ -130,13 +130,13 @@ window.addNodes({
   /* 21-补习桌灯(CP7) */
   c4_n07: {
     id: 'c4_n07', chapterId: 'ch04', bg: 'assets/img/21.webp',
-    voice: 'voice-ch4-1',
+    voiceOnLine: [{ line: 1, file: 'voice-ch4-1' }],
     lines: [
       { who: 'narrator', text: '补习第三天。台灯的光圈里，两本错题本摊在一起，红笔偶尔碰响桌面。' },
-      { who: 'hero', text: '“这道题你上礼拜也错过。同一种坑摔两次，不疼吗？”' }
+      { who: 'hero', text: '这道题不难，慢慢来。阮栀，你其实很聪明。' }
     ],
     choices: [
-      { text: '“疼。所以这次我要把它焊死在脑子里！”', target: 'c4_n08', effects: [{ stat: 'courage', delta: 4 }] },
+      { text: '“嗯。所以这次，我不想再摔同一个坑了。”', target: 'c4_n08', effects: [{ stat: 'courage', delta: 4 }] },
       { text: '撒娇式反击：“嫌我笨就直说！”', target: 'c4_n08', effects: [{ stat: 'affection', delta: 4 }, { stat: 'courage', delta: 2 }] },
       { text: '默默把同类型题又刷了十道', target: 'c4_n08', effects: [{ stat: 'courage', delta: 3 }, { flag: 'grind_hard', value: true }] }
     ]

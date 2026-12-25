@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>宝宝，看见你的暗恋了</title>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=r3c">
 </head>
 <body>
 <div id="app">
+  <!-- 舞台侧填充层:横竖屏容器之外的空区用同图模糊延展(江月第三轮B) -->
+  <div id="side-fill"></div>
 
   <!-- 首页(江月主页素材: 火烧云主视觉全屏铺满 + logo图标题 + 按钮下移不挡人物) -->
   <section id="screen-title" class="screen active">
@@ -123,7 +125,7 @@
       <div class="set-hint">「自动」跟随设备方向/陀螺仪;手机上也可在首页右上角 ⛶ 按钮快速切换。</div>
       <div class="about-body set-about">
         <p>《宝宝，看见你的暗恋了》— 改编自番茄小说同名作品，自制自玩，剧情台词原创改写。</p>
-        <p>素材与音频：江月（Muse 助手）。引擎、整合与代码：ZCode。逻辑与实现优化审核：Codex。</p>
+        <p>策划与制作：沫空<br>素材与音频：江月（Muse 助手）<br>引擎、整合与代码：ZCode<br>逻辑与实现优化审核：Codex</p>
         <p>共 8 章，6 结局 + 1 隐藏结局。数值：好感度 / 勇气值 / 闺蜜线 / 配角线。</p>
       </div>
       <button class="btn btn-ghost" data-act="close-settings">关闭</button>
@@ -138,6 +140,7 @@
       <h2 id="ending-title" class="ending-title"></h2>
       <p id="ending-desc" class="ending-desc"></p>
       <div class="ending-stats" id="ending-stats"></div>
+      <div class="ending-credits">策划与制作：沫空 ｜ 素材与音频：江月（Muse 助手）<br>引擎、整合与代码：ZCode ｜ 逻辑与实现优化审核：Codex</div>
       <div class="title-menu">
         <button class="btn" data-act="end-replay">回到标题</button>
         <button class="btn" data-act="end-gallery">查看结局图鉴</button>
@@ -145,19 +148,30 @@
     </div>
   </section>
 
+  <!-- 确认框(自绘,替代 window.confirm — 江月第三轮#七) -->
+  <div id="confirm-overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <h2 class="overlay-title" id="confirm-msg" style="font-size:17px;line-height:1.7;"></h2>
+      <div class="confirm-btns">
+        <button class="btn" id="confirm-yes">确定</button>
+        <button class="btn btn-ghost" id="confirm-no">取消</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 </div>
 
 <!-- 剧情数据与引擎 -->
-<script src="assets/js/story.js"></script>
-<script src="assets/js/ch1.js"></script>
-<script src="assets/js/ch2.js"></script>
-<script src="assets/js/ch3.js"></script>
-<script src="assets/js/ch4.js"></script>
-<script src="assets/js/ch5.js"></script>
-<script src="assets/js/ch6.js"></script>
-<script src="assets/js/ch7.js"></script>
-<script src="assets/js/ch8.js"></script>
-<script src="assets/js/engine.js"></script>
+<script src="assets/js/story.js?v=r3c"></script>
+<script src="assets/js/ch1.js?v=r3c"></script>
+<script src="assets/js/ch2.js?v=r3c"></script>
+<script src="assets/js/ch3.js?v=r3c"></script>
+<script src="assets/js/ch4.js?v=r3c"></script>
+<script src="assets/js/ch5.js?v=r3c"></script>
+<script src="assets/js/ch6.js?v=r3c"></script>
+<script src="assets/js/ch7.js?v=r3c"></script>
+<script src="assets/js/ch8.js?v=r3c"></script>
+<script src="assets/js/engine.js?v=r3c"></script>
 </body>
 </html>
