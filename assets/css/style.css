@@ -24,21 +24,23 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
   background-position:center 38%;}
 .title-shade{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top, rgba(24,12,26,.55) 0%, rgba(24,12,26,.12) 34%, transparent 55%);}
-/* 标题区(顶部天空): logo透明图 + 心形分隔 + 副标题(江月第二轮#1) */
-.title-top{position:absolute;top:4.5vh;left:0;right:0;z-index:3;text-align:center;pointer-events:none;padding:0 12px;}
-.title-logo{width:min(78vw,460px);max-width:92vw;height:auto;display:block;margin:0 auto;
+/* 标题区(顶部天空): logo透明图(含副标题)+心形装饰 —— 江月第三轮: 图放大居中天空区,HTML副标题已删(图内自带) */
+.title-top{position:absolute;top:4vh;left:0;right:0;z-index:3;text-align:center;pointer-events:none;padding:0 12px;}
+.title-logo{width:min(88vw,680px);max-width:94vw;height:auto;display:block;margin:0 auto;
   filter:drop-shadow(0 4px 18px rgba(90,30,60,.45));
   animation:titleBreath 4.5s ease-in-out infinite;}
-.title-heart{margin:10px auto 5px;font-size:15px;color:#ff8fae;letter-spacing:8px;
+.title-heart{margin:8px auto 0;font-size:14px;color:#ff8fae;letter-spacing:8px;
   text-shadow:0 0 10px rgba(255,150,180,.9);}
 .title-heart::before{content:"·\00a0\00a0";letter-spacing:0;color:rgba(255,235,225,.85);}
 .title-heart::after{content:"\00a0\00a0·";letter-spacing:0;color:rgba(255,235,225,.85);}
 .game-sub{margin:0;color:#fff2ea;font-size:13.5px;letter-spacing:4px;
   text-shadow:0 1px 8px rgba(70,25,50,.85);}
 @keyframes titleBreath{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
-/* 菜单区: 下半屏居中偏下,不挡人物脸和挂坠 */
-.title-menu-wrap{position:absolute;left:0;right:0;bottom:4vh;z-index:3;display:flex;justify-content:center;padding:0 12px;}
-.title-menu{display:flex;flex-direction:column;gap:11px;width:min(80vw,300px);margin:0 auto;}
+/* 菜单区: 整体下移+缩小,不挡男主递挂坠的手和挂坠(江月第三轮#3 + Codex实测:
+   挂坠/手在画面高60-79%,按钮组压到~120px沉底,顶边<80%即完全避开) */
+.title-menu-wrap{position:absolute;left:0;right:0;bottom:1vh;z-index:3;display:flex;justify-content:center;padding:0 12px;}
+.title-menu{display:flex;flex-direction:column;gap:3px;width:min(60vw,210px);margin:0 auto;}
+.title-menu .btn{padding:4px 10px;font-size:12px;border-radius:10px;letter-spacing:1px;}
 /* 半透明描边按钮 */
 .title-menu .btn,.title-menu .btn:disabled{
   background:rgba(255,255,255,.10);
@@ -252,13 +254,13 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 /* 窄屏(手机竖屏)回退:未显式选择舞台模式时跟随物理屏幕 */
 @media (max-width:560px){
   .title-bg{background-position:center 30%;}
-  .title-top{top:3.5vh;}
-  .title-logo{width:min(84vw,360px);}
-  .title-heart{margin:7px auto 4px;font-size:13px;}
+  .title-top{top:3vh;}
+  .title-logo{width:min(90vw,480px);}
+  .title-heart{margin:6px auto 0;font-size:12px;}
   .game-sub{font-size:12px;letter-spacing:3px;}
-  .title-menu-wrap{bottom:3vh;}
-  .title-menu{gap:9px;}
-  .title-menu .btn{padding:11px 14px;font-size:15px;}
+  .title-menu-wrap{bottom:1vh;}
+  .title-menu{gap:3px;}
+  .title-menu .btn{padding:4px 10px;font-size:12px;}
   .text{font-size:15.5px;}
   .sprite{height:64%;}
   .sprite.on-card{height:52%;bottom:22%;}
@@ -267,13 +269,13 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 /* ================= 画面方向舞台(玩家可选 横版/竖版/自动) ================= */
 /* 竖版舞台:紧凑手机式布局 */
 body.stage-portrait .title-bg{background-position:center 30%;}
-body.stage-portrait .title-top{top:3.5vh;}
-body.stage-portrait .title-logo{width:min(84vw,360px);}
-body.stage-portrait .title-heart{margin:7px auto 4px;font-size:13px;}
+body.stage-portrait .title-top{top:3vh;}
+body.stage-portrait .title-logo{width:min(90vw,480px);}
+body.stage-portrait .title-heart{margin:6px auto 0;font-size:12px;}
 body.stage-portrait .game-sub{font-size:12px;letter-spacing:3px;}
-body.stage-portrait .title-menu-wrap{bottom:3vh;}
-body.stage-portrait .title-menu{gap:9px;width:min(84vw,300px);}
-body.stage-portrait .title-menu .btn{padding:11px 14px;font-size:15px;}
+body.stage-portrait .title-menu-wrap{bottom:1vh;}
+body.stage-portrait .title-menu{gap:3px;width:min(64vw,190px);}
+body.stage-portrait .title-menu .btn{padding:4px 10px;font-size:12px;}
 body.stage-portrait .dialogue{width:min(94vw,520px);padding:10px 16px 14px;}
 body.stage-portrait .text{font-size:15.5px;}
 body.stage-portrait .choices{width:min(94vw,480px);}
@@ -282,8 +284,8 @@ body.stage-portrait .sprite.on-card{height:52%;bottom:22%;}
 body.stage-portrait .stats-panel{width:220px;}
 body.stage-portrait .timer-bar{width:min(88vw,360px);}
 /* 横版舞台:宽屏影院式布局 */
-body.stage-landscape .title-logo{width:min(58vw,460px);}
-body.stage-landscape .title-top{top:5vh;}
+body.stage-landscape .title-logo{width:min(62vw,600px);}
+body.stage-landscape .title-top{top:4.5vh;}
 body.stage-landscape .dialogue{width:min(94vw,860px);}
 body.stage-landscape .choices{width:min(94vw,560px);}
 body.stage-landscape .sprite{height:78%;}
