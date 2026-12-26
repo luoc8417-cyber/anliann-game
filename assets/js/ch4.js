@@ -221,7 +221,7 @@ window.addNodes({
   c4_n12: {
     id: 'c4_n12', chapterId: 'ch04', bg: 'assets/img/round4/15-错题本里报名表钩子-横.webp', type: 'chapterEnd',
     lines: [
-      { who: 'narrator', text: '期中考的风波过去，校园里却热闹起来——社团招新的海报贴满了公告栏。' },
+      { who: 'narrator', text: '夜里，阮栀在台灯下翻开错题本。一张彩色的社团招新传单从书页里滑了出来——文化节的宣传，不知什么时候被她夹了进去。' },
       { who: 'narrator', text: '文化节，也要来了。' },
       { who: 'heroine', text: '文化节……舞台？摊位？还是，站在人群里鼓掌的我。' }
     ],

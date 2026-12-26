@@ -98,10 +98,10 @@ window.addNodes({
   },
   /* 冲线后节点(语音 voice-ch3-2 对应段落;同段变体共用17图) */
   c3_rr3: {
-    id: 'c3_rr3', chapterId: 'ch03', bg: 'assets/img/17.webp',
+    id: 'c3_rr3', chapterId: 'ch03', bg: 'assets/img/round6/r6-ch03-relay-ruanzhi-landscape.webp',
     amb: 'playground', voiceOnLine: [{ line: 1, file: 'voice-ch3-2' }],
     lines: [
-      { who: 'narrator', text: '冲线。班级第二——差一点点，但没有一个人停下来。' },
+      { who: 'narrator', text: '接过这一棒，她攥紧接力棒向前冲去。班级第二——差一点点，但没有一个人停下来。' },
       { who: 'heroine', text: '我……我跑到了！你看见了吗，我真的跑到了！' }
     ],
     next: 'c3_n06'
@@ -197,8 +197,8 @@ window.addNodes({
     id: 'c3_n07', chapterId: 'ch03', bg: 'assets/img/round4/14-看台休息-横.webp',
     amb: 'playground',
     lines: [
-      { who: 'narrator', text: '傍晚，看台上的人潮散了一半。阮栀蹲在台阶上数明天要还的毛巾。' },
-      { who: 'narrator', text: '“哎。”一个陌生的男生拖着长音在她旁边坐下，笑得像只狐狸，' },
+      { who: 'narrator', text: '傍晚，看台的人潮散了一半。阮栀和同学们坐在台阶上分橘子，脚边搁着明天要还的毛巾。' },
+      { who: 'narrator', text: '“哎。”坐在另一侧的顾野忽然拖长声音凑近，笑得像只狐狸，' },
       { who: 'sidechar', text: '“你就是阮栀？挂坠那个。”他歪头，“我是顾野，裴洲的国中同学、损友、以及知情者。”' },
       { who: 'sidechar', text: '“他那个人，面冷。裴洲初中那会儿，为了接近一个人，故意把一枚挂坠的环扣弄裂了。后来他一直没敢说全。所以那天看见你在路边翻……啧。”' }
     ],

@@ -30,7 +30,6 @@ window.addNodes({
   /* 02-教室初见(正式作为同学打招呼;立绘39男主校服) */
   c2_n02: {
     id: 'c2_n02', chapterId: 'ch02', bg: 'assets/img/round4/02-后座这么巧-横.webp',
-    view: { normal: { scale: 1.16, x: 0, y: -9 }, choices: { scale: 1.24, x: 0, y: -20, portrait: { scale: 1.14, y: -12 } } },
     amb: 'classroom', voiceOnLine: [{ line: 2, file: 'voice-ch2-1' }],
     lines: [
       { who: 'narrator', text: '前座转过身来，果然正是他。晨光落在课桌上，他手里还转着笔。' },
@@ -81,7 +80,6 @@ window.addNodes({
   /* 03-走廊撞作业本(CP4) */
   c2_n05: {
     id: 'c2_n05', chapterId: 'ch02', bg: 'assets/img/round4/05-撞散作业本-横.webp',
-    view: { choices: { scale: 1.25, x: 0, y: -26, portrait: { scale: 1.06, y: -4 } } },
     lines: [
       { who: 'narrator', text: '“哗啦——”作业本像受惊的鸟一样散了一地，她也被撞得一个踉跄。' },
       { who: 'narrator', text: '裴洲蹲下去帮她捡，手臂和她的一同伸出去，又同时缩回来。' },
@@ -104,7 +102,6 @@ window.addNodes({
   /* 53-前后座传纸条(CP5) */
   c2_n06: {
     id: 'c2_n06', chapterId: 'ch02', bg: 'assets/img/round4/06-前后座传纸条-横.webp',
-    view: { choices: { scale: 1.14, x: 0, y: -8 } },
     amb: 'classroom',
     lines: [
       { who: 'narrator', text: '从那天起，班里兴起了一阵歪风——前座后座之间传纸条。' },

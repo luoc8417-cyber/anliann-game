@@ -124,10 +124,10 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 /* 数值面板(加满值刻度) */
 .stats-panel{position:absolute;top:56px;right:14px;z-index:7;width:252px;
   background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;}
-.stats-title{font-size:14px;font-weight:700;margin-bottom:10px;color:#a44b6c;}
-.stat-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:12px;}
-.stat-name{width:52px;color:#6b5a66;flex:none;}
-.bar{flex:1;height:10px;border-radius:6px;position:relative;overflow:hidden;
+.stats-title{font-size:16px;font-weight:700;margin-bottom:11px;color:#a44b6c;}
+.stat-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px;}
+.stat-name{width:62px;color:#6b5a66;flex:none;}
+.bar{flex:1;height:11px;border-radius:6px;position:relative;overflow:hidden;
   background:
     repeating-linear-gradient(90deg, rgba(90,60,80,.28) 0 1px, transparent 1px 25%),
     #ead9e2;}
@@ -136,12 +136,12 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 .stat-row[data-stat="courage"] .bar-fill{background:linear-gradient(90deg,#ffe0a3,var(--gold));}
 .stat-row[data-stat="bestie"] .bar-fill{background:linear-gradient(90deg,#bff0d8,#4fbf8a);}
 .stat-row[data-stat="sidechar"] .bar-fill{background:linear-gradient(90deg,#c7d8ff,#5f7fd6);}
-.stat-val{width:30px;text-align:right;color:#8a7a86;flex:none;}
-.stats-hint{margin-top:6px;font-size:11px;color:#b0a2ac;line-height:1.5;}
+.stat-val{width:40px;text-align:right;color:#8a7a86;flex:none;}
+.stats-hint{margin-top:7px;font-size:13px;color:#b0a2ac;line-height:1.6;}
 
 /* 数值变化飘字(江月#8) */
 .fx-layer{position:absolute;inset:0;pointer-events:none;z-index:9;}
-.fx-chip{position:absolute;right:24px;font-size:14px;font-weight:700;padding:5px 12px;border-radius:12px;
+.fx-chip{position:absolute;right:24px;font-size:16px;font-weight:700;padding:6px 14px;border-radius:12px;
   background:rgba(30,18,36,.85);color:#ffd9a3;box-shadow:0 4px 14px rgba(0,0,0,.4);
   animation:chipRise 1.7s ease-out forwards;}
 .fx-chip.down{color:#ffb3c4;}
@@ -373,3 +373,32 @@ body.stage-portrait #screen-title .title-menu .btn{height:6vh;min-height:44px;pa
 .bg-layer.pending{background-color:#3b2f40;background-image:radial-gradient(circle at 30% 20%,#6f5369 0,transparent 55%),linear-gradient(145deg,#51405a,#30283b);}
 .bg-layer.pending::before{content:attr(data-pending);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   padding:16vh 8vw 26vh;text-align:center;color:#ffe8c9;font-size:clamp(15px,2.2vw,22px);line-height:1.9;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.35);}
+
+/* ================= 第十轮: 只做横屏 · 竖持时的小兔温馨提示 =================
+ * 不参与横屏下的游戏布局; 仅设备/窗口竖持时盖住整页, 转成横屏自动揭开。 */
+.rotate-prompt{display:none;}
+@media (orientation:portrait){
+  #app{display:none !important;}
+  .rotate-prompt{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+    padding:8vh 8vw;overflow:hidden;text-align:center;
+    background:
+      radial-gradient(circle at 18% 14%,rgba(255,244,220,.72) 0,transparent 32%),
+      radial-gradient(circle at 86% 82%,rgba(255,143,165,.38) 0,transparent 38%),
+      linear-gradient(160deg,#ffd39a 0%,#ffad8f 46%,#ff8fa9 100%);}
+  .rotate-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(22px,5vh,38px);
+    width:100%;max-width:360px;padding:8vh 7vw 9vh;border-radius:42px;
+    background:linear-gradient(165deg,rgba(255,249,239,.9),rgba(255,224,216,.8));
+    border:1px solid rgba(255,255,255,.85);
+    box-shadow:0 24px 64px rgba(146,62,84,.25),inset 0 1px 0 rgba(255,255,255,.9);}
+  .rotate-card::before{content:"♡  ♡";position:absolute;top:4.2vh;left:0;right:0;color:#e7799a;
+    font-size:16px;letter-spacing:12px;opacity:.72;}
+  .rotate-card::after{content:"♡";position:absolute;bottom:4.3vh;left:0;right:0;color:#e7799a;
+    font-size:14px;opacity:.55;}
+  .rotate-bunny{display:block;width:min(46vw,190px);height:auto;border-radius:30px;
+    box-shadow:0 14px 28px rgba(160,74,82,.28),0 0 0 6px rgba(255,255,255,.58);
+    animation:bunnyRock 3.2s ease-in-out infinite;}
+  .rotate-card p{margin:0;color:#6b3540;font-size:clamp(17px,4.9vw,21px);font-weight:700;
+    line-height:1.9;letter-spacing:.8px;text-wrap:balance;}
+}
+@keyframes bunnyRock{0%,100%{transform:rotate(-4deg) translateY(0);}50%{transform:rotate(4deg) translateY(-6px);}}
+@media (orientation:portrait) and (prefers-reduced-motion:reduce){.rotate-bunny{animation:none;}}

@@ -92,8 +92,6 @@ window.addNodes({
   /* 79-牵手背影(CP6 毕业日的路) */
   c8_n05: {
     id: 'c8_n05', chapterId: 'ch08', bg: 'assets/img/round6/r6-ch08-hands-before-touch-landscape.webp',
-    // 只有在四个选项出现时把背景上移, 让两人将接未接的手露出按钮上沿; 对白态保留原构图与头脸。
-    view: { choices: { scale: 1.22, x: 0, y: -25, portrait: { scale: 1.19, y: -19 } } },
     lines: [
       { who: 'narrator', text: '樱花簌簌地落。两个人并肩走在校园里的花树下，谁都没有先开口。' },
       { who: 'narrator', text: '他的手垂在身侧，她的手也垂着。袖口偶尔相擦，指尖与指尖之间只隔着一点风——像两年前那把伞下，隔着一个肩膀的距离。' },
@@ -142,8 +140,6 @@ window.addNodes({
   /* 35-变体(CP8 终局判定:6+1结局) */
   c8_n07: {
     id: 'c8_n07', chapterId: 'ch08', bg: 'assets/img/round6/r6-ch08-two-letters-landscape.webp',
-    // 七项终局按钮占下半屏: 仅出选项时上移取景, 把两人的信/手与阮栀低垂的脸留在按钮上方; 对白态保持原图构图。
-    view: { choices: { scale: 1.32, x: 0, y: -32, portrait: { scale: 1.2, y: -20 } } },
     heart: true,
     lines: [
       { who: 'narrator', text: '风把花瓣卷成小小的漩涡。两封信都在彼此手里，谁都没有先拆。' },

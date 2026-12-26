@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>宝宝，看见你的暗恋了</title>
-<link rel="stylesheet" href="assets/css/style.css?v=r8">
+<link rel="stylesheet" href="assets/css/style.css?v=r10">
 <link rel="icon" href="data:,">
 </head>
 <body>
@@ -17,7 +17,6 @@
     <div id="title-toggles" class="title-toggles">
       <button id="tgl-music" class="tgl" title="音乐开关">♪</button>
       <button id="tgl-sfx" class="tgl" title="音效开关">🔔</button>
-      <button id="tgl-orient" class="tgl" title="画面方向:自动">⛶</button>
     </div>
     <div class="title-menu-wrap">
       <div class="title-menu">
@@ -112,14 +111,6 @@
       <div class="set-row"><span class="set-name">音乐（BGM＋环境音）</span><button class="switch" id="set-music" aria-label="音乐开关"><i></i></button></div>
       <div class="set-row"><span class="set-name">音效</span><button class="switch" id="set-sfx" aria-label="音效开关"><i></i></button></div>
       <div class="set-row"><span class="set-name">语音</span><button class="switch" id="set-voice" aria-label="语音开关"><i></i></button></div>
-      <div class="set-row"><span class="set-name">画面方向</span>
-        <div class="seg" id="set-orient">
-          <button data-orient="auto">自动</button>
-          <button data-orient="landscape">横版</button>
-          <button data-orient="portrait">竖版</button>
-        </div>
-      </div>
-      <div class="set-hint">「自动」跟随设备方向/陀螺仪;手机上也可在首页右上角 ⛶ 按钮快速切换。</div>
       <div class="set-row"><span class="set-name">音频版本</span>
         <div class="seg" id="set-variant">
           <button data-variant="jiangyue">江月版</button>
@@ -128,7 +119,7 @@
       </div>
       <div class="about-body set-about">
         <p>《宝宝，看见你的暗恋了》— 改编自番茄小说同名作品，自制自玩，剧情台词原创改写。</p>
-        <p>策划与制作：沫空<br>素材与音频：江月（Muse助手）<br>引擎、整合与代码：ZCode<br>逻辑与实现优化审核：Codex</p>
+        <p>策划与制作：沫空<br>素材与音频：江月（Muse助手）<br>引擎、整合与代码：ZCode<br>逻辑与实现优化审核：Codex<br>整合与修复：DSH</p>
         <p>共 8 章，6 结局 + 1 隐藏结局。数值：好感度 / 勇气值 / 闺蜜线 / 配角线。</p>
       </div>
       <button class="btn btn-ghost" data-act="close-settings">关闭</button>
@@ -143,7 +134,7 @@
       <h2 id="ending-title" class="ending-title"></h2>
       <p id="ending-desc" class="ending-desc"></p>
       <div class="ending-stats" id="ending-stats"></div>
-      <div class="ending-credits">策划与制作：沫空<br>素材与音频：江月（Muse助手）<br>引擎、整合与代码：ZCode<br>逻辑与实现优化审核：Codex</div>
+      <div class="ending-credits">策划与制作：沫空<br>素材与音频：江月（Muse助手）<br>引擎、整合与代码：ZCode<br>逻辑与实现优化审核：Codex<br>整合与修复：DSH</div>
       <div class="title-menu">
         <button class="btn" data-act="end-replay">回到标题</button>
         <button class="btn" data-act="end-load">读取存档</button>
@@ -175,18 +166,26 @@
   <div id="toast" class="toast hidden"></div>
 </div>
 
+<!-- 竖持时的温馨提示: 只做横屏版; 页面旋转成横屏后本提示自动隐藏 -->
+<div id="rotate-prompt" class="rotate-prompt" role="status" aria-live="polite">
+  <div class="rotate-card">
+    <img class="rotate-bunny" src="assets/img/ui/rotate-bunny.webp" alt="小兔挂坠">
+    <p>把手机横过来，这段暗恋会更好看哦</p>
+  </div>
+</div>
+
 <!-- 剧情数据与引擎 -->
-<script src="assets/js/story.js?v=r8"></script>
-<script src="assets/js/ch1.js?v=r8"></script>
-<script src="assets/js/ch2.js?v=r8"></script>
-<script src="assets/js/ch3.js?v=r8"></script>
-<script src="assets/js/ch4.js?v=r8"></script>
-<script src="assets/js/ch5.js?v=r8"></script>
-<script src="assets/js/ch6.js?v=r8"></script>
-<script src="assets/js/ch7.js?v=r8"></script>
-<script src="assets/js/ch8.js?v=r8"></script>
+<script src="assets/js/story.js?v=r10"></script>
+<script src="assets/js/ch1.js?v=r10"></script>
+<script src="assets/js/ch2.js?v=r10"></script>
+<script src="assets/js/ch3.js?v=r10"></script>
+<script src="assets/js/ch4.js?v=r10"></script>
+<script src="assets/js/ch5.js?v=r10"></script>
+<script src="assets/js/ch6.js?v=r10"></script>
+<script src="assets/js/ch7.js?v=r10"></script>
+<script src="assets/js/ch8.js?v=r10"></script>
 <!-- 横竖同图装图清单(由 tools/build-img-manifest.js 扫描 assets/img/round4 生成) -->
-<script src="assets/js/img-bundle.js?v=r8"></script>
-<script src="assets/js/engine.js?v=r8"></script>
+<script src="assets/js/img-bundle.js?v=r10"></script>
+<script src="assets/js/engine.js?v=r10"></script>
 </body>
 </html>

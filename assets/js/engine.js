@@ -90,81 +90,14 @@
   var stepStack = [];
   var suppressStepPush = false;
 
-  /* ---------------- 画面方向(自动/横版/竖版) ---------------- */
-  var ORIENT_KEY = 'bnjyyl.orient';
-  var ORIENT_MODES = ['auto', 'landscape', 'portrait'];
-  var ORIENT_LABEL = { auto: '自动', landscape: '横版', portrait: '竖版' };
-  var orientMode = 'auto';
-  var orientApplyTimer = null;
-
-  function loadOrient() {
-    var m = null;
-    try { m = localStorage.getItem(ORIENT_KEY); } catch (e) {}
-    if (m) m = String(m).replace(/^["']|["']$/g, '').trim(); // 容错: 带引号的旧格式
-    orientMode = (ORIENT_MODES.indexOf(m) >= 0) ? m : 'auto';
-  }
-  function saveOrient() {
-    try { localStorage.setItem(ORIENT_KEY, orientMode); } catch (e) {}
-  }
-  function physicalLandscape() {
-    // 视口宽高比优先(用户实际看到的形状); 正方形视口时才退回屏幕方向角
-    if (window.innerWidth && window.innerHeight && window.innerWidth !== window.innerHeight) {
-      return window.innerWidth > window.innerHeight;
-    }
-    try {
-      if (window.screen && screen.orientation && typeof screen.orientation.angle === 'number') {
-        var a = ((screen.orientation.angle % 360) + 360) % 360;
-        if (a === 90 || a === 270) return true;
-      }
-    } catch (e) {}
-    return false; // Codex审: 无有效角度时的中性默认(竖版舞台)
-  }
-  function lockOrientation(landscape) {
-    // Codex审: 仅手动选择时尝试锁定物理方向(Android/Chrome生效;iOS静默失败)
-    try {
-      if (window.screen && screen.orientation && typeof screen.orientation.lock === 'function') {
-        var pr = screen.orientation.lock(landscape ? 'landscape' : 'portrait');
-        if (pr && pr.then) pr.then(null, function () {});
-      }
-    } catch (e) {}
-  }
-  /* 当前有效方向: 手动横版/竖版优先, 自动模式跟随视口宽高(江月第四轮三.1) */
-  function isLandscape() {
-    if (orientMode === 'landscape') return true;
-    if (orientMode === 'portrait') return false;
-    return physicalLandscape();
-  }
+  /* ---------------- 第十轮: 只保留横屏版 ----------------
+   * 取消自动/手动横竖切换与陀螺仪。手机竖持由CSS展示暖心提示页;
+   * 游戏本体永远只取横版图、使用横屏舞台类, 不再为竖屏牺牲构图。 */
+  function isLandscape() { return true; }
   function applyOrient() {
-    var landscape = isLandscape();
-    document.body.classList.toggle('stage-landscape', landscape);
-    document.body.classList.toggle('stage-portrait', !landscape);
-    updateOrientUI();
-    refreshOrientArt(); // 转屏/手动切换横竖后, 按新方向换整图
-  }
-  function scheduleOrient() {
-    clearTimeout(orientApplyTimer);
-    orientApplyTimer = setTimeout(applyOrient, 120); // 防抖
-  }
-  function setOrientMode(m) {
-    if (ORIENT_MODES.indexOf(m) < 0) return;
-    orientMode = m;
-    saveOrient();
-    applyOrient();
-    if (m !== 'auto') lockOrientation(m === 'landscape');
-    toast('画面方向:' + ORIENT_LABEL[m] + (m === 'auto' ? '(跟随设备/陀螺仪)' : ''));
-  }
-  function updateOrientUI() {
-    if (el.tglOrient) {
-      el.tglOrient.title = '画面方向:' + ORIENT_LABEL[orientMode];
-      var mini = el.tglOrient.querySelector('.mini');
-      if (!mini) { mini = document.createElement('span'); mini.className = 'mini'; el.tglOrient.appendChild(mini); }
-      mini.textContent = orientMode === 'auto' ? '自' : (orientMode === 'landscape' ? '横' : '竖');
-    }
-    if (el.setOrient) {
-      el.setOrient.querySelectorAll('button').forEach(function (b) {
-        b.classList.toggle('on', b.getAttribute('data-orient') === orientMode);
-      });
-    }
+    document.body.classList.remove('stage-portrait');
+    document.body.classList.add('stage-landscape');
+    refreshOrientArt();
   }
 
   var AU = {
@@ -465,15 +398,6 @@
       document.removeEventListener('pointerdown', handler, true);
       AU.unlocked = true;
       auEnsure();
-      // iOS 需要用户手势申请方向/陀螺仪权限; Codex审: 处理授权结果,
-      // 被拒/失败时自动模式仍靠视口 resize/orientationchange 跟随(陀螺仪只是辅助)
-      try {
-        if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
-          var pr = DeviceOrientationEvent.requestPermission();
-          var onDenied = function () { toast('陀螺仪未授权——方向将跟随屏幕旋转,自动模式不受影响', 3000); };
-          if (pr && pr.then) pr.then(function (res) { if (res !== 'granted') onDenied(); }, onDenied);
-        }
-      } catch (e) {}
       if (curScreen === 'title') auBGM('bgm-homepage');
       else if (curScreen === 'game' && S) {
         auBGM(CHAPTER_BGM[S.chapterId] || null);
@@ -793,35 +717,10 @@
     return best || (n && n.bg) || '';
   }
 
-  /* 第六轮: 背景取景只改变画面本身的轻量平移/缩放, 永不改对话框/选项/横竖布局。 */
-  function viewFor(n, statePhase) {
-    if (!n || !n.view) return null;
-    var v = statePhase === 'choices' && n.view.choices ? n.view.choices : n.view.normal;
-    if (!v) return null;
-    var perOrient = v[isLandscape() ? 'landscape' : 'portrait'];
-    if (perOrient) v = { scale: perOrient.scale || v.scale || 1, x: perOrient.x != null ? perOrient.x : (v.x || 0), y: perOrient.y != null ? perOrient.y : (v.y || 0) };
-    return { scale: v.scale || 1, x: v.x || 0, y: v.y || 0 };
-  }
-  function paintFrame(layer, view) {
-    if (!layer) return;
-    layer._view = view || null;
-    if (view) {
-      layer.style.transformOrigin = '50% 50%';
-      layer.style.transform = 'translate(' + view.x + '%, ' + view.y + '%) scale(' + view.scale + ')';
-    } else {
-      layer.style.transform = '';
-      layer.style.transformOrigin = '';
-    }
-  }
-  function syncView(n, statePhase) {
-    if (bgActive) paintFrame(bgActive, viewFor(n, statePhase));
-  }
-
   function renderScene(n) {
     // 江月第四轮二.1/三.3: 去立绘,人物用江月整图;背景经横竖装图接口铺满全屏(不再做立绘模糊延展)
     if (n.type === 'router') return; // 路由节点无画面, 立即由 enterNode 解析目标, 不闪首页图
-    var view = viewFor(n, phase);
-    setBg(bgFor(n, (S && S.lineIndex) || 0), view);
+    setBg(bgFor(n, (S && S.lineIndex) || 0));
     var cardMode = n.type === 'card' || n.type === 'chapterEnd' || n.type === 'router';
     el.spriteLayer.innerHTML = '';
     (n.sprites || []).forEach(function (sp) {
@@ -857,16 +756,12 @@
   function artNote(msg) {
     if (artNotes.indexOf(msg) < 0) { artNotes.push(msg); console.warn('[装图接口] ' + msg); }
   }
-  /* 解析一张图在当前方向该用哪个文件、怎么铺 */
+  /* 第十轮: 只取横版图, 永远cover铺满; 不再回退/预热竖版。 */
   function resolveArt(rel) {
-    var key = bundleKey(rel), o = isLandscape() ? '横' : '竖', other = o === '横' ? '竖' : '横';
+    var key = bundleKey(rel), o = '横';
     var b = BUNDLE[key];
     if (b && b[o]) return { url: b[o], fit: 'cover', key: key, orient: o };
-    if (b && b[other]) {
-      artNote('缺 ' + key + '-' + o + ' 图, 回退 ' + key + '-' + other);
-      return { url: b[other], fit: '100% 100%', key: key, orient: other };
-    }
-    return { url: rel, fit: o === '横' ? 'cover' : '100% 100%', key: key, orient: '横' }; // 旧版原图=横版 16:9
+    return { url: rel, fit: 'cover', key: key, orient: o }; // 旧版原图直接按cover铺满
   }
   /* 预加载: 加载完成(或确认失败)后才回调,避免空帧;同一文件只请求一次 */
   function loadArt(url, cb) {
@@ -917,11 +812,6 @@
     if (key && im && im._bad) return PENDING_ART[key];
     return '';
   }
-  /* 预热同编号的另一方向图,转屏时立即能换 */
-  function warmOther(art) {
-    var b = BUNDLE[art.key], o2 = art.orient === '横' ? '竖' : '横';
-    if (b && b[o2]) loadArt(b[o2], function () {});
-  }
   function setTitleBg() { setArt(el.titleBg, TITLE_ART); }
   function setEndingArt(rel) {
     el.endingArt._curSrc = rel;
@@ -932,10 +822,10 @@
     var tok = elm._artTok = (elm._artTok || 0) + 1;
     resolveAndLoad(rel, function (art) { if (tok === elm._artTok) paintArt(elm, art); });
   }
-  /* 转屏/手动切换横竖后,给当前屏的背景按新方向重新取图 */
+  /* 恢复/回标题时按横版清单重装当前屏背景。 */
   function refreshOrientArt() {
     if (curScreen === 'title') setTitleBg();
-    else if (curScreen === 'game') { if (el.bgLayer && el.bgLayer._curSrc) setBg(el.bgLayer._curSrc, viewFor(S && node(S.nodeId), phase)); }
+    else if (curScreen === 'game') { if (el.bgLayer && el.bgLayer._curSrc) setBg(el.bgLayer._curSrc); }
     else if (curScreen === 'ending' && el.endingArt && el.endingArt._curSrc) setEndingArt(el.endingArt._curSrc);
   }
 
@@ -949,12 +839,11 @@
     el.bgLayer.parentNode.insertBefore(under, el.bgLayer);
     el.bgUnder = under;
   }
-  function paintBgLayer(layer, art, view) {
+  function paintBgLayer(layer, art) {
     layer._art = art;
     paintArt(layer, art);
-    paintFrame(layer, view);
   }
-  function setBg(rel, view) {
+  function setBg(rel) {
     ensureBgLayers();
     el.bgLayer._curSrc = rel || null; // 对外状态仍是"当前应显示的剧情图"; 方向切换据此重取
     var tok = ++bgSeq;
@@ -964,9 +853,8 @@
       if (tok !== bgSeq) return; // 连续切图只接受最后一次
       var pending = pendingFor(rel, art);
       if (pending) art = { url: art.url, fit: 'cover', key: art.key, orient: art.orient, pending: pending };
-      warmOther(art);
       if (same) { // 同一路径仅方向重解析: 原地瞬时更新, 不闪
-        paintBgLayer(bgActive, art, view);
+        paintBgLayer(bgActive, art);
         bgActive._curSrc = rel;
         bgActive.style.opacity = '1'; bgActive.style.zIndex = '2';
         return;
@@ -974,7 +862,7 @@
       var old = bgActive;
       var next = old === el.bgLayer ? el.bgUnder : el.bgLayer;
       next._curSrc = rel;
-      paintBgLayer(next, art, view);
+      paintBgLayer(next, art);
       if (!old) { // 首次进入: 没有旧图可保留
         next.style.zIndex = '2'; next.style.opacity = '1'; bgActive = next; return;
       }
@@ -1015,8 +903,6 @@
 
   function startTyping() {
     var line = currentLine();
-    var vn0 = currentNode();
-    syncView(vn0, 'typing');
     recordBacklog({ key: 'L|' + S.nodeId + '|' + S.lineIndex, kind: 'line', nodeId: S.nodeId, lineIndex: S.lineIndex, chapterId: S.chapterId, who: line.who || 'narrator', text: line.text || '' });
     recordStep();
     el.speaker.textContent = speakerName(line.who);
@@ -1130,7 +1016,6 @@
 
   function showChoices(n) {
     phase = 'choices';
-    syncView(n, 'choices');
     el.dialogue.classList.add('hidden'); // 江月#5: 选项出现时隐藏空对话框和"点击继续"
     el.choices.classList.add('card-mode');
     el.choices.innerHTML = '';
@@ -1491,26 +1376,6 @@
     // 首页右上角快捷开关
     el.tglMusic.addEventListener('click', function () { AU.music = !AU.music; applyAudioSettings(); });
     el.tglSfx.addEventListener('click', function () { AU.sfx = !AU.sfx; applyAudioSettings(); if (AU.sfx) auSfx('sfx-click'); });
-    // 画面方向: 首页快捷切换(自动→横版→竖版循环) + 设置页分段选择
-    el.tglOrient.addEventListener('click', function () {
-      var i = ORIENT_MODES.indexOf(orientMode);
-      setOrientMode(ORIENT_MODES[(i + 1) % ORIENT_MODES.length]);
-    });
-    if (el.setOrient) {
-      el.setOrient.querySelectorAll('button').forEach(function (b) {
-        b.addEventListener('click', function () { setOrientMode(b.getAttribute('data-orient')); });
-      });
-    }
-    // 自动模式跟随设备方向: 视口变化/屏幕旋转/陀螺仪事件
-    window.addEventListener('resize', scheduleOrient);
-    window.addEventListener('orientationchange', function () { setTimeout(applyOrient, 250); });
-    window.addEventListener('deviceorientation', function () { if (orientMode === 'auto') scheduleOrient(); });
-    // 江月第四轮 D-01: 屏幕方向对象的 change 事件也重算(部分浏览器不发 orientationchange)
-    try {
-      if (screen.orientation && screen.orientation.addEventListener) {
-        screen.orientation.addEventListener('change', function () { setTimeout(applyOrient, 250); });
-      }
-    } catch (e) {}
 
     // 设置浮层开关
     el.setMusic.addEventListener('click', function () { AU.music = !AU.music; applyAudioSettings(); });
@@ -1618,8 +1483,6 @@
       titlePetals: $('title-petals'),
       tglMusic: $('tgl-music'),
       tglSfx: $('tgl-sfx'),
-      tglOrient: $('tgl-orient'),
-      setOrient: $('set-orient'),
       setVariant: $('set-variant'),
       confirmMsg: $('confirm-msg'),
       setMusic: $('set-music'),
@@ -1631,7 +1494,6 @@
     if (!window.STORY) { toast('剧情数据 story.js 未加载', 5000); return; }
     auLoadSettings();
     loadBacklog();
-    loadOrient();
     validateStory();
     bindEvents();
     applyAudioSettings();

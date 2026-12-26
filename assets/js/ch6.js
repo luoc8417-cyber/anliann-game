@@ -14,8 +14,8 @@ window.addNodes({
   c6_n01: {
     id: 'c6_n01', chapterId: 'ch06', bg: 'assets/img/round6/r6-ch06-overhear-landscape.webp',
     lines: [
-      { who: 'narrator', text: '文化节结束的第二天，走廊里的人流比往常松快。阮栀抱着作业本往办公室走。' },
-      { who: 'narrator', text: '拐角处，她看见了裴洲——窗边站着一个长发女生，双手捧着一只粉色礼盒，正递到他面前。' },
+      { who: 'narrator', text: '文化节结束的第二天，阮栀抱着作业本转过走廊拐角，正撞见窗边那一幕——' },
+      { who: 'narrator', text: '一个长发女生双手捧着一只粉色礼盒，正递到裴洲面前。' },
       { who: 'narrator', text: '两人隔着半步，低声说着什么。裴洲垂着眼，没有伸手，也没有走开。' },
       { who: 'heroine', text: '……那是谁？他们、在聊什么？那个盒子是要送给谁的？' }
     ],
@@ -99,9 +99,9 @@ window.addNodes({
   c6_n06: {
     id: 'c6_n06', chapterId: 'ch06', bg: 'assets/img/round4/09-男主朋友解释-横.webp',
     lines: [
-      { who: 'narrator', text: '第二天中午，小卖部门口。顾野叼着冰棍堵住她，一脸“我就知道”。' },
+      { who: 'narrator', text: '第二天午休，雨后的花坛边。顾野坐在长椅上拦住她，一脸“我就知道”。' },
       { who: 'sidechar', text: '“还在为周六的事别扭？告诉你吧——那个女生，裴洲的表妹。盒子是给我挑生日礼物的。”' },
-      { who: 'sidechar', text: '“\'周六别迟到\'是他催表妹陪他去文化街补买材料。而他想约的人——”顾野用冰棍指了指她，“从头到尾，就是你。”' },
+      { who: 'sidechar', text: '“\'周六别迟到\'是他催表妹陪他去文化街补买材料。而他想约的人——”顾野摊开手，指了指她，“从头到尾，就是你。”' },
       { who: 'sidechar', text: '“他怂了快一年了，你又不是不知道。这小子，嘴比错题本还硬。”' }
     ],
     choices: [
@@ -116,7 +116,7 @@ window.addNodes({
   c6_n07: {
     id: 'c6_n07', chapterId: 'ch06', bg: 'assets/img/round4/08-闺蜜安慰-横.webp',
     lines: [
-      { who: 'narrator', text: '晚上，苏糖拎着奶茶坐在她床边，听完全部经过，长叹一口气。' },
+      { who: 'narrator', text: '第二天课间，教室里只剩她们这一角。苏糖坐到她桌边，抬手替她擦掉眼泪，听完全部经过，长叹了一口气。' },
       { who: 'bestie', text: '“傻不傻你。一个不敢开口，一个不敢问，俩别扭精凑一块，虐的是自己。”' },
       { who: 'bestie', text: '“说吧，打算怎么办？姐姐给你出主意。”' }
     ],
@@ -176,7 +176,7 @@ window.addNodes({
   c6_n06_induced: {
     id: 'c6_n06_induced', chapterId: 'ch06', bg: 'assets/img/round4/09-男主朋友解释-横.webp',
     lines: [
-      { who: 'sidechar', text: '顾野把冰棍放低：“行，那你至少当面问他一次。”' }
+      { who: 'sidechar', text: '顾野把摊开的手收回来，叹了口气：“行，那你至少当面问他一次。”' }
     ],
     next: 'c6_n07'
   }
