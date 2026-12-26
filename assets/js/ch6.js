@@ -20,7 +20,7 @@ window.addNodes({
       { who: 'heroine', text: '……那是谁？他们、在聊什么？那个盒子是要送给谁的？' }
     ],
     choices: [
-      { text: '站住，扬声打招呼：“裴洲？”）（作业本抱得死紧）', target: 'c6_n02', effects: [{ stat: 'courage', delta: 4 }, { flag: 'confronted_early', value: true }] },
+      { text: '站住，扬声打招呼：“裴洲？”（作业本抱得死紧）', target: 'c6_n02', effects: [{ stat: 'courage', delta: 4 }, { flag: 'confronted_early', value: true }] },
       { text: '低头假装看作业本，从他们旁边溜过去', target: 'c6_n02', effects: [{ stat: 'courage', delta: -2 }, { flag: 'mis_understood_deep', value: true }] },
       { text: '钉在原地，听清他们说的每一个字', target: 'c6_n02', effects: [{ stat: 'affection', delta: 2 }, { flag: 'mis_listened', value: true }] }
     ]
@@ -28,7 +28,7 @@ window.addNodes({
 
   /* 71-误会撞见(CP2) */
   c6_n02: {
-    id: 'c6_n02', chapterId: 'ch06', bg: 'assets/img/round4/02-转身逃开-横.webp',
+    id: 'c6_n02', chapterId: 'ch06', bg: 'assets/img/round4/03-走廊擦肩-横.webp',
     lines: [
       { who: 'narrator', text: '擦肩的那几秒，她听见了半句——' },
       { who: 'classmate', text: '“……周六别迟到啊。挑这么久，她肯定喜欢。”' },
@@ -53,7 +53,7 @@ window.addNodes({
       { who: 'heroine', text: '也许……本来就该是我多想。谁让他主动找过我呢。' }
     ],
     choices: [
-      { text: '翻到他三个月前借笔记那天的聊天记录，看了很久', target: 'c6_n04', effects: [{ stat: 'affection', delta: 3 }] },
+      { text: '翻到他借笔记那天的聊天记录，看了很久', target: 'c6_n04', effects: [{ stat: 'affection', delta: 3 }] },
       { text: '打字：“周六你有事吗？”（删掉）（又打上）（又删掉）', target: 'c6_n04', effects: [{ stat: 'courage', delta: 3 }, { flag: 'typed_but_not_sent', value: true }] },
       { text: '锁屏，把脸埋进臂弯——等他来找自己', target: 'c6_n04', effects: [{ stat: 'courage', delta: -2 }, { flag: 'mis_wait_him', value: true }] }
     ]
@@ -101,8 +101,8 @@ window.addNodes({
     lines: [
       { who: 'narrator', text: '第二天中午，小卖部门口。顾野叼着冰棍堵住她，一脸“我就知道”。' },
       { who: 'sidechar', text: '“还在为周六的事别扭？告诉你吧——那个女生，裴洲的表妹。盒子是给我挑生日礼物的。”' },
-      { who: 'sidechar', text: '“\'周六别迟到\'是他催表妹陪他去文化街补买材料。而他想约的人——”顾野用冰棍指了指她，“从头到尾，就是你。”）' },
-      { who: 'sidechar', text: '“他怂了三个月了，你又不是不知道。这小子，嘴比错题本还硬。”' }
+      { who: 'sidechar', text: '“\'周六别迟到\'是他催表妹陪他去文化街补买材料。而他想约的人——”顾野用冰棍指了指她，“从头到尾，就是你。”' },
+      { who: 'sidechar', text: '“他怂了快一年了，你又不是不知道。这小子，嘴比错题本还硬。”' }
     ],
     choices: [
       { text: '“表妹？……真的只是表妹？”（还想再确认）', target: 'c6_n07', effects: [{ stat: 'affection', delta: 2 }, { stat: 'sidechar', delta: 3 }, { flag: 'truth_learned', value: true }] },
@@ -148,14 +148,14 @@ window.addNodes({
     ],
     choices: [
       {
-        text: '“所以——你怂了三个月？那这半朵云，赔我。”（早对质过的俏皮账）',
+        text: '“所以——你怂了快一年？那这半朵云，赔我。”（早对质过的俏皮账）',
         target: 'c6_n09',
         requireFlag: { confronted_early: true },
         unavailableText: '需要走廊撞见时当场对质过（误会埋得太深，此刻还俏皮不起来）',
         effects: [{ stat: 'courage', delta: 7 }, { stat: 'affection', delta: 6 }, { flag: 'reconciled_fast', value: true }, { flag: 'playful_reconcile', value: true }]
       },
       { text: '“……嗯。周六。”（声音还很轻，但没有躲他的眼睛）', target: 'c6_n09', effects: [{ stat: 'affection', delta: 3 }, { flag: 'reconciled_slow', value: true }] },
-      { text: '（“对不起。我不该不问就自己憋着。”（先道歉）', timer: { sec: 12, timeoutTarget: 'c6_n08bt', effects: [{ stat: 'courage', delta: -2 }] }, target: 'c6_n09', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }, { flag: 'reconciled_fast', value: true }] }
+      { text: '“对不起。我不该不问就自己憋着。”（先道歉）', timer: { sec: 20, timeoutTarget: 'c6_n08bt', effects: [{ stat: 'courage', delta: -2 }] }, target: 'c6_n09', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }, { flag: 'reconciled_fast', value: true }] }
     ]
   },
 

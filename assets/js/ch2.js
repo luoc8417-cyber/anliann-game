@@ -138,7 +138,7 @@ window.addNodes({
     id: 'c2_n08', chapterId: 'ch02', bg: 'assets/img/round4/08-是不是喜欢前桌-横.webp',
     amb: 'milkytea', heart: true,
     lines: [
-      { who: 'bestie', text: '（“草莓味、奶油顶、双份珍珠——你的老三样。”苏糖把奶茶推过来，忽然压低声音，' },
+      { who: 'bestie', text: '“草莓味、奶油顶、双份珍珠——你的老三样。”苏糖把奶茶推过来，忽然压低声音，' },
       { who: 'bestie', text: '“说吧。是不是喜欢那个……坐你前桌的？”' },
       { who: 'narrator', text: '奶茶店的音乐忽然变得很吵，震得她耳朵嗡嗡响。' }
     ],
@@ -147,7 +147,7 @@ window.addNodes({
       { text: '（深吸一口气）“……嗯。”', target: 'c2_n09',
         effects: [{ stat: 'courage', delta: 8 }, { stat: 'bestie', delta: 6 }, { flag: 'admitted', value: true }],
          },
-      { text: '“没有啊！就是同桌……啊不，前桌关系好。”', target: 'c2_n09',
+      { text: '“没有啊！就是前桌……关系好。”', target: 'c2_n09',
         effects: [{ stat: 'bestie', delta: 2 }, { stat: 'courage', delta: -2 }, { flag: 'denied', value: true }] }
     ]
   },
@@ -156,7 +156,7 @@ window.addNodes({
     amb: 'milkytea',
     lines: [
       { who: 'narrator', text: '她盯着杯底的珍珠数了三遍，也没把那个字说出口。' },
-      { who: 'bestie', text: '（“……行，不说也是承认。”苏糖笑得像偷到糖的猫，' },
+      { who: 'bestie', text: '“……行，不说也是承认。”苏糖笑得像偷到糖的猫，' },
       { who: 'bestie', text: '“十年了，你眨眼频率一变我就知道。阮栀，你就是喜欢他。”' },
       { who: 'heroine', text: '被、被看穿了……' }
     ],
@@ -270,7 +270,7 @@ window.addNodes({
         text: '鼓起勇气：“下周那家新奶茶店……一起去？我请客。”',
         target: 'c2_n16',
         requirements: [{ stat: 'bestie', op: '>=', value: 20 }],
-        unavailableText: '需要 闺蜜线 ≥ 20（苏糖的火力支援给你攒的底气）',
+        unavailableText: '需要 与苏糖的默契 ≥ 20（她给你攒的底气）',
         effects: [{ stat: 'affection', delta: 5 }, { stat: 'bestie', delta: 4 }, { stat: 'courage', delta: 4 }, { flag: 'invited_ta', value: true }]
       },
       { text: '在岔路口乖乖道别，目送他走', target: 'c2_n16', effects: [{ stat: 'affection', delta: 1 }] }

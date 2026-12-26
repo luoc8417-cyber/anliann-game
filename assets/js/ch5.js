@@ -27,7 +27,7 @@ window.addNodes({
 
   /* 42-立绘-男主朋友(人物卡:顾野)(CP2 配角线推进) */
   c5_x1: {
-    id: 'c5_x1', chapterId: 'ch05', bg: 'assets/img/42.webp', type: 'card',
+    id: 'c5_x1', chapterId: 'ch05', bg: 'assets/img/round4/09-顾野后台搬道具-横.webp', type: 'card',
     lines: [
       { who: 'narrator', text: '刚填完报名表，一个吊儿郎当的声音从头顶插进来。' },
       { who: 'sidechar', text: '“哟，挂坠女孩。”顾野不知什么时候堵在摊桌旁，手里转着文化节筹备委的工牌，“我是筹备委的顾野。新来的，有没有兴趣被我也收进筹备委？”' },
@@ -65,7 +65,7 @@ window.addNodes({
     ],
     choices: [
       { text: '照他说的，深呼吸，推门进去', target: 'c5_route', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 3 }] },
-      { text: '小声回他：“你外部教练能否离场？”（然后还是进去了）', target: 'c5_route', effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 3 }] },
+      { text: '小声回他：“场外教练能否离场？”（然后还是进去了）', target: 'c5_route', effects: [{ stat: 'courage', delta: 4 }, { stat: 'affection', delta: 3 }] },
       { text: '把错题本拍在桌上：“紧张的时候，我靠这个镇定。”', target: 'c5_route', effects: [{ stat: 'courage', delta: 5 }, { flag: 'notebook_charm', value: true }] }
     ]
   },

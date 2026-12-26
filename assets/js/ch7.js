@@ -54,7 +54,7 @@ window.addNodes({
     ],
     choices: [
       { text: '“信……到时候当面说，行不行？”（挠头）', target: 'c7_n04', effects: [{ stat: 'bestie', delta: 2 }, { flag: 'letter_skip', value: true }] },
-      { text: '写。把三个月没敢说的话，都放进信封', target: 'c7_n04', effects: [{ stat: 'courage', delta: 5 }, { flag: 'letter_written', value: true }] },
+      { text: '写。把快两年没敢说的话，都放进信封', target: 'c7_n04', effects: [{ stat: 'courage', delta: 5 }, { flag: 'letter_written', value: true }] },
       { text: '先写个草稿，改三遍再誊清', target: 'c7_n04', effects: [{ stat: 'courage', delta: 3 }, { flag: 'letter_draft', value: true }] }
     ]
   },
@@ -133,10 +133,10 @@ window.addNodes({
     ],
     choices: [
       {
-        text: '（“……那道裂痕，是给我的？”（把书包里那枚背面的刻字讲给他听）',
+        text: '“……那道裂痕，是给我的？”（把书包里那枚背面的刻字讲给他听）',
         target: 'c7_n08',
         requireFlag: { pendant_secret_seen: true, pendant_clue: true },
-        unavailableText: '需要更早的线索：第1章夜里辨认过刻字 + 第3章顾野提过挂坠（碎片没集齐）',
+        unavailableText: '需要更早的线索（你们之间还差一次真正的坦白）',
         effects: [{ stat: 'affection', delta: 8 }, { stat: 'courage', delta: 5 }, { flag: 'pendant_origin', value: true }]
       },
       { text: '“真的？——难怪他说，丢了就难找了。”（打岔）', target: 'c7_n08', effects: [{ stat: 'affection', delta: 3 }] },
@@ -196,7 +196,7 @@ window.addNodes({
     choices: [
       { text: '把信递出来：“好吧，我是有话想说。”', target: 'c7_n09', effects: [{ stat: 'courage', delta: 4 }] },
       { text: '把信藏得更紧：“明天再说！”', target: 'c7_n09', effects: [{ stat: 'affection', delta: 2 }] },
-      { text: '低下头，没能回答', target: 'c7_n11t', effects: [{ stat: 'courage', delta: -2 }], timer: { sec: 12, timeoutTarget: 'c7_n11t', effects: [{ stat: 'courage', delta: -2 }] } }
+      { text: '低下头，没能回答', target: 'c7_n11t', effects: [{ stat: 'courage', delta: -2 }], timer: { sec: 20, timeoutTarget: 'c7_n11t', effects: [{ stat: 'courage', delta: -2 }] } }
     ],
     next: 'c7_n09'
   },

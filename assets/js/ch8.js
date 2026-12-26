@@ -65,7 +65,7 @@ window.addNodes({
     id: 'c8_n03', chapterId: 'ch08', bg: 'assets/img/89.webp',
     lines: [
       { who: 'narrator', text: '抛帽的喧腾还没落下去，苏糖就在操场边上等着她了，手里攥着两瓶汽水。' },
-      { who: 'bestie', text: '“十年应交，毕业快乐。”她把一瓶塞过来，“——认识你，是我这辈子最赚的买卖。”' }
+      { who: 'bestie', text: '“十年了，毕业快乐。”她把一瓶塞过来，“——认识你，是我这辈子最赚的买卖。”' }
     ],
     choices: [
       { text: '“彼此彼此。以后谁欺负你，报我的名字。”（碰瓶）', target: 'c8_n04', effects: [{ stat: 'bestie', delta: 6 }] },
@@ -76,14 +76,14 @@ window.addNodes({
 
   /* 人物卡(42-立绘-男主朋友·顾野)(CP5 配角线收束) */
   c8_n04: {
-    id: 'c8_n04', chapterId: 'ch08', bg: 'assets/img/42.webp', type: 'card',
+    id: 'c8_n04', chapterId: 'ch08', bg: 'assets/img/round4/12-校门口回望-横.webp', type: 'card',
     lines: [
       { who: 'narrator', text: '校门口，顾野靠在自行车上等她，手里晃着一串钥匙扣。' },
       { who: 'sidechar', text: '“挂坠女孩。毕业快乐。”他把钥匙扣扔过来，“筹备委的编外人员，转正礼。”' },
       { who: 'sidechar', text: '“替我谢谢那朵云。”他跨上车，骑出去两步，又回头喊，“——裴洲在校门口等你！他攥了半小时的东西了！”' }
     ],
     choices: [
-      { text: '郑重鞠躬：“这三个月，多谢关照。”（然后狂奔）', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 5 }, { stat: 'courage', delta: 3 }] },
+      { text: '郑重鞠躬：“这快两年，多谢关照。”（然后狂奔）', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 5 }, { stat: 'courage', delta: 3 }] },
       { text: '回头喊：“顾野——下次奶茶，你请！”', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 4 }, { stat: 'bestie', delta: 1 }] },
       { text: '“知情者先生，回见！”挥手，朝校门口跑', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 6 }, { stat: 'courage', delta: 4 }] }
     ]
@@ -91,7 +91,7 @@ window.addNodes({
 
   /* 79-牵手背影(CP6 毕业日的路) */
   c8_n05: {
-    id: 'c8_n05', chapterId: 'ch08', bg: 'assets/img/round4/08-小指试探牵手-横.webp',
+    id: 'c8_n05', chapterId: 'ch08', bg: 'assets/img/round4/09-牵手背影樱花道-横.webp',
     lines: [
       { who: 'narrator', text: '校门口，夕阳把两个人的影子拉得很长。他手里捏着一个明显包好的东西，站得笔直。' },
       { who: 'narrator', text: '谁都没先说话。走了半条街，他的手忽然伸过来，袖口蹭着袖口——像三年前那把伞下，隔着一个肩膀的距离。' },
@@ -128,14 +128,15 @@ window.addNodes({
     lines: [
       { who: 'narrator', text: '风把花瓣卷成小小的漩涡。两封信都在彼此手里，谁都没有先拆。' },
       { who: 'narrator', text: '“阮栀。”他叫她的名字，声音轻得会被风刮走，“——毕业快乐。”' },
-      { who: 'heroine', text: '就是现在。把三个月、三年、从那枚挂坠开始的每一天——说出口。' }
+      { who: 'narrator', text: '他顿了顿，唇动了两下——那个还没到说出口的称呼，又被咽了回去。' },
+      { who: 'heroine', text: '就是现在。把快两年没敢说的话、从那枚挂坠开始的每一天——说出口。' }
     ],
     choices: [
       {
         text: '把挂坠和新环扣一起放进他手心：“两家的云，本来就是一朵。”（隐藏线）',
         target: 'c8_e_secret',
         requireFlag: { pendant_secret_seen: true, pendant_clue: true },
-        unavailableText: '需要集齐挂坠碎片：第1章夜里辨认过刻字 + 第3章从顾野处得到过线索',
+        unavailableText: '需要更早的线索（你们之间还差一次真正的坦白）',
         effects: [{ stat: 'affection', delta: 5 }]
       },
       {
@@ -149,29 +150,29 @@ window.addNodes({
         text: '什么都不说，只是把信抱紧，安静地等他把话说完',
         target: 'c8_e_him',
         requirements: [{ stat: 'affection', op: '>=', value: 70 }, { stat: 'courage', op: '<', value: 60 }],
-        unavailableText: '需要 好感度 ≥ 70 且 勇气值 < 60（底气还不够时，故事会往“他先开口”的方向走）',
+        unavailableText: '需要 好感度 ≥ 70 且 勇气值 < 60（这句话现在还说不出口）',
         effects: [{ stat: 'affection', delta: 3 }]
       },
       {
         text: '转头看向人群另一头——苏糖正隔着半个操场朝她挥手',
         target: 'c8_e_bestie',
         requirements: [{ stat: 'bestie', op: '>=', value: 75 }],
-        unavailableText: '需要 闺蜜线 ≥ 75（十年闺蜜线，差一点都配不上这句回头）',
+        unavailableText: '需要 默契 ≥ 75（十年默契，差一点都配不上这句回头）',
         effects: [{ stat: 'bestie', delta: 5 }]
       },
       {
         text: '“毕业快乐。——大学了，也要好好努力。”（把话头交给未来）',
         target: 'c8_e_growth',
         requireFlagAny: { grade_plan: true, exam_smart: true, grind_hard: true, ledger_fix: true, committee_diligent: true },
-        unavailableText: '需要学业线痕迹：复习计划/考场策略/错题攻坚/账目自查/筹备委认真干事，任一即可',
+        unavailableText: '需要一路认真努力过的痕迹：复习计划/考场策略/错题攻坚/账目自查/筹备委认真干事，任一即可',
         effects: [{ stat: 'courage', delta: 2 }]
       },
-      { text: '“嗯！朋友一辈子！”伸出手，要跟他击掌', timer: { sec: 15, timeoutTarget: 'c8_n07t', effects: [{ stat: 'courage', delta: -2 }] }, target: 'c8_e_friend', effects: [{ stat: 'affection', delta: 1 }] },
+      { text: '“嗯！朋友一辈子！”伸出手，要跟他击掌', target: 'c8_e_friend', effects: [{ stat: 'affection', delta: 1 }] },
       {
         text: '……低下头，从原地绕开了他',
         target: 'c8_e_miss',
         requireFlag: { missed_chase: true, held_hand: false },
-        unavailableText: '需要 第1章限时“追不追上去”错过 且 毕业日的路上没有牵他的手（错过且未补救）',
+        unavailableText: '需要那一次没有追上去、这一次也没有牵他的手',
         effects: [{ stat: 'courage', delta: -3 }]
       }
     ]
@@ -188,7 +189,7 @@ window.addNodes({
       { who: 'narrator', text: '他说完，把信塞回她手里，声音在抖，手臂却收得很紧。樱花落在两个人肩上，毕业礼的欢呼声从很远的地方涌过来。' }
     ],
     choices: [
-      { text: '（“毕业快乐，裴洲。”（认认真真，像交出人生大事）', target: 'c8_e_sweet', effects: [{ stat: 'courage', delta: 3 }, { stat: 'affection', delta: 2 }] },
+      { text: '“毕业快乐，裴洲。”（认认真真，像交出人生大事）', target: 'c8_e_sweet', effects: [{ stat: 'courage', delta: 3 }, { stat: 'affection', delta: 2 }] },
       { text: '“那——志愿表，我们要填同一座城市的。”（破涕为笑）', target: 'c8_e_sweet', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 3 }, { flag: 'sweet_future', value: true }] },
       { text: '把脸埋进他肩窝里，闷闷地说：“……抱紧点。”', target: 'c8_e_sweet', effects: [{ stat: 'affection', delta: 3 }] }
     ]
@@ -211,20 +212,10 @@ window.addNodes({
 
   /* R4 诱导选项反应:c8_n05 */
   c8_n05_induced: {
-    id: 'c8_n05_induced', chapterId: 'ch08', bg: 'assets/img/round4/09-牵手背影樱花道-横.webp',
+    id: 'c8_n05_induced', chapterId: 'ch08', bg: 'assets/img/round4/02-樱花树下等他-横.webp',
     lines: [
       { who: 'narrator', text: '他没有追问，只把步子放慢，和她并肩走到樱花树下。' }
     ],
     next: 'c8_n06'
   }
-,
-  /* 告白·超时犹豫节点(最终整合包倒计时提案;无条件落点 → 朋友以上) */
-  c8_n07t: {
-    id: 'c8_n07t', chapterId: 'ch08', bg: 'assets/img/round4/04-她递出告白信-横.webp',
-    lines: [
-      { who: 'narrator', text: '她张了张嘴，却没能把那句喜欢说出来。裴洲没有催她，只把手轻轻放在她身边。' },
-      { who: 'hero', text: '“没关系。你想说的时候，我会听。”' },
-      { who: 'narrator', text: '毕业礼的钟声响起。她把信收好，和他一起走向人群。' }
-    ],
-    next: 'c8_e_friend'
-  }});
+});

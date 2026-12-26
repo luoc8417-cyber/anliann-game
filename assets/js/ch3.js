@@ -49,7 +49,7 @@ window.addNodes({
     amb: 'playground',
     lines: [
       { who: 'narrator', text: '跳远检录处。阮栀站在起跳线后面，腿有点发软。沙坑边的加油声一浪一浪。' },
-      { who: 'narrator', text: '前两跳都不理想。第三跳之前，广播念到了名字：高一（2）班，阮栀。' }
+      { who: 'narrator', text: '前两跳都不理想。第三跳之前，广播念到了名字：高一（3）班，阮栀。' }
     ],
     choices: [
       { text: '稳住动作，安全完成就好', target: 'c3_rj2', effects: [{ stat: 'courage', delta: 1 }] },
@@ -85,7 +85,7 @@ window.addNodes({
     id: 'c3_rr2', chapterId: 'ch03', choices: [
     { text: '“好，我会去终点等你。”（努力把声音放稳）', target: 'c3_rr3', effects: [{ stat: 'affection', delta: 4 }, { stat: 'courage', delta: 3 }] },
     { text: '“你先跑完再说。”（把目光移开，假装在看赛道）', target: 'c3_rr3', effects: [{ stat: 'courage', delta: 1 }] },
-    { text: '（看着他跑远，话到嘴边又咽回去）', target: 'c3_rr3', effects: [{ stat: 'courage', delta: -1 }], timer: { sec: 12, timeoutTarget: 'c3_rr2t', effects: [{ stat: 'courage', delta: -2 }] } }
+    { text: '（看着他跑远，话到嘴边又咽回去）', target: 'c3_rr3', effects: [{ stat: 'courage', delta: -1 }], timer: { sec: 20, timeoutTarget: 'c3_rr2t', effects: [{ stat: 'courage', delta: -2 }] } }
   ], bg: 'assets/img/round4/08-接力棒交接-横.webp',
     enterEffects: [{ stat: 'affection', delta: 3 }],
     amb: 'playground', cheer: true, voiceOnLine: [{ line: 2, file: 'voice-ch3-1' }],
@@ -117,7 +117,7 @@ window.addNodes({
     ],
     choices: [
       { text: '小声摇铃铛，给自己人加油', target: 'c3_rc2', effects: [{ stat: 'bestie', delta: 2 }] },
-      { text: '放开嗓子，领喊“二年二班，一马当先！”', target: 'c3_rc2', effects: [{ stat: 'courage', delta: 5 }, { stat: 'bestie', delta: 3 }] }
+      { text: '放开嗓子，领喊“高一三班，一马当先！”', target: 'c3_rc2', effects: [{ stat: 'courage', delta: 5 }, { stat: 'bestie', delta: 3 }] }
     ]
   },
   c3_rc2: {

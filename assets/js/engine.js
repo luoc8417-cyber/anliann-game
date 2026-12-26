@@ -20,7 +20,7 @@
   'use strict';
 
   var SCHEMA_VERSION = 1;
-  var GAME_VERSION = '1.5.0';
+  var GAME_VERSION = '1.5.1';
   var SAVE_PREFIX = 'bnjyyl.slot.';
   var GALLERY_KEY = 'bnjyyl.gallery';
   var AUTOSAVE_KEY = 'bnjyyl.autosave';
@@ -160,6 +160,19 @@
     var d = new Date();
     function p(n) { return (n < 10 ? '0' : '') + n; }
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  /* 第五轮: 存档时间显示——旧存档没有 savedAtText 时用 savedAt 兜底, 并附相对时间 */
+  function fmtTime(ms) {
+    var d = new Date(ms);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function relTime(ms) {
+    var s = Math.max(0, Math.round((Date.now() - ms) / 1000));
+    if (s < 60) return '刚刚';
+    if (s < 3600) return Math.floor(s / 60) + ' 分钟前';
+    if (s < 86400) return Math.floor(s / 3600) + ' 小时前';
+    return Math.floor(s / 86400) + ' 天前';
   }
 
   /* ---------------- 剧情数据访问 ---------------- */
@@ -1111,8 +1124,10 @@
       var info = document.createElement('div');
       info.className = 'slot-info';
       if (env && env.state) {
+        var tText = env.savedAtText || (env.savedAt ? fmtTime(env.savedAt) : '时间未知');
+        if (env.savedAt) tText += '（' + relTime(env.savedAt) + '）';
         info.innerHTML = '<b>档位 ' + i + '</b> · ' + chapterTitle(env.state.chapterId) +
-          '<br>' + (env.savedAtText || '') + ' · 好感 ' + (env.state.stats.affection || 0) +
+          '<br>' + tText + ' · 好感 ' + (env.state.stats.affection || 0) +
           ' / 勇气 ' + (env.state.stats.courage || 0);
       } else {
         info.innerHTML = '<b>档位 ' + i + '</b> <span class="slot-empty">(空)</span>';
@@ -1127,6 +1142,7 @@
         if (slotsMode === 'save') {
           if (lsSet(SAVE_PREFIX + i, serialize())) {
             auSfx('sfx-save');
+            renderSlots(); // 第五轮: 存入后立即刷新档位显示(原来要重开面板才显示时间)
             toast('已存入档位 ' + i);
             closeOverlay('slots-overlay'); closeOverlay('menu-overlay');
           }
@@ -1279,6 +1295,7 @@
           }
         }
         else if (act === 'continue') { auSfx('sfx-click'); continueGame(); }
+        else if (act === 'load-title') { auSfx('sfx-click'); slotsMode = 'load'; renderSlots(); openOverlay('slots-overlay'); }
         else if (act === 'gallery') { auSfx('sfx-click'); renderGallery(); openOverlay('gallery-overlay'); }
         else if (act === 'settings') { auSfx('sfx-click'); applyAudioSettings(); openOverlay('settings-overlay'); }
       });
@@ -1353,6 +1370,7 @@
       b.addEventListener('click', function () {
         var act = b.getAttribute('data-act');
         if (act === 'end-replay') { showScreen('title'); phase = 'title'; refreshContinueBtn(); }
+        else if (act === 'end-load') { auSfx('sfx-click'); slotsMode = 'load'; renderSlots(); openOverlay('slots-overlay'); }
         else if (act === 'end-gallery') { renderGallery(); openOverlay('gallery-overlay'); }
       });
     });

@@ -193,12 +193,12 @@ window.addNodes({
     lines: [
       { who: 'narrator', text: '雨停了。夜路两边的水洼映着路灯，一踩一个碎月亮。' },
       { who: 'narrator', text: '明天又是补习日。这条路，以后每天都要走。' },
-      { who: 'heroine', text: '（要 Say 点什么吗？说什么呢。）“明天见”好像太普通了……）' }
+      { who: 'heroine', text: '要说点什么吗？“明天见”好像太普通了……' }
     ],
     choices: [
       { text: '默默走完夜路，在岔路口挥手', target: 'c4_n11', effects: [{ stat: 'affection', delta: 1 }] },
       { text: '“明天见，裴洲。”郑重其事地道别', target: 'c4_n11', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 2 }] },
-      { text: '把口袋里的糖塞给他：“谢金。奶茶太贵，这个刚好。”', target: 'c4_n11', effects: [{ stat: 'affection', delta: 4 }, { flag: 'gave_candy', value: true }] }
+      { text: '把口袋里的糖塞给他：“谢礼。奶茶太贵，这个刚好。”', target: 'c4_n11', effects: [{ stat: 'affection', delta: 4 }, { flag: 'gave_candy', value: true }] }
     ]
   },
 

@@ -13,7 +13,7 @@ window.addNodes({
 
   /* 00-画风样板-火烧云挂坠:序章闪回(画面=两人在晚霞下递还挂坠;按4.1规则明确标注) */
   c1_n01: {
-    id: 'c1_n01', chapterId: 'ch01', bg: 'assets/img/round4/01-放学找挂坠-横.webp',
+    id: 'c1_n01', chapterId: 'ch01', bg: 'assets/img/round4/06-递还挂坠特写-横.webp',
     lines: [
       { who: 'narrator', text: '(序章 · 闪回——那个被晚霞烧红的傍晚)' },
       { who: 'narrator', text: '晚霞底下，一个男生举着一枚小小的挂坠，女生低着头看它。放学的流程和自行车流从旁边过去，世界忽然变得很安静。' },
@@ -55,7 +55,7 @@ window.addNodes({
 
   /* 56-他停在她身旁·她蹲翻书包(画面吻合)(CP3 限时15秒) */
   c1_n06: {
-    id: 'c1_n06', chapterId: 'ch01', bg: 'assets/img/round4/06-递还挂坠特写-横.webp',
+    id: 'c1_n06', chapterId: 'ch01', bg: 'assets/img/round4/05-蹲下慌张寻找-横.webp',
     heart: true,
     lines: [
       { who: 'narrator', text: '她沿放学路找了个遍，掀开过失物箱，也翻过书包夹层——那枚小小的火烧云挂坠，杳无音讯。' },
@@ -69,7 +69,7 @@ window.addNodes({
         target: 'c1_n07c',
         effects: [{ stat: 'courage', delta: -5 }, { flag: 'missed_chase', value: true }],
         timer: {
-          sec: 15,
+          sec: 20,
           timeoutTarget: 'c1_n07c',
           effects: [{ stat: 'courage', delta: -5 }, { flag: 'missed_chase', value: true }]
         }

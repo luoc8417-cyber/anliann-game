@@ -174,16 +174,17 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 .advance-hint.show{opacity:1;animation:bob 1.1s infinite;}
 @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(3px);}}
 
-/* 选项 */
+/* 选项(第五轮: 沉底+缩小,别盖脸/手/信/牵手;选项多时限高可滚动) */
 .choices{position:absolute;left:0;right:0;bottom:0;top:0;z-index:6;
-  display:flex;flex-direction:column;justify-content:center;gap:12px;
-  padding:0 16px;width:min(94%,560px);margin:0 auto;}
+  display:flex;flex-direction:column;justify-content:flex-start;gap:8px;
+  padding:0 16px 18px;width:min(94%,560px);margin:0 auto;max-height:100%;overflow-y:auto;}
+.choices > .choice:first-child{margin-top:auto;} /* 有富余时整组沉底;溢出时从顶开始可滚动(flex-end 溢出裁顶的兼容写法) */
 /* 人物卡/章末卡: 按钮沉底,避开人物脸 */
 .choices.card-mode{justify-content:flex-end;padding-bottom:26px;}
 .choice{appearance:none;border:0;cursor:pointer;font:inherit;text-align:left;
-  padding:14px 18px;border-radius:14px;font-size:16px;color:#3a2f38;
+  padding:9px 14px;border-radius:12px;font-size:14px;color:#3a2f38;
   background:var(--panel);box-shadow:0 6px 20px rgba(30,15,35,.3);
-  border-left:5px solid var(--accent);transition:transform .08s,filter .15s;line-height:1.5;}
+  border-left:5px solid var(--accent);transition:transform .08s,filter .15s;line-height:1.4;}
 .choice:hover{filter:brightness(1.03);transform:translateX(3px);}
 .choice .req-hint{display:block;font-size:12px;color:#c0567a;margin-top:5px;}
 .choice.locked{border-left-color:#c9bcc4;color:#a99aa4;cursor:not-allowed;
@@ -274,10 +275,11 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
   .title-menu{gap:3px;}
   .title-menu .btn{padding:4px 10px;font-size:12px;}
   /* 江月第四轮 D-03: 窄屏只做对话/选项的尺寸重排(贴底、两侧留 12px),面板样式沿用 */
-  .dialogue{left:12px;right:12px;bottom:12px;margin:0;width:calc(100% - 24px);padding:10px 14px 14px;font-size:15px;}
+  .dialogue{left:12px;right:12px;bottom:8px;margin:0;width:calc(100% - 24px);padding:8px 12px 10px;font-size:14px;}
   .text{font-size:15px;}
-  .choices{top:auto;bottom:12px;width:calc(100% - 24px);gap:8px;}
-  .choice{padding:10px 14px;font-size:14px;line-height:1.45;}
+  .choices{top:auto;bottom:8px;width:calc(100% - 24px);gap:6px;max-height:56vh;overflow-y:auto;}
+.choices > .choice:first-child{margin-top:auto;}
+  .choice{padding:8px 12px;font-size:13.5px;line-height:1.4;}
   .sprite{height:64%;}
   .sprite.on-card{height:52%;bottom:22%;}
 }
@@ -293,10 +295,11 @@ body.stage-portrait .title-menu-wrap{bottom:1vh;}
 body.stage-portrait .title-menu{gap:3px;width:min(70%,190px);}
 body.stage-portrait .title-menu .btn{padding:4px 10px;font-size:12px;}
 /* 江月第四轮 D-03: 竖屏对话/选项只做尺寸重排(贴底、两侧留 12px),半透明面板/圆角/描边沿用 */
-body.stage-portrait .dialogue{left:12px;right:12px;bottom:12px;margin:0;width:calc(100% - 24px);padding:10px 14px 14px;font-size:15px;}
+body.stage-portrait .dialogue{left:12px;right:12px;bottom:8px;margin:0;width:calc(100% - 24px);padding:8px 12px 10px;font-size:14px;}
 body.stage-portrait .text{font-size:15px;}
-body.stage-portrait .choices{top:auto;bottom:12px;width:calc(100% - 24px);gap:8px;}
-body.stage-portrait .choice{padding:10px 14px;font-size:14px;line-height:1.45;}
+body.stage-portrait .choices{top:auto;bottom:8px;width:calc(100% - 24px);gap:6px;max-height:56vh;overflow-y:auto;}
+.choices > .choice:first-child{margin-top:auto;}
+body.stage-portrait .choice{padding:8px 12px;font-size:13.5px;line-height:1.4;}
 body.stage-portrait .sprite{height:64%;}
 body.stage-portrait .sprite.on-card{height:52%;bottom:22%;}
 body.stage-portrait .stats-panel{width:220px;}
