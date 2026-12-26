@@ -72,7 +72,7 @@ window.addNodes({
 
   /* 分流节点:按社团 flag 走不同路线(引擎 router:按顺序匹配 requireFlag) */
   c5_route: {
-    id: 'c5_route', chapterId: 'ch05', bg: 'assets/img/round4/homepage-key-visual-new2-横.webp', type: 'router',
+    id: 'c5_route', chapterId: 'ch05', bg: 'assets/img/round4/homepage-无按钮-横.webp', type: 'router',
     lines: [],
     routes: [
       { requireFlag: { club_drama: true }, next: 'c5_a1' },

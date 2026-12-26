@@ -701,7 +701,7 @@
   var BUNDLE = (window.IMG_BUNDLE && window.IMG_BUNDLE.files) || {};
   var artCache = {};
   var artNotes = [];
-  var TITLE_ART = 'assets/img/round4/homepage-key-visual-new2-横.webp';
+  var TITLE_ART = 'assets/img/round4/homepage-无按钮-横.webp';
 
   function bundleKey(rel) {
     var m = /([^\/]+?)(?:\.[A-Za-z0-9]+)?$/.exec(rel || '');

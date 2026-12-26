@@ -1,5 +1,5 @@
 window.IMG_BUNDLE = {
-  built: '2026-12-25 23:58',
+  built: '2026-12-26 12:08',
   dir: 'assets/img/round4/',
   files: {
     '01-\u5165\u5ea7\u524d\u684c\u80cc\u5f71': { '\u6a2a': 'assets/img/round4/01-\u5165\u5ea7\u524d\u684c\u80cc\u5f71-\u6a2a.webp', '\u7ad6': 'assets/img/round4/01-\u5165\u5ea7\u524d\u684c\u80cc\u5f71-\u7ad6.webp' },
@@ -124,6 +124,6 @@ window.IMG_BUNDLE = {
     '17-\u8349\u7a3f\u7eb8\u706b\u70e7\u4e91': { '\u6a2a': 'assets/img/round4/17-\u8349\u7a3f\u7eb8\u706b\u70e7\u4e91-\u6a2a.webp', '\u7ad6': 'assets/img/round4/17-\u8349\u7a3f\u7eb8\u706b\u70e7\u4e91-\u7ad6.webp' },
     '18-\u7ed3\u5c406\u670b\u53cb\u4ee5\u4e0a': { '\u6a2a': 'assets/img/round4/18-\u7ed3\u5c406\u670b\u53cb\u4ee5\u4e0a-\u6a2a.webp', '\u7ad6': 'assets/img/round4/18-\u7ed3\u5c406\u670b\u53cb\u4ee5\u4e0a-\u7ad6.webp' },
     '19-\u7ed3\u5c407\u9690\u85cf\u6302\u5760\u79d8\u5bc6': { '\u6a2a': 'assets/img/round4/19-\u7ed3\u5c407\u9690\u85cf\u6302\u5760\u79d8\u5bc6-\u6a2a.webp', '\u7ad6': 'assets/img/round4/19-\u7ed3\u5c407\u9690\u85cf\u6302\u5760\u79d8\u5bc6-\u7ad6.webp' },
-    'homepage': { '\u6a2a': 'assets/img/round4/homepage-key-visual-new2-\u6a2a.webp', '\u7ad6': 'assets/img/round4/homepage-key-visual-new2-\u7ad6.webp' }
+    'homepage': { '\u6a2a': 'assets/img/round4/homepage-\u65e0\u6309\u94ae-\u6a2a.webp', '\u7ad6': 'assets/img/round4/homepage-\u65e0\u6309\u94ae-\u7ad6.webp' }
   }
 };

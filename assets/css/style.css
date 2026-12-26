@@ -24,8 +24,8 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 /* ================= 首页(江月主页排版细则) ================= */
 #screen-title.active{display:block;}
 .title-bg{position:absolute;inset:0;
-  background:url("../img/round4/homepage-key-visual-new2-横.webp") center/cover no-repeat;
-  /* 最终整合包: 首页主视觉换 homepage-key-visual-new2(横/竖两张,引擎装图接口按方向切换);全屏铺满 */
+  background:url("../img/round4/homepage-无按钮-横.webp") center/cover no-repeat;
+  /* 首页直换包: 无按钮主视觉全屏铺满(标题在图内),引擎装图接口按方向切换横/竖 */
   background-color:transparent;}
 .title-shade{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top, rgba(24,12,26,.55) 0%, rgba(24,12,26,.12) 34%, transparent 55%);}
