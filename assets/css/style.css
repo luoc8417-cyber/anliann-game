@@ -24,8 +24,8 @@ html,body{margin:0;height:100%;background:#120d16;color:var(--ink);
 /* ================= 首页(江月主页排版细则) ================= */
 #screen-title.active{display:block;}
 .title-bg{position:absolute;inset:0;
-  background:url("../img/homepage-key-visual.webp") center/cover no-repeat;
-  /* 江月第四轮一.3: 主视觉全屏铺满,不用模糊填充凑边;横竖同图与竖屏铺满方式由引擎装图接口按方向切换 */
+  background:url("../img/round4/homepage-key-visual-new2-横.webp") center/cover no-repeat;
+  /* 最终整合包: 首页主视觉换 homepage-key-visual-new2(横/竖两张,引擎装图接口按方向切换);全屏铺满 */
   background-color:transparent;}
 .title-shade{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top, rgba(24,12,26,.55) 0%, rgba(24,12,26,.12) 34%, transparent 55%);}
@@ -320,12 +320,31 @@ body.stage-landscape .stats-panel{width:252px;}
 .confirm-btns{display:flex;gap:12px;justify-content:center;margin-top:8px;}
 .confirm-btns .btn{padding:11px 26px;font-size:15px;}
 
-/* ================= 首页按钮位置(江月第四轮一.3 / 差异清单 D-01) =================
- * 四按钮居中竖排;填充、描边、阴影沿用上面的 .title-menu .btn(半透明描边),不另造配色。
- * 清单给的组中心(横屏 78vh / 竖屏 63vh)实测会盖住挂坠和手:当前主视觉里男主的手在画面高 60-67%、
- * 挂坠 69.5-75%、红穗到 78.7%。按清单"不通过时只微调整组 top、不得遮挡主体",改为整组贴底,
- * 顶边始终在红穗之下;单按钮最高 40px、间距 4px,画面不够高时按 (20vh-20px)/4 缩小。结局屏的 .title-menu 不受影响。 */
-#screen-title .title-menu-wrap{left:50%;right:auto;top:auto;bottom:8px;width:210px;padding:0;transform:translateX(-50%);}
-#screen-title .title-menu{width:100%;gap:4px;}
-#screen-title .title-menu .btn{height:max(20px,min(40px,calc((20vh - 20px) / 4)));padding:0 10px;}
-body.stage-portrait #screen-title .title-menu-wrap{width:min(74vw,290px);}
+/* ================= 首页排版(最终整合包 · 提案-首页排版,已按用户指示采用) =================
+ * 横版: 标题图左上(left 4vw / top 8vh / 宽 62vw),四按钮底部一行横排(x16–84%、高 6vh、≥44px)。
+ * 竖版: 标题图在顶部(利用 PNG 两侧透明留白,可见区约 x7–94%),按钮组两列两行放中上部天空区
+ *   (y43–58%)——样机的底部按钮列(x30–70%、y80–97%)照搬会盖住真实竖版主视觉上的挂坠和两个人的手。
+ * 必须避开(横 cover): 女脸 x37–41 y53–62 / 女手 x37–40 y67–75 / 男脸 x57–65 y40–53 /
+ *   拿挂坠的手 x50–55 y61–66 / 挂坠 x50–52 y66–72 / 扶车把的手 x64–69 y83–89 / 托特包 x24–34 y78–97。
+ * 必须避开(竖 cover): 女脸 x42–53 y69–78 / 女手 x46–53 y82–90 / 男脸 x74–93 y61–73 /
+ *   拿挂坠的手 x57–68 y76–81 / 挂坠 x60–64 y81–85 / 扶车把的手 x90–100 y96–99 / 托特包 x17–41 y89–100。
+ * 结局屏与游戏内菜单的 .title-menu 不受影响(只作用域 #screen-title)。 */
+#screen-title .title-top{left:4vw;right:auto;top:8vh;width:62vw;text-align:left;padding:0;}
+#screen-title .title-logo{width:100%;max-width:none;margin:0;}
+#screen-title .title-heart{margin:6px 0 0;}
+#screen-title .title-menu-wrap{left:16vw;right:auto;top:auto;bottom:2vh;width:68vw;padding:0;transform:none;justify-content:center;}
+#screen-title .title-menu{flex-direction:row;width:100%;gap:1.5vw;margin:0;}
+#screen-title .title-menu .btn{flex:1 1 0;min-width:0;height:6vh;min-height:44px;padding:0 6px;font-size:13px;}
+/* 竖版: 标题置顶 + 按钮组两列两行放中上部天空区 */
+#screen-title{overflow:hidden;} /* 标题盒宽于视口(利用 PNG 透明留白),裁在画布内防止横向溢出 */
+body.stage-portrait #screen-title .title-top{left:-10.3vw;top:9vh;width:126vw;}
+body.stage-portrait #screen-title .title-logo{width:100%;}
+body.stage-portrait #screen-title .title-menu-wrap{left:5vw;right:auto;top:43vh;bottom:auto;width:90vw;}
+body.stage-portrait #screen-title .title-menu{display:grid;grid-template-columns:1fr 1fr;gap:2vw;width:100%;}
+body.stage-portrait #screen-title .title-menu .btn{height:6vh;min-height:44px;padding:0 8px;font-size:13px;}
+/* 矮横屏(如 844×390): 按钮组高度封顶,标题不挤占按钮区 */
+@media (max-height:480px){
+  #screen-title .title-top{top:4vh;width:min(62vw,52vh);}
+  #screen-title .title-menu-wrap{bottom:1vh;}
+  #screen-title .title-menu .btn{height:44px;}
+}

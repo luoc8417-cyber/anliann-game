@@ -13,7 +13,7 @@ window.addNodes({
 
   /* 24-社团招新(CP1 双路大岔路) */
   c5_n01: {
-    id: 'c5_n01', chapterId: 'ch05', bg: 'assets/img/24.webp',
+    id: 'c5_n01', chapterId: 'ch05', bg: 'assets/img/round4/01-社团招新长街-横.webp',
     lines: [
       { who: 'narrator', text: '社团招新日。公告栏前挤满了人，各路社团的摊桌一字排开，吆喝声此起彼伏。' },
       { who: 'narrator', text: '戏剧社的摊位前贴着海报：“年度大戏《火烧云》，招新中。”——海报上那朵云，让她想起书包里那枚挂坠。' },
@@ -57,7 +57,7 @@ window.addNodes({
 
   /* 67-社团面试(CP4) */
   c5_n02: {
-    id: 'c5_n02', chapterId: 'ch05', bg: 'assets/img/67.webp',
+    id: 'c5_n02', chapterId: 'ch05', bg: 'assets/img/round4/03-社团面试-横.webp',
     amb: 'classroom',
     lines: [
       { who: 'narrator', text: '面试轮到自己。教室里坐着一排学长学姐，阮栀捏着报名表，指节发白。' },
@@ -72,7 +72,7 @@ window.addNodes({
 
   /* 分流节点:按社团 flag 走不同路线(引擎 router:按顺序匹配 requireFlag) */
   c5_route: {
-    id: 'c5_route', chapterId: 'ch05', bg: '', type: 'router',
+    id: 'c5_route', chapterId: 'ch05', bg: 'assets/img/round4/homepage-key-visual-new2-横.webp', type: 'router',
     lines: [],
     routes: [
       { requireFlag: { club_drama: true }, next: 'c5_a1' },
@@ -84,7 +84,7 @@ window.addNodes({
   /* ---- 戏剧社线 ---- */
   /* 25-舞台排练(CP5) */
   c5_a1: {
-    id: 'c5_a1', chapterId: 'ch05', bg: 'assets/img/25.webp',
+    id: 'c5_a1', chapterId: 'ch05', bg: 'assets/img/round4/05-排练忘词-横.webp',
     lines: [
       { who: 'narrator', text: '戏剧社第一次排练。《火烧云》讲的是一个弄丢挂坠的女孩，和一朵烧了整整一个夏天的云。' },
       { who: 'narrator', text: '阮栀分到女三号——台词七句，最多站在主角身后举一盏灯。' },
@@ -98,7 +98,7 @@ window.addNodes({
 
   /* 25-舞台排练变体(CP6) */
   c5_a2: {
-    id: 'c5_a2', chapterId: 'ch05', bg: 'assets/img/25.webp',
+    id: 'c5_a2', chapterId: 'ch05', bg: 'assets/img/round4/06-排练递水-横.webp',
     lines: [
       { who: 'narrator', text: '第二周排练。对戏环节，导演拍板：“男主定了裴洲！男女主对手戏，阮栀、裴洲，你们俩来。”' },
       { who: 'narrator', text: '第三幕有一场“递还挂坠”的戏——和真实生活里，一模一样的走位。' },
@@ -113,7 +113,7 @@ window.addNodes({
 
   /* 68-文化节试服装(CP7;43立绘女主文化节服装) */
   c5_a3: {
-    id: 'c5_a3', chapterId: 'ch05', voiceOnLine: [{ line: 4, file: 'voice-ch5-1' }], bg: 'assets/img/68.webp',
+    id: 'c5_a3', chapterId: 'ch05', voiceOnLine: [{ line: 4, file: 'voice-ch5-1' }], bg: 'assets/img/round4/07-试服装镜前-横.webp',
     lines: [
       { who: 'narrator', text: '试服装日。阮栀换上剧组的戏服——月白色的裙裾，袖口绣着一小片火烧云。' },
       { who: 'narrator', text: '试衣帘拉开的那一刻，连导演都愣了一下：“……就这套。不用换了。”' },
@@ -130,7 +130,7 @@ window.addNodes({
 
   /* 69-后台紧张(CP8) */
   c5_a4: {
-    id: 'c5_a4', chapterId: 'ch05', bg: 'assets/img/69.webp',
+    id: 'c5_a4', chapterId: 'ch05', bg: 'assets/img/round4/10-后台紧张-横.webp',
     lines: [
       { who: 'narrator', text: '正式演出前二十分钟，后台。幕布外掌声雷动，幕布内阮栀的心跳盖过了掌声。' },
       { who: 'narrator', text: '第七句台词，她背了四十遍。可手还是抖的。' },
@@ -145,7 +145,7 @@ window.addNodes({
 
   /* 70-舞台表演(CP9) */
   c5_a5: {
-    id: 'c5_a5', chapterId: 'ch05', voiceOnLine: [{ line: 3, file: 'r4-c5_a5-L3', trialOnly: true }], bg: 'assets/img/70.webp',
+    id: 'c5_a5', chapterId: 'ch05', voiceOnLine: [{ line: 3, file: 'r4-c5_a5-L3', trialOnly: true }], bg: 'assets/img/round4/11-舞台表演-横.webp',
     cheer: true,
     lines: [
       { who: 'narrator', text: '幕布拉开。灯光落下来的一瞬间，世界只剩舞台和她。' },
@@ -175,7 +175,7 @@ window.addNodes({
 
   /* 26-文化节摊位变体(CP6) */
   c5_b2: {
-    id: 'c5_b2', chapterId: 'ch05', bg: 'assets/img/26.webp',
+    id: 'c5_b2', chapterId: 'ch05', bg: 'assets/img/round4/13-文化节摊位-横.webp',
     lines: [
       { who: 'narrator', text: '文化节当天。三号位的摊位挂上了“火烧云手作”的布幡——设计和文案，都是阮栀熬了两个晚上做的。' },
       { who: 'narrator', text: '开街铃一响，人流涌过来。苏糖的嗓子喊哑了，阮栀的手作挂坠供不应求。' },
@@ -193,7 +193,7 @@ window.addNodes({
     id: 'c5_b3', chapterId: 'ch05', bg: 'assets/img/42.webp', type: 'card',
     lines: [
       { who: 'narrator', text: '文化节收尾的夜晚，筹备委清场。顾野拎着一袋关东煮路过，扔给她两串。' },
-      { who: 'sidechar', text: '“账对上了？行啊你。”他靠在栏杆上，“说起来，裴洲初中丢挂坠那事，只有我知道全貌。他那时也——算了，不剧透。”' },
+      { who: 'sidechar', text: '“账对上了？行啊你。”他靠在栏杆上，“说起来，裴洲初中故意弄裂挂坠环扣那事，只有我知道全貌。他那时也——算了，不剧透。”' },
       { who: 'sidechar', text: '“等你集齐了线索再问他本人吧。少年嘛，嘴硬心软，跟你一样。”' }
     ],
     choices: [
@@ -205,7 +205,7 @@ window.addNodes({
 
   /* 27-文化节烟火(CP8 文化节之夜·双线汇合) */
   c5_z1: {
-    id: 'c5_z1', chapterId: 'ch05', bg: 'assets/img/27.webp',
+    id: 'c5_z1', chapterId: 'ch05', bg: 'assets/img/round4/14-烟火并肩-横.webp',
     lines: [
       { who: 'narrator', text: '文化节最后一夜，烟火。文化街的人潮里，苏糖拉着她去占最佳位置。' },
       { who: 'narrator', text: '第一发烟火升空的时候，阮栀听见身后有人喊她的名字。回头——裴洲，手里攥着两杯奶茶。' },
@@ -221,7 +221,7 @@ window.addNodes({
 
   /* 章末钩子(87-人物-女主害羞表情 人物卡) */
   c5_z2: {
-    id: 'c5_z2', chapterId: 'ch05', bg: 'assets/img/87.webp', type: 'chapterEnd',
+    id: 'c5_z2', chapterId: 'ch05', bg: 'assets/img/round4/15-章末钩子-横.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '文化节结束后的周一，走廊里贴出了新的值日表和活动安排。' },
       { who: 'narrator', text: '阮栀的手机震了一下。是苏糖发来的消息，只有一个字：“看。”' },

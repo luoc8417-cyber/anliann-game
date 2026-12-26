@@ -13,7 +13,7 @@ window.addNodes({
 
   /* 00-画风样板-火烧云挂坠:序章闪回(画面=两人在晚霞下递还挂坠;按4.1规则明确标注) */
   c1_n01: {
-    id: 'c1_n01', chapterId: 'ch01', bg: 'assets/img/00.webp',
+    id: 'c1_n01', chapterId: 'ch01', bg: 'assets/img/round4/01-放学找挂坠-横.webp',
     lines: [
       { who: 'narrator', text: '(序章 · 闪回——那个被晚霞烧红的傍晚)' },
       { who: 'narrator', text: '晚霞底下，一个男生举着一枚小小的挂坠，女生低着头看它。放学的流程和自行车流从旁边过去，世界忽然变得很安静。' },
@@ -40,7 +40,7 @@ window.addNodes({
 
   /* 01-放学路独自翻找(画面:女主前景翻找,右侧少年骑车而来)(CP2) */
   c1_n04: {
-    id: 'c1_n04', chapterId: 'ch01', bg: 'assets/img/01.webp',
+    id: 'c1_n04', chapterId: 'ch01', bg: 'assets/img/round4/04-翻书包发现挂坠不见-横.webp',
     lines: [
       { who: 'narrator', text: '第二天放学，阮栀沿着放学路一段一段地找。挂坠不在书包内袋里——明明昨天还在的。' },
       { who: 'heroine', text: '难道掉在路上了?！' },
@@ -55,7 +55,7 @@ window.addNodes({
 
   /* 56-他停在她身旁·她蹲翻书包(画面吻合)(CP3 限时15秒) */
   c1_n06: {
-    id: 'c1_n06', chapterId: 'ch01', bg: 'assets/img/56.webp',
+    id: 'c1_n06', chapterId: 'ch01', bg: 'assets/img/round4/06-递还挂坠特写-横.webp',
     heart: true,
     lines: [
       { who: 'narrator', text: '她沿放学路找了个遍，掀开过失物箱，也翻过书包夹层——那枚小小的火烧云挂坠，杳无音讯。' },
@@ -79,7 +79,7 @@ window.addNodes({
     ]
   },
   c1_n07a: {
-    id: 'c1_n07a', chapterId: 'ch01', bg: 'assets/img/56.webp',
+    id: 'c1_n07a', chapterId: 'ch01', bg: 'assets/img/round4/08-害羞道谢纠结-横.webp',
     lines: [
       { who: 'narrator', text: '"谢谢——"她伸手去接，慌乱间指尖擦过他的掌心，两个人都顿了一下。' },
       { who: 'hero', text: '"我正要找失主。你在路边翻了快二十分钟了吧。"' },
@@ -88,7 +88,7 @@ window.addNodes({
     next: 'c1_n08'
   },
   c1_n07b: {
-    id: 'c1_n07b', chapterId: 'ch01', bg: 'assets/img/56.webp',
+    id: 'c1_n07b', chapterId: 'ch01', bg: 'assets/img/round4/08-害羞道谢纠结-横.webp',
     lines: [
       { who: 'narrator', text: '她张了张嘴，只挤出极轻的一句"谢、谢谢"。' },
       { who: 'hero', text: '"环扣裂了。"少年看了她两秒，把挂坠递到她眼前，"这样拿着，还会再掉的。"' }
@@ -96,7 +96,7 @@ window.addNodes({
     next: 'c1_n08'
   },
   c1_n07c: {
-    id: 'c1_n07c', chapterId: 'ch01', bg: 'assets/img/56.webp',
+    id: 'c1_n07c', chapterId: 'ch01', bg: 'assets/img/round4/08-害羞道谢纠结-横.webp',
     lines: [
       { who: 'narrator', text: '她的大脑一片空白，脚像钉在了原地。少年叹了口气，把挂坠轻轻放进她的掌心。' },
       { who: 'hero', text: '"很重要的样子。拿好。"' },
@@ -107,7 +107,7 @@ window.addNodes({
 
   /* 52-递还挂坠特写(CP4 答谢方式;语音行级绑定) */
   c1_n08: {
-    id: 'c1_n08', chapterId: 'ch01', bg: 'assets/img/52.webp',
+    id: 'c1_n08', chapterId: 'ch01', bg: 'assets/img/round4/07-同学你找的是这个-横.webp',
     voiceOnLine: [{ line: 1, file: 'voice-ch1-2' }, { line: 3, file: 'voice-ch1-1' }],
     lines: [
       { who: 'narrator', text: '少年捏着那枚挂坠，就着晚霞检查裂开的环扣，眉头微微皱着。' },
@@ -124,7 +124,7 @@ window.addNodes({
 
   /* 09-校门口黄昏(CP5 对话;画面:她回头看,他扶车,人流) */
   c1_n09: {
-    id: 'c1_n09', chapterId: 'ch01', bg: 'assets/img/09.webp',
+    id: 'c1_n09', chapterId: 'ch01', bg: 'assets/img/round4/09-追自行车道谢-横.webp',
     lines: [
       { who: 'narrator', text: '校门口的人潮一波一波。少年跨上自行车，却并没有立刻骑走。' },
       { who: 'hero', text: '"裴洲。非衣裴，五洲的洲。——你还没说你叫什么。"' },
@@ -146,7 +146,7 @@ window.addNodes({
 
   /* 报姓名对话节点(江月第三轮4.7: 她报姓名=实际对白行;同段变体共用09图) */
   c1_n09a: {
-    id: 'c1_n09a', chapterId: 'ch01', bg: 'assets/img/09.webp',
+    id: 'c1_n09a', chapterId: 'ch01', bg: 'assets/img/round4/09-追自行车道谢-横.webp',
     lines: [
       { who: 'heroine', text: '"……阮栀。栀子的栀。"' },
       { who: 'narrator', text: '"阮栀。"他把这两个字又念了一遍，很轻，却像在把它记下来，"裴洲。——记住了。"' },
@@ -158,7 +158,7 @@ window.addNodes({
 
   /* 11-公交站台(CP6 日常;画面:她抱书包坐着,裴洲站在后方) */
   c1_n10: {
-    id: 'c1_n10', chapterId: 'ch01', bg: 'assets/img/11.webp',
+    id: 'c1_n10', chapterId: 'ch01', bg: 'assets/img/round4/10-公交站台握挂坠-横.webp',
     lines: [
       { who: 'narrator', text: '公交车站。阮栀攥着挂坠等车，脑海里全是晚霞下那个捏着挂坠检查环扣的少年。' },
       { who: 'narrator', text: '身后不远处，那个骑车的少年也推着车，在等同一班车站牌。' },
@@ -173,7 +173,7 @@ window.addNodes({
 
   /* 10-卧室夜晚看挂坠(CP7 刻字线索;画面:坐在床上捧着挂坠) */
   c1_n11: {
-    id: 'c1_n11', chapterId: 'ch01', bg: 'assets/img/10.webp',
+    id: 'c1_n11', chapterId: 'ch01', bg: 'assets/img/round4/11-卧室夜晚看挂坠-横.webp',
     lines: [
       { who: 'narrator', text: '末班车把她送回了家。阮栀坐回床上，拧亮小台灯，把挂坠放在掌心——链子上那道裂口在灯下清清楚楚。' },
       { who: 'heroine', text: '妈妈……我今天把它弄丢了一次。还好，遇到了一个好人。' },
@@ -188,7 +188,7 @@ window.addNodes({
 
   /* 刻字辨认结果(江月第三轮4.4: 给半句信息;同段变体共用10图) */
   c1_n11a: {
-    id: 'c1_n11a', chapterId: 'ch01', bg: 'assets/img/10.webp',
+    id: 'c1_n11a', chapterId: 'ch01', bg: 'assets/img/round4/11-卧室夜晚看挂坠-横.webp',
     lines: [
       { who: 'narrator', text: '刻字很浅，台灯下只辨得出半个字：「栀」。剩下的，被岁月磨平了。' },
       { who: 'heroine', text: '(栀……那是我的名字。妈妈送挂坠的时候，为什么刻了它？)' },
@@ -199,7 +199,7 @@ window.addNodes({
 
   /* 50-校门口清晨空景(CP8 座位表;与n13同段共用50图) */
   c1_n12: {
-    id: 'c1_n12', chapterId: 'ch01', bg: 'assets/img/50.webp',
+    id: 'c1_n12', chapterId: 'ch01', bg: 'assets/img/round4/12-清晨座位表钩子-横.webp',
     lines: [
       { who: 'narrator', text: '第二天清晨，校门口很安静。手机震了震——开学第一天，班主任把分班座位表发进了班群，有人截了图，圈出了名字。' },
       { who: 'narrator', text: '裴洲——高一（3）班，前排。' },
@@ -213,7 +213,7 @@ window.addNodes({
 
   /* 章末钩子(与n12同段:座位表;画面50空景=她在安静校门口看手机) */
   c1_n13: {
-    id: 'c1_n13', chapterId: 'ch01', bg: 'assets/img/50.webp', type: 'chapterEnd',
+    id: 'c1_n13', chapterId: 'ch01', bg: 'assets/img/round4/12-清晨座位表钩子-横.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '座位表上，两个名字隔着一个班的距离——' },
       { who: 'narrator', text: '「裴洲 —— 高一（3）班 · 前排」' },
@@ -227,7 +227,7 @@ window.addNodes({
 
   /* R4 诱导选项反应:c1_n09 */
   c1_n09_induced: {
-    id: 'c1_n09_induced', chapterId: 'ch01', bg: 'assets/img/09.webp',
+    id: 'c1_n09_induced', chapterId: 'ch01', bg: 'assets/img/round4/09-追自行车道谢-横.webp',
     lines: [
       { who: 'heroine', text: '我只是……不想显得太主动。可他骑车走远以后，掌心里的挂坠忽然变得好轻。' }
     ],

@@ -13,7 +13,7 @@ window.addNodes({
 
   /* 44-纯场景-教室清晨:换座位,她成了他后座(CP1) */
   c2_n01: {
-    id: 'c2_n01', chapterId: 'ch02', bg: 'assets/img/44.webp',
+    id: 'c2_n01', chapterId: 'ch02', bg: 'assets/img/round4/01-入座前桌背影-横.webp',
     amb: 'classroom',
     lines: [
       { who: 'narrator', text: '分班调整那天，阮栀被调进了高一（3）班。她抱着书包站在新位置——第三排中间。' },
@@ -29,7 +29,7 @@ window.addNodes({
 
   /* 02-教室初见(正式作为同学打招呼;立绘39男主校服) */
   c2_n02: {
-    id: 'c2_n02', chapterId: 'ch02', bg: 'assets/img/02.webp',
+    id: 'c2_n02', chapterId: 'ch02', bg: 'assets/img/round4/02-后座这么巧-横.webp',
     amb: 'classroom', voiceOnLine: [{ line: 2, file: 'voice-ch2-1' }],
     lines: [
       { who: 'narrator', text: '前座转过身来，果然正是他。晨光落在课桌上，他手里还转着笔。' },
@@ -46,7 +46,7 @@ window.addNodes({
 
   /* 58-晨读对视(CP3) */
   c2_n03: {
-    id: 'c2_n03', chapterId: 'ch02', voiceOnLine: [{ line: 2, file: 'r4-c2_n03-L2', trialOnly: true }], bg: 'assets/img/58.webp',
+    id: 'c2_n03', chapterId: 'ch02', voiceOnLine: [{ line: 2, file: 'r4-c2_n03-L2', trialOnly: true }], bg: 'assets/img/round4/03-晨读对视-横.webp',
     amb: 'classroom', heart: true, bell: true,
     lines: [
       { who: 'narrator', text: '晨读铃响，教室里一片读书声。阮栀背课文背到一半，余光忽然僵住——' },
@@ -68,7 +68,7 @@ window.addNodes({
 
   /* 45-走廊傍晚(相撞段·过场) */
   c2_n04: {
-    id: 'c2_n04', chapterId: 'ch02', bg: 'assets/img/45.webp',
+    id: 'c2_n04', chapterId: 'ch02', bg: 'assets/img/round4/04-走廊傍晚相遇-横.webp',
     lines: [
       { who: 'narrator', text: '傍晚，阮栀在走廊值日。夕阳把走廊染成蜂蜜色。' },
       { who: 'narrator', text: '尽头传来脚步声——裴洲抱着一摞作业本，走得又快又急。' },
@@ -79,7 +79,7 @@ window.addNodes({
 
   /* 03-走廊撞作业本(CP4) */
   c2_n05: {
-    id: 'c2_n05', chapterId: 'ch02', bg: 'assets/img/03.webp',
+    id: 'c2_n05', chapterId: 'ch02', bg: 'assets/img/round4/05-撞散作业本-横.webp',
     lines: [
       { who: 'narrator', text: '“哗啦——”作业本像受惊的鸟一样散了一地，她也被撞得一个踉跄。' },
       { who: 'narrator', text: '裴洲蹲下去帮她捡，手臂和她的一同伸出去，又同时缩回来。' },
@@ -101,7 +101,7 @@ window.addNodes({
 
   /* 53-前后座传纸条(CP5) */
   c2_n06: {
-    id: 'c2_n06', chapterId: 'ch02', bg: 'assets/img/53.webp',
+    id: 'c2_n06', chapterId: 'ch02', bg: 'assets/img/round4/06-前后座传纸条-横.webp',
     amb: 'classroom',
     lines: [
       { who: 'narrator', text: '从那天起，班里兴起了一阵歪风——前座后座之间传纸条。' },
@@ -123,7 +123,7 @@ window.addNodes({
 
   /* 51-奶茶店夜晚(过场;立绘41闺蜜) */
   c2_n07: {
-    id: 'c2_n07', chapterId: 'ch02', bg: 'assets/img/51.webp',
+    id: 'c2_n07', chapterId: 'ch02', bg: 'assets/img/round4/07-奶茶店逼问开场-横.webp',
     amb: 'milkytea',
     lines: [
       { who: 'narrator', text: '晚上，奶茶店暖黄的灯。阮栀约了苏糖——认识她十年、唯一能看穿她的人。' },
@@ -135,7 +135,7 @@ window.addNodes({
 
   /* 05-闺蜜奶茶店(CP6 限时15秒:你是不是喜欢他) */
   c2_n08: {
-    id: 'c2_n08', chapterId: 'ch02', bg: 'assets/img/05.webp',
+    id: 'c2_n08', chapterId: 'ch02', bg: 'assets/img/round4/08-是不是喜欢前桌-横.webp',
     amb: 'milkytea', heart: true,
     lines: [
       { who: 'bestie', text: '（“草莓味、奶油顶、双份珍珠——你的老三样。”苏糖把奶茶推过来，忽然压低声音，' },
@@ -143,16 +143,16 @@ window.addNodes({
       { who: 'narrator', text: '奶茶店的音乐忽然变得很吵，震得她耳朵嗡嗡响。' }
     ],
     choices: [
-      { text: '假装喝奶茶，把问题含混过去', target: 'c2_n09', effects: [{ stat: 'bestie', delta: 3 }] },
+      { text: '假装喝奶茶，把问题含混过去', target: 'c2_n08t', effects: [{ stat: 'bestie', delta: 3 }] },
       { text: '（深吸一口气）“……嗯。”', target: 'c2_n09',
         effects: [{ stat: 'courage', delta: 8 }, { stat: 'bestie', delta: 6 }, { flag: 'admitted', value: true }],
-        timer: { sec: 15, timeoutTarget: 'c2_n08t', effects: [{ stat: 'bestie', delta: 4 }, { stat: 'courage', delta: -3 }, { flag: 'ch2_timed_miss', value: true }] } },
+         },
       { text: '“没有啊！就是同桌……啊不，前桌关系好。”', target: 'c2_n09',
         effects: [{ stat: 'bestie', delta: 2 }, { stat: 'courage', delta: -2 }, { flag: 'denied', value: true }] }
     ]
   },
   c2_n08t: {
-    id: 'c2_n08t', chapterId: 'ch02', bg: 'assets/img/05.webp',
+    id: 'c2_n08t', chapterId: 'ch02', bg: 'assets/img/round4/09-不说也是承认-横.webp',
     amb: 'milkytea',
     lines: [
       { who: 'narrator', text: '她盯着杯底的珍珠数了三遍，也没把那个字说出口。' },
@@ -165,7 +165,7 @@ window.addNodes({
 
   /* 12-值日扫地(CP7) */
   c2_n09: {
-    id: 'c2_n09', chapterId: 'ch02', bg: 'assets/img/12.webp',
+    id: 'c2_n09', chapterId: 'ch02', bg: 'assets/img/round4/10-大扫除撑袋-横.webp',
     lines: [
       { who: 'narrator', text: '第二天大扫除。王老师说：“裴洲、阮栀，你俩负责走廊和走廊尽头的工具间。”' },
       { who: 'narrator', text: '全班齐刷刷回头。阮栀恨不得缩进课桌洞里。' },
@@ -180,7 +180,7 @@ window.addNodes({
 
   /* 15-体育课(CP8 分组) */
   c2_n10: {
-    id: 'c2_n10', chapterId: 'ch02', bg: 'assets/img/15.webp',
+    id: 'c2_n10', chapterId: 'ch02', bg: 'assets/img/round4/11-体育课分组-横.webp',
     lines: [
       { who: 'narrator', text: '体育课。老师宣布自由活动，但打篮球的要凑队，让大家自由分组。' },
       { who: 'narrator', text: '裴洲那边已经站了四个人，差一个。他朝阮栀扬了扬下巴：“来不来？凑角。”' },
@@ -195,7 +195,7 @@ window.addNodes({
 
   /* 59-分组讨论(CP9;为第三章运动会报名埋伏笔) */
   c2_n11: {
-    id: 'c2_n11', chapterId: 'ch02', bg: 'assets/img/59.webp',
+    id: 'c2_n11', chapterId: 'ch02', bg: 'assets/img/round4/12-班会分组讨论-横.webp',
     amb: 'classroom',
     lines: [
       { who: 'narrator', text: '班会课，小组讨论：下个月运动会，每个组上来认领项目。' },
@@ -211,7 +211,7 @@ window.addNodes({
 
   /* 13-借笔记特写(CP10) */
   c2_n12: {
-    id: 'c2_n12', chapterId: 'ch02', bg: 'assets/img/13.webp',
+    id: 'c2_n12', chapterId: 'ch02', bg: 'assets/img/round4/13-借笔记特写-横.webp',
     lines: [
       { who: 'narrator', text: '阮栀上周化学笔记没记全，正对着空白抓头发。' },
       { who: 'narrator', text: '一本笔记本忽然推到她桌角——裴洲的字，工整得像印刷体，重点还标了颜色。' },
@@ -233,7 +233,7 @@ window.addNodes({
 
   /* 48-食堂(过场) */
   c2_n13: {
-    id: 'c2_n13', chapterId: 'ch02', bg: 'assets/img/48.webp',
+    id: 'c2_n13', chapterId: 'ch02', bg: 'assets/img/round4/14-食堂糖醋排骨-横.webp',
     lines: [
       { who: 'narrator', text: '中午的食堂人山人海。苏糖端着餐盘挤过来：“糖醋排骨！给你抢了一份。”' },
       { who: 'narrator', text: '阮栀道着谢，目光却不受控制地往窗口那边飘——' }
@@ -243,7 +243,7 @@ window.addNodes({
 
   /* 14-食堂排队(CP11) */
   c2_n14: {
-    id: 'c2_n14', chapterId: 'ch02', bg: 'assets/img/14.webp',
+    id: 'c2_n14', chapterId: 'ch02', bg: 'assets/img/round4/15-食堂排队-横.webp',
     lines: [
       { who: 'narrator', text: '打饭的队伍排到窗外。裴洲就在前面第三个，蓝白校服混在一堆黑白灰里，好认得很。' },
       { who: 'bestie', text: '“看什么呢看什么呢。”苏糖顺着她的视线回头，了然地“哦——”了一声。' }
@@ -258,7 +258,7 @@ window.addNodes({
 
   /* 60-放学一起走(CP12) */
   c2_n15: {
-    id: 'c2_n15', chapterId: 'ch02', bg: 'assets/img/60.webp',
+    id: 'c2_n15', chapterId: 'ch02', bg: 'assets/img/round4/16-放学一起走-横.webp',
     lines: [
       { who: 'narrator', text: '放学。校门口的人流里，两个校服肩并肩走在一起，莫名毫无违和感。' },
       { who: 'hero', text: '“笔记看完了？——化学那章，我借你抄的时候就在想，你上课到底在干嘛。”' },
@@ -279,7 +279,7 @@ window.addNodes({
 
   /* 章末钩子(88-人物-男主微笑表情 作为人物卡立绘;Codex审#5) */
   c2_n16: {
-    id: 'c2_n16', chapterId: 'ch02', bg: 'assets/img/88.webp', type: 'chapterEnd',
+    id: 'c2_n16', chapterId: 'ch02', bg: 'assets/img/round4/17-草稿纸火烧云-横.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '晚上，阮栀打开书包整理明天要交的作业。' },
       { who: 'narrator', text: '一张不属于她的草稿纸从笔记本里滑了出来——上面画着半朵火烧云，笔触很生疏，像是照着什么东西描的。' },
@@ -293,7 +293,7 @@ window.addNodes({
 
   /* R4 诱导选项反应:c2_n14 */
   c2_n14_induced: {
-    id: 'c2_n14_induced', chapterId: 'ch02', bg: 'assets/img/14.webp',
+    id: 'c2_n14_induced', chapterId: 'ch02', bg: 'assets/img/round4/15-食堂排队-横.webp',
     lines: [
       { who: 'hero', text: '“你先吃。排队这么久打来的，别拿来哄我。”' }
     ],

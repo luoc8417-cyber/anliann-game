@@ -12,7 +12,7 @@ window.addNodes({
 
   /* 28-走廊擦肩(CP1) */
   c6_n01: {
-    id: 'c6_n01', chapterId: 'ch06', bg: 'assets/img/28.webp',
+    id: 'c6_n01', chapterId: 'ch06', bg: 'assets/img/round4/01-误会撞见-横.webp',
     lines: [
       { who: 'narrator', text: '文化节结束的第二天，走廊里的人流比往常松快。阮栀抱着作业本往办公室走。' },
       { who: 'narrator', text: '拐角处，她看见了裴洲——和一个长发女生并肩站着，两人头挨得很近，在笑。' },
@@ -28,7 +28,7 @@ window.addNodes({
 
   /* 71-误会撞见(CP2) */
   c6_n02: {
-    id: 'c6_n02', chapterId: 'ch06', bg: 'assets/img/71.webp',
+    id: 'c6_n02', chapterId: 'ch06', bg: 'assets/img/round4/02-转身逃开-横.webp',
     lines: [
       { who: 'narrator', text: '擦肩的那几秒，她听见了半句——' },
       { who: 'classmate', text: '“……周六别迟到啊。挑这么久，她肯定喜欢。”' },
@@ -45,7 +45,7 @@ window.addNodes({
 
   /* 29-手机聊天发呆(CP3) */
   c6_n03: {
-    id: 'c6_n03', chapterId: 'ch06', bg: 'assets/img/29.webp',
+    id: 'c6_n03', chapterId: 'ch06', bg: 'assets/img/round4/05-手机聊天发呆-横.webp',
     amb: 'classroom',
     lines: [
       { who: 'narrator', text: '晚自习。屏幕亮着，聊天界面停在和他的对话上——最后一条，还是文化节那晚的“谢谢奶茶”。' },
@@ -61,7 +61,7 @@ window.addNodes({
 
   /* 30-独自回家(CP4) */
   c6_n04: {
-    id: 'c6_n04', chapterId: 'ch06', bg: 'assets/img/30.webp',
+    id: 'c6_n04', chapterId: 'ch06', bg: 'assets/img/round4/06-独自回家-横.webp',
     amb: 'rain',
     lines: [
       { who: 'narrator', text: '放学，下雨。不是大雨，是那种阴魂不散的细雨，把街上的伞都撑成一块块灰蘑菇。' },
@@ -77,7 +77,7 @@ window.addNodes({
 
   /* 72-雨中哭泣(CP5 限时12秒) */
   c6_n05: {
-    id: 'c6_n05', chapterId: 'ch06', bg: 'assets/img/72.webp',
+    id: 'c6_n05', chapterId: 'ch06', bg: 'assets/img/round4/07-雨中哭泣-横.webp',
     amb: 'rain', heart: true,
     lines: [
       { who: 'narrator', text: '雨越下越密。公交车窗口流着水，街灯一盏一盏被泡烂在积水里。' },
@@ -91,23 +91,13 @@ window.addNodes({
       { text: '抹一把脸，强笑：“我没事呀，长大就淋点雨，没事的。”', target: 'c6_n06', effects: [{ stat: 'affection', delta: 2 }, { flag: 'mis_smile_rain', value: true }] },
       { text: '转过身，让雨水和眼泪一起：“我就是难过。”', target: 'c6_n06',
         effects: [{ stat: 'courage', delta: 8 }, { stat: 'affection', delta: 5 }, { flag: 'open_cried', value: true }],
-        timer: { sec: 12, timeoutTarget: 'c6_n05t', effects: [{ stat: 'courage', delta: -4 }, { flag: 'ch6_timed_miss', value: true }, { flag: 'mis_understood_deep', value: true }] } }
+         }
     ]
-  },
-  c6_n05t: {
-    id: 'c6_n05t', chapterId: 'ch06', bg: 'assets/img/72.webp',
-    amb: 'rain',
-    lines: [
-      { who: 'narrator', text: '她攥着书包带子，一句话也没说出来。转身冲进了雨里。' },
-      { who: 'narrator', text: '身后，那把伞追了上来，倾斜着罩住她半边肩膀。她却摇头：“……我自己走。”' },
-      { who: 'narrator', text: '那晚的伞，最后是一人一半地“抢”回家的。谁也没再说话。' }
-    ],
-    next: 'c6_n06'
   },
 
   /* 73-男主朋友解释(CP6 真相) */
   c6_n06: {
-    id: 'c6_n06', chapterId: 'ch06', bg: 'assets/img/73.webp',
+    id: 'c6_n06', chapterId: 'ch06', bg: 'assets/img/round4/09-男主朋友解释-横.webp',
     lines: [
       { who: 'narrator', text: '第二天中午，小卖部门口。顾野叼着冰棍堵住她，一脸“我就知道”。' },
       { who: 'sidechar', text: '“还在为周六的事别扭？告诉你吧——那个女生，裴洲的表妹。盒子是给我挑生日礼物的。”' },
@@ -124,7 +114,7 @@ window.addNodes({
 
   /* 31-闺蜜安慰(CP7) */
   c6_n07: {
-    id: 'c6_n07', chapterId: 'ch06', bg: 'assets/img/31.webp',
+    id: 'c6_n07', chapterId: 'ch06', bg: 'assets/img/round4/08-闺蜜安慰-横.webp',
     lines: [
       { who: 'narrator', text: '晚上，苏糖拎着奶茶坐在她床边，听完全部经过，长叹一口气。' },
       { who: 'bestie', text: '“傻不傻你。一个不敢开口，一个不敢问，俩别扭精凑一块，虐的是自己。”' },
@@ -140,7 +130,7 @@ window.addNodes({
   /* 74-和好道歉(CP8;选项快慢受误会深度flag影响) */
   /* 和好场景拆分: n08a他来解释(voice-ch6-2) / n08b她开口(voice-ch6-1)+选择 */
   c6_n08a: {
-    id: 'c6_n08a', chapterId: 'ch06', bg: 'assets/img/74.webp',
+    id: 'c6_n08a', chapterId: 'ch06', bg: 'assets/img/round4/11-阮栀别躲着我-横.webp',
     amb: 'classroom', voiceOnLine: [{ line: 1, file: 'voice-ch6-2' }],
     lines: [
       { who: 'narrator', text: '第二天放学，教室只剩两个人。夕阳把课桌切成两半，他站在她桌前，手里捏着那张对折的纸条。' },
@@ -150,7 +140,7 @@ window.addNodes({
     next: 'c6_n08b'
   },
   c6_n08b: {
-    id: 'c6_n08b', chapterId: 'ch06', bg: 'assets/img/74.webp',
+    id: 'c6_n08b', chapterId: 'ch06', bg: 'assets/img/round4/12-和好道歉-横.webp',
     amb: 'classroom', voiceOnLine: [{ line: 0, file: 'voice-ch6-1' }],
     lines: [
       { who: 'heroine', text: '对不起……我不是故意不理你的。我只是，不知道该怎么开口。' },
@@ -165,16 +155,16 @@ window.addNodes({
         effects: [{ stat: 'courage', delta: 7 }, { stat: 'affection', delta: 6 }, { flag: 'reconciled_fast', value: true }, { flag: 'playful_reconcile', value: true }]
       },
       { text: '“……嗯。周六。”（声音还很轻，但没有躲他的眼睛）', target: 'c6_n09', effects: [{ stat: 'affection', delta: 3 }, { flag: 'reconciled_slow', value: true }] },
-      { text: '（“对不起。我不该不问就自己憋着。”（先道歉）', target: 'c6_n09', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }, { flag: 'reconciled_fast', value: true }] }
+      { text: '（“对不起。我不该不问就自己憋着。”（先道歉）', timer: { sec: 12, timeoutTarget: 'c6_n08bt', effects: [{ stat: 'courage', delta: -2 }] }, target: 'c6_n09', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }, { flag: 'reconciled_fast', value: true }] }
     ]
   },
 
   /* 章末钩子(88-人物-男主微笑表情 人物卡) */
   c6_n09: {
-    id: 'c6_n09', chapterId: 'ch06', bg: 'assets/img/88.webp', type: 'chapterEnd',
+    id: 'c6_n09', chapterId: 'ch06', lineBg: { 2: 'assets/img/round4/14-章末钩子告白季-横.webp' }, bg: 'assets/img/round4/13-和好并肩回家-横.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '周六，文化街。表妹、顾野、还有他——四个人挤在一堆材料中间，笑得像一家人。' },
-      { who: 'narrator', text: '回程的地铁上，他递给她一枚新的小挂坠扣：同款火烧云，配好的新环。' },
+      { who: 'narrator', text: '回程的地铁上，他递给她一枚新的环扣：同款火烧云，配好的新环。' },
       { who: 'hero', text: '“旧的环裂了这么久。”他说，“——下周，好像就是告白季了。”' }
     ],
     hookText: '写告白信、镜子前的练习、星空下的天台——第七章《告白季前夜》',
@@ -184,10 +174,20 @@ window.addNodes({
 
   /* R4 诱导选项反应:c6_n06 */
   c6_n06_induced: {
-    id: 'c6_n06_induced', chapterId: 'ch06', bg: 'assets/img/73.webp',
+    id: 'c6_n06_induced', chapterId: 'ch06', bg: 'assets/img/round4/09-男主朋友解释-横.webp',
     lines: [
       { who: 'sidechar', text: '顾野把冰棍放低：“行，那你至少当面问他一次。”' }
     ],
     next: 'c6_n07'
   }
-});
+,
+  /* 冷战开口·超时犹豫节点(最终整合包倒计时提案) */
+  c6_n08bt: {
+    id: 'c6_n08bt', chapterId: 'ch06', bg: 'assets/img/round4/12-和好道歉-横.webp', amb: 'classroom',
+    lines: [
+      { who: 'narrator', text: '她想把误会说清楚，可那些话在喉咙口绕了一圈，还是没能马上出口。' },
+      { who: 'heroine', text: '“对不起……我不知道该怎么开口。能不能让我再想一会儿？”' },
+      { who: 'hero', text: '“好。我等你把话说完。”' }
+    ],
+    next: 'c6_n09'
+  }});

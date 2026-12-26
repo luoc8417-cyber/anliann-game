@@ -12,7 +12,7 @@ window.addNodes({
 
   /* 64-错题本(CP1) */
   c4_n01: {
-    id: 'c4_n01', chapterId: 'ch04', bg: 'assets/img/64.webp',
+    id: 'c4_n01', chapterId: 'ch04', bg: 'assets/img/round4/06-错题本递来-横.webp',
     amb: 'classroom',
     lines: [
       { who: 'narrator', text: '期中考前最后一个自习课。阮栀对着一整本错题发呆——化学、数学，红叉叉爬满了页脚。' },
@@ -29,7 +29,7 @@ window.addNodes({
 
   /* 65-考试前鼓励(CP2) */
   c4_n02: {
-    id: 'c4_n02', chapterId: 'ch04', bg: 'assets/img/65.webp',
+    id: 'c4_n02', chapterId: 'ch04', bg: 'assets/img/round4/01-考场前深呼吸-横.webp',
     lines: [
       { who: 'narrator', text: '期中考当天早晨。校门口人山人海，阮栀站在检录口后面，手指把准考证角捏出了褶。' },
       { who: 'bestie', text: '“深呼吸！阮栀！你可以的！”苏糖在她身后比了个加油的手势，又扭头冲班级方向喊，“裴洲——也加油啊！”' },
@@ -44,7 +44,7 @@ window.addNodes({
 
   /* 20-期中考场(CP3) */
   c4_n03: {
-    id: 'c4_n03', chapterId: 'ch04', bg: 'assets/img/20.webp',
+    id: 'c4_n03', chapterId: 'ch04', bg: 'assets/img/round4/03-考场卡题-横.webp',
     amb: 'classroom',
     lines: [
       { who: 'narrator', text: '考场里只剩笔尖划过试卷的声音。阮栀做到化学大题，思路卡住了。' },
@@ -59,7 +59,7 @@ window.addNodes({
 
   /* 22-成绩单(CP4 成绩分支→影响勇气) */
   c4_n04: {
-    id: 'c4_n04', chapterId: 'ch04', bg: 'assets/img/22.webp',
+    id: 'c4_n04', chapterId: 'ch04', bg: 'assets/img/round4/04-成绩公布失落-横.webp',
     lines: [
       { who: 'narrator', text: '一周后，成绩单下发。阮栀的名字排在中间——总分进步了，但化学，离及格线只差一分。' },
       { who: 'narrator', text: '更气人的是年级榜最顶端：“裴洲 总分 年级第一”。' },
@@ -73,7 +73,7 @@ window.addNodes({
   },
   /* 成绩分支结果节点(同段变体,22成绩单) */
   c4_n04a: {
-    id: 'c4_n04a', chapterId: 'ch04', bg: 'assets/img/22.webp',
+    id: 'c4_n04a', chapterId: 'ch04', bg: 'assets/img/round4/05-成绩单前忍泪-横.webp',
     lines: [
       { who: 'narrator', text: '那张成绩单被她看出了两个洞。懊恼像潮水，一阵一阵地涌。' },
       { who: 'heroine', text: '为什么偏偏是化学……为什么就差一分……' },
@@ -82,7 +82,7 @@ window.addNodes({
     next: 'c4_n05'
   },
   c4_n04b: {
-    id: 'c4_n04b', chapterId: 'ch04', bg: 'assets/img/22.webp',
+    id: 'c4_n04b', chapterId: 'ch04', bg: 'assets/img/round4/04-成绩公布失落-横.webp',
     lines: [
       { who: 'narrator', text: '深吸一口气，她翻到草稿纸背面，一笔一划列起了计划：每天半小时化学，错题本红改蓝，周末找老师答疑。' },
       { who: 'heroine', text: '差一分，就是一层窗户纸。捅破它就行。' },
@@ -91,7 +91,7 @@ window.addNodes({
     next: 'c4_n05'
   },
   c4_n04c: {
-    id: 'c4_n04c', chapterId: 'ch04', bg: 'assets/img/22.webp',
+    id: 'c4_n04c', chapterId: 'ch04', bg: 'assets/img/round4/04-成绩公布失落-横.webp',
     lines: [
       { who: 'narrator', text: '她在计划本第一页写下“裴洲 总分 年级第一”，又在下面写了一行小字：目标不是追上他，是靠近他——包括他的分数。' },
       { who: 'heroine', text: '他初中化学也考过59……他也这样一页一页赶上来过的。' },
@@ -113,7 +113,7 @@ window.addNodes({
 
   /* 06-图书馆借笔记(CP6 要不要接受补习) */
   c4_n06: {
-    id: 'c4_n06', chapterId: 'ch04', bg: 'assets/img/06.webp',
+    id: 'c4_n06', chapterId: 'ch04', bg: 'assets/img/round4/07-放学别走补习-横.webp',
     lines: [
       { who: 'hero', text: '“——后来我找了个错题互助小组。每天半小时，专攻最弱的那一科。”' },
       { who: 'hero', text: '“你我有共同目标。要不要……也算一个？就我们两个，每天半小时。”' },
@@ -128,7 +128,7 @@ window.addNodes({
 
   /* 21-补习桌灯(CP7) */
   c4_n07: {
-    id: 'c4_n07', chapterId: 'ch04', bg: 'assets/img/21.webp',
+    id: 'c4_n07', chapterId: 'ch04', bg: 'assets/img/round4/08-补习桌灯-横.webp',
     voiceOnLine: [{ line: 1, file: 'voice-ch4-1' }],
     lines: [
       { who: 'narrator', text: '补习第三天。台灯的光圈里，两本错题本摊在一起，红笔偶尔碰响桌面。' },
@@ -143,7 +143,7 @@ window.addNodes({
 
   /* 55-屋檐躲雨(CP8) */
   c4_n08: {
-    id: 'c4_n08', chapterId: 'ch04', bg: 'assets/img/55.webp',
+    id: 'c4_n08', chapterId: 'ch04', bg: 'assets/img/round4/12-屋檐躲雨-横.webp',
     amb: 'rain',
     lines: [
       { who: 'narrator', text: '补习结束，走出教学楼——天像漏了底，雨点砸得台阶发白。' },
@@ -160,7 +160,7 @@ window.addNodes({
 
   /* 07-雨天共伞(CP9 限时10秒·名场面) */
   c4_n09: {
-    id: 'c4_n09', chapterId: 'ch04', voiceOnLine: [{ line: 1, file: 'r4-c4_n09-L1', trialOnly: true }], bg: 'assets/img/07.webp',
+    id: 'c4_n09', chapterId: 'ch04', voiceOnLine: [{ line: 1, file: 'r4-c4_n09-L1', trialOnly: true }], bg: 'assets/img/round4/11-雨天共伞-横.webp',
     amb: 'rain', heart: true,
     lines: [
       { who: 'narrator', text: '伞“啪”地撑开，两人身后是哗啦啦的雨。他往她这边侧了侧伞，又不动了。' },
@@ -172,7 +172,7 @@ window.addNodes({
       { text: '把伞往他那边推：“你呢？半边肩膀都湿了。”', target: 'c4_n10', effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }, { flag: 'umbrella_push', value: true }] },
       { text: '小声：“那……我扶伞柄，你扶我。”', target: 'c4_n10',
         effects: [{ stat: 'affection', delta: 6 }, { stat: 'courage', delta: 5 }, { flag: 'umbrella_close', value: true }],
-        timer: { sec: 10, timeoutTarget: 'c4_n09t', effects: [{ stat: 'courage', delta: -3 }, { flag: 'ch4_timed_miss', value: true }] } }
+         }, { text: '（张了张嘴，什么也没说出来）', target: 'c4_n09t', effects: [{ stat: 'courage', delta: -2 }] }
     ]
   },
   c4_n09t: {
@@ -189,7 +189,7 @@ window.addNodes({
 
   /* 66-补习后夜路(CP10) */
   c4_n10: {
-    id: 'c4_n10', chapterId: 'ch04', bg: 'assets/img/66.webp',
+    id: 'c4_n10', chapterId: 'ch04', bg: 'assets/img/round4/14-补习后夜路-横.webp',
     lines: [
       { who: 'narrator', text: '雨停了。夜路两边的水洼映着路灯，一踩一个碎月亮。' },
       { who: 'narrator', text: '明天又是补习日。这条路，以后每天都要走。' },
@@ -204,7 +204,7 @@ window.addNodes({
 
   /* 23-雨后彩虹(CP11) */
   c4_n11: {
-    id: 'c4_n11', chapterId: 'ch04', bg: 'assets/img/23.webp',
+    id: 'c4_n11', chapterId: 'ch04', bg: 'assets/img/round4/13-雨后彩虹-横.webp',
     lines: [
       { who: 'narrator', text: '第二天傍晚，雨过天晴。天边挂起一道彩虹，教室里的起哄声此起彼伏。' },
       { who: 'narrator', text: '阮栀的化学错题本，红叉已经一页一页地变成了蓝勾。下一次小测，她及格了。' },
@@ -219,7 +219,7 @@ window.addNodes({
 
   /* 章末钩子(38-立绘-女主日常 人物卡) */
   c4_n12: {
-    id: 'c4_n12', chapterId: 'ch04', bg: 'assets/img/38.webp', type: 'chapterEnd',
+    id: 'c4_n12', chapterId: 'ch04', bg: 'assets/img/round4/15-错题本里报名表钩子-横.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '期中考的风波过去，校园里却热闹起来——社团招新的海报贴满了公告栏。' },
       { who: 'narrator', text: '文化节，也要来了。' },
@@ -232,7 +232,7 @@ window.addNodes({
 
   /* R4 诱导选项反应:c4_n08 */
   c4_n08_induced: {
-    id: 'c4_n08_induced', chapterId: 'ch04', bg: 'assets/img/55.webp', amb: 'rain',
+    id: 'c4_n08_induced', chapterId: 'ch04', bg: 'assets/img/round4/12-屋檐躲雨-横.webp', amb: 'rain',
     lines: [
       { who: 'hero', text: '“那我也等。补习搭档淋病了，明天又要补课。”' }
     ],

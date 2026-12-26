@@ -9,7 +9,7 @@
  * 数值: affection 好感 / courage 勇气 / bestie 闺蜜线 / sidechar 配角线
  * ============================================================ */
 window.STORY = {
-  meta: { title: '宝宝，看见你的暗恋了', version: '1.4.0', chaptersPlayable: 8 },
+  meta: { title: '宝宝，看见你的暗恋了', version: '1.5.0', chaptersPlayable: 8 },
   speakers: {
     narrator: { name: '' },
     heroine: { name: '阮栀' },
@@ -30,13 +30,13 @@ window.STORY = {
     { id: 'ch08', title: '第八章 · 告白与毕业' }
   ],
   endings: {
-    sweet:      { title: '甜蜜告白',   img: 'assets/img/80.webp', tag: '结局',   desc: '好感与勇气双高——毕业季的那句“我也喜欢你”，终于由你先说出了口。' },
-    himfirst:   { title: '他先告白',   img: 'assets/img/81.webp', tag: '结局',   desc: '好感极高、勇气不足——在你鼓起勇气之前，他先一步把话说完了。' },
-    missed:     { title: '错过',       img: 'assets/img/82.webp', tag: '结局',   desc: '关键限时选择的迟疑，把两个人推向了不同的人潮。有些站台，错过了就是永远。' },
-    growth:     { title: '各自成长',   img: 'assets/img/83.webp', tag: '结局',   desc: '学业线优先——把暗恋折成纸飞机，飞向不同的大学。各自成长，后会有期。' },
-    bestieEnd:  { title: '闺蜜线结局', img: 'assets/img/84.webp', tag: '结局',   desc: '闺蜜线满——友情以上，恋人未满，却是最长情的陪伴。' },
-    friendzone: { title: '朋友以上',   img: 'assets/img/85.webp', tag: '结局',   desc: '中规中矩——朋友以上，恋人未满。青春里总有一份感情，以另一种方式留存。' },
-    secret:     { title: '挂坠的秘密', img: 'assets/img/86.webp', tag: '隐藏结局', desc: '集齐支线碎片——火烧云挂坠的每一道刻痕，都连着一个未曾言说的约定。' }
+    sweet:      { title: '甜蜜告白',   img: 'assets/img/round4/13-结局1甜蜜告白-横.webp', tag: '结局',   desc: '好感与勇气双高——毕业季的那句“我也喜欢你”，终于由你先说出了口。' },
+    himfirst:   { title: '他先告白',   img: 'assets/img/round4/14-结局2他先告白-横.webp', tag: '结局',   desc: '好感极高、勇气不足——在你鼓起勇气之前，他先一步把话说完了。' },
+    missed:     { title: '错过',       img: 'assets/img/round4/15-结局3错过车站-横.webp', tag: '结局',   desc: '关键限时选择的迟疑，把两个人推向了不同的人潮。有些站台，错过了就是永远。' },
+    growth:     { title: '各自成长',   img: 'assets/img/round4/16-结局4各自成长大学-横.webp', tag: '结局',   desc: '学业线优先——把暗恋折成纸飞机，飞向不同的大学。各自成长，后会有期。' },
+    bestieEnd:  { title: '闺蜜线结局', img: 'assets/img/round4/17-结局5闺蜜线-横.webp', tag: '结局',   desc: '闺蜜线满——友情以上，恋人未满，却是最长情的陪伴。' },
+    friendzone: { title: '朋友以上',   img: 'assets/img/round4/18-结局6朋友以上-横.webp', tag: '结局',   desc: '中规中矩——朋友以上，恋人未满。青春里总有一份感情，以另一种方式留存。' },
+    secret:     { title: '挂坠的秘密', img: 'assets/img/round4/19-结局7隐藏挂坠秘密-横.webp', tag: '隐藏结局', desc: '集齐挂坠碎片，打开三年前藏进裂开环扣的纸条。裴洲故意弄裂环扣，只为制造一个认识阮栀的机会。纸条上写着：“我喜欢你”。' }
   },
   startNode: 'c1_n01',
   nodes: {}

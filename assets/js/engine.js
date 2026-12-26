@@ -20,7 +20,7 @@
   'use strict';
 
   var SCHEMA_VERSION = 1;
-  var GAME_VERSION = '1.4.0';
+  var GAME_VERSION = '1.5.0';
   var SAVE_PREFIX = 'bnjyyl.slot.';
   var GALLERY_KEY = 'bnjyyl.gallery';
   var AUTOSAVE_KEY = 'bnjyyl.autosave';
@@ -669,9 +669,15 @@
     return n.next;
   }
 
+  /* 最终整合包: 行级换图 —— lineBg 把台词行号映射到图片路径,走到该行时优先于节点 bg */
+  function bgFor(n, i) {
+    var lb = n && n.lineBg;
+    return (lb && lb[i]) || (n && n.bg) || '';
+  }
+
   function renderScene(n) {
     // 江月第四轮二.1/三.3: 去立绘,人物用江月整图;背景经横竖装图接口铺满全屏(不再做立绘模糊延展)
-    setBg(n.bg || '');
+    setBg(bgFor(n, (S && S.lineIndex) || 0));
     var cardMode = n.type === 'card' || n.type === 'chapterEnd' || n.type === 'router';
     el.spriteLayer.innerHTML = '';
     (n.sprites || []).forEach(function (sp) {
@@ -695,12 +701,14 @@
   var BUNDLE = (window.IMG_BUNDLE && window.IMG_BUNDLE.files) || {};
   var artCache = {};
   var artNotes = [];
-  var TITLE_ART = 'assets/img/homepage-key-visual.webp';
+  var TITLE_ART = 'assets/img/round4/homepage-key-visual-new2-横.webp';
 
   function bundleKey(rel) {
     var m = /([^\/]+?)(?:\.[A-Za-z0-9]+)?$/.exec(rel || '');
     if (!m) return null;
-    return /^homepage/.test(m[1]) ? 'homepage' : m[1];
+    /* 最终整合包: 节点 bg 直接指向 round4 的"<编号-名称>-横.webp";清单键=去掉方向后缀(与 tools/build-img-manifest.js 一致) */
+    var s = m[1].replace(/-(横|竖|h|v)$/, '');
+    return /^homepage/.test(s) ? 'homepage' : s;
   }
   function artNote(msg) {
     if (artNotes.indexOf(msg) < 0) { artNotes.push(msg); console.warn('[装图接口] ' + msg); }
@@ -853,7 +861,7 @@
     if (phase !== 'lineComplete') return;
     var n = currentNode();
     S.lineIndex++;
-    if (S.lineIndex < (n.lines || []).length) { auSfx('sfx-page'); startTyping(); return; }
+    if (S.lineIndex < (n.lines || []).length) { auSfx('sfx-page'); var lb = n.lineBg && n.lineBg[S.lineIndex]; if (lb) setBg(lb); startTyping(); return; }
     el.advanceHint.classList.remove('show');
     auSfx('sfx-page');
     if ((n.choices || []).length) { showChoices(n); return; }

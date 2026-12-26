@@ -18,7 +18,7 @@ window.addNodes({
 
   /* 人物卡(39-立绘-男主校服)(CP1) */
   c8_n00: {
-    id: 'c8_n00', chapterId: 'ch08', bg: 'assets/img/39.webp', type: 'card',
+    id: 'c8_n00', chapterId: 'ch08', bg: 'assets/img/round4/01-毕业清晨攥告白信-横.webp', type: 'card',
     lines: [
       { who: 'narrator', text: '毕业礼当天。天空蓝得晃眼，校服的白衬衫在风里鼓成小小的帆。' },
       { who: 'narrator', text: '三年，就这样到了要说再见的一天。' },
@@ -33,7 +33,7 @@ window.addNodes({
 
   /* 36-毕业合影(CP2) */
   c8_n01: {
-    id: 'c8_n01', chapterId: 'ch08', bg: 'assets/img/36.webp',
+    id: 'c8_n01', chapterId: 'ch08', bg: 'assets/img/round4/10-毕业合影-横.webp',
     lines: [
       { who: 'narrator', text: '班级合影。摄影师喊“往中间挤一挤”，人潮里，几个熟悉的位置空着。' },
       { who: 'narrator', text: '苏糖朝她招手：“栀栀！这边！——哎，你旁边那个空位，是谁来着？”' }
@@ -47,7 +47,7 @@ window.addNodes({
 
   /* 89-毕业抛帽(CP3) */
   c8_n02: {
-    id: 'c8_n02', chapterId: 'ch08', bg: 'assets/img/89.webp',
+    id: 'c8_n02', chapterId: 'ch08', bg: 'assets/img/round4/11-毕业抛帽-横.webp',
     lines: [
       { who: 'narrator', text: '抛帽的瞬间，所有人的帽子一起升空，像一群终于出笼的鸟。' },
       { who: 'narrator', text: '有人喊“前程似锦”，有人喊“毕业快乐”，有人哭着抱住了同桌。' },
@@ -91,7 +91,7 @@ window.addNodes({
 
   /* 79-牵手背影(CP6 毕业日的路) */
   c8_n05: {
-    id: 'c8_n05', chapterId: 'ch08', bg: 'assets/img/79.webp',
+    id: 'c8_n05', chapterId: 'ch08', bg: 'assets/img/round4/08-小指试探牵手-横.webp',
     lines: [
       { who: 'narrator', text: '校门口，夕阳把两个人的影子拉得很长。他手里捏着一个明显包好的东西，站得笔直。' },
       { who: 'narrator', text: '谁都没先说话。走了半条街，他的手忽然伸过来，袖口蹭着袖口——像三年前那把伞下，隔着一个肩膀的距离。' },
@@ -107,12 +107,12 @@ window.addNodes({
 
   /* 35-樱花树下告白(CP7 走到树下) */
   c8_n06: {
-    id: 'c8_n06', chapterId: 'ch08', voiceOnLine: [{ line: 2, file: 'r4-c8_n06-L2', trialOnly: true }], bg: 'assets/img/35.webp',
+    id: 'c8_n06', chapterId: 'ch08', bg: 'assets/img/round4/03-他赶到樱花树-横.webp',
     heart: true,
     lines: [
       { who: 'narrator', text: '他带她来的地方，是校园里那棵老樱花树。花瓣落得像粉色的雪。' },
       { who: 'narrator', text: '他把攥了半小时的东西递过来——是一封信。信封上写着：「给阮栀，以及她的挂坠」。' },
-      { who: 'hero', text: '“毕业礼那天，我要把奶奶的故事，还有——”他深吸一口气，“——我的答案，都带来。”' }
+      { who: 'hero', text: '“毕业礼那天，我要把挂坠的事，还有——”他深吸一口气，“——我的答案，都带来。”' }
     ],
     choices: [
       { text: '接过信，也把自己准备了整个告白季的东西递过去', target: 'c8_n07', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }] },
@@ -123,7 +123,7 @@ window.addNodes({
 
   /* 35-变体(CP8 终局判定:6+1结局) */
   c8_n07: {
-    id: 'c8_n07', chapterId: 'ch08', bg: 'assets/img/35.webp',
+    id: 'c8_n07', chapterId: 'ch08', bg: 'assets/img/round4/04-她递出告白信-横.webp',
     heart: true,
     lines: [
       { who: 'narrator', text: '风把花瓣卷成小小的漩涡。两封信都在彼此手里，谁都没有先拆。' },
@@ -166,7 +166,7 @@ window.addNodes({
         unavailableText: '需要学业线痕迹：复习计划/考场策略/错题攻坚/账目自查/筹备委认真干事，任一即可',
         effects: [{ stat: 'courage', delta: 2 }]
       },
-      { text: '“嗯！朋友一辈子！”伸出手，要跟他击掌', target: 'c8_e_friend', effects: [{ stat: 'affection', delta: 1 }] },
+      { text: '“嗯！朋友一辈子！”伸出手，要跟他击掌', timer: { sec: 15, timeoutTarget: 'c8_n07t', effects: [{ stat: 'courage', delta: -2 }] }, target: 'c8_e_friend', effects: [{ stat: 'affection', delta: 1 }] },
       {
         text: '……低下头，从原地绕开了他',
         target: 'c8_e_miss',
@@ -179,7 +179,7 @@ window.addNodes({
 
   /* ---- 甜蜜告白线:78拥抱场景 + 尾声(CP8.5) ---- */
   c8_e_sweet1: {
-    id: 'c8_e_sweet1', chapterId: 'ch08', bg: 'assets/img/78.webp',
+    id: 'c8_e_sweet1', chapterId: 'ch08', bg: 'assets/img/round4/06-告白成功第一声宝宝-横.webp',
     voiceOnLine: [{ line: 1, file: 'voice-ch8-1' }, { line: 2, file: 'voice-ch8-2' }],
     lines: [
       { who: 'narrator', text: '他愣了两秒，然后，那个攒了三个学期的答案，终于有了着落——' },
@@ -201,14 +201,30 @@ window.addNodes({
   c8_e_growth: { id: 'c8_e_growth', chapterId: 'ch08', voiceOnLine: [{ line: 0, file: 'voice-ending-4' }], bg: '', type: 'ending', endingId: 'growth', lines: [{ who: 'heroine', text: '我们都要成为更好的人。等那一天，再相遇吧。' }] },
   c8_e_bestie: { id: 'c8_e_bestie', chapterId: 'ch08', voiceOnLine: [{ line: 0, file: 'voice-ending-5' }], bg: '', type: 'ending', endingId: 'bestieEnd', lines: [{ who: 'bestie', text: '喂！哭什么呀，有我陪你呢！走，请你喝奶茶，管够！' }] },
   c8_e_friend: { id: 'c8_e_friend', chapterId: 'ch08', voiceOnLine: [{ line: 0, file: 'voice-ending-6', trialOnly: true }], bg: '', type: 'ending', endingId: 'friendzone', lines: [{ who: 'hero', text: '朋友以上，恋人未满。我们慢慢来，不着急。' }] },
-  c8_e_secret: { id: 'c8_e_secret', chapterId: 'ch08', voiceOnLine: [{ line: 0, file: 'voice-ending-7' }], bg: '', type: 'ending', endingId: 'secret', lines: [{ who: 'hero', text: '挂坠里的秘密，我一直都知道。宝宝，我也暗恋你，很久了。' }] },
+  c8_e_secret: { id: 'c8_e_secret', chapterId: 'ch08', bg: '', type: 'ending', endingId: 'secret', lines: [
+    { who: 'narrator', text: '阮栀小心地打开环扣，抽出一张折了三年的纸条。纸条上的字迹已经有些发淡。' },
+    { who: 'heroine', text: '“原来它里面……藏着‘我喜欢你’。”' },
+    { who: 'hero', text: '“三年前我故意弄裂了环扣，把纸条塞进去。我想找个机会认识你……对不起，让你等了这么久。”' },
+    { who: 'heroine', text: '“你绕了这么远，原来也是为了走到我面前。”' },
+    { who: 'hero', text: '“嗯。阮栀，我喜欢你。”' }
+  ] },
 
   /* R4 诱导选项反应:c8_n05 */
   c8_n05_induced: {
-    id: 'c8_n05_induced', chapterId: 'ch08', bg: 'assets/img/79.webp',
+    id: 'c8_n05_induced', chapterId: 'ch08', bg: 'assets/img/round4/09-牵手背影樱花道-横.webp',
     lines: [
       { who: 'narrator', text: '他没有追问，只把步子放慢，和她并肩走到樱花树下。' }
     ],
     next: 'c8_n06'
   }
-});
+,
+  /* 告白·超时犹豫节点(最终整合包倒计时提案;无条件落点 → 朋友以上) */
+  c8_n07t: {
+    id: 'c8_n07t', chapterId: 'ch08', bg: 'assets/img/round4/04-她递出告白信-横.webp',
+    lines: [
+      { who: 'narrator', text: '她张了张嘴，却没能把那句喜欢说出来。裴洲没有催她，只把手轻轻放在她身边。' },
+      { who: 'hero', text: '“没关系。你想说的时候，我会听。”' },
+      { who: 'narrator', text: '毕业礼的钟声响起。她把信收好，和他一起走向人群。' }
+    ],
+    next: 'c8_e_friend'
+  }});
