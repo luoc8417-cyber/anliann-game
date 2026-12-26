@@ -31,9 +31,9 @@ window.addNodes({
   c4_n02: {
     id: 'c4_n02', chapterId: 'ch04', bg: 'assets/img/round4/01-考场前深呼吸-横.webp',
     lines: [
-      { who: 'narrator', text: '期中考当天早晨。校门口人山人海，阮栀站在检录口后面，手指把准考证角捏出了褶。' },
+      { who: 'narrator', text: '期中考当天早晨，考场外的走廊人声嗡嗡。阮栀站在教室门口，手指把笔袋的拉链捏得发紧。' },
       { who: 'bestie', text: '“深呼吸！阮栀！你可以的！”苏糖在她身后比了个加油的手势，又扭头冲班级方向喊，“裴洲——也加油啊！”' },
-      { who: 'narrator', text: '喊完，苏糖坏笑着眨眨眼。阮栀顺着看过去——前座无奈地扶了扶额，耳根却红了。' }
+      { who: 'narrator', text: '喊完，苏糖坏笑着眨眨眼，把加油的手势又举高了些。阮栀被她逗得耳根发热。' }
     ],
     choices: [
       { text: '深吸一口气，昂首走进考场', target: 'c4_n03', effects: [{ stat: 'courage', delta: 5 }] },
@@ -77,7 +77,7 @@ window.addNodes({
     lines: [
       { who: 'narrator', text: '那张成绩单被她看出了两个洞。懊恼像潮水，一阵一阵地涌。' },
       { who: 'heroine', text: '为什么偏偏是化学……为什么就差一分……' },
-      { who: 'narrator', text: '不知道过了多久，同桌拍了拍她的桌角：“哎，发什么呆，饭要凉了。”她回过神来，把成绩单折好，塞进了口袋最深处。' }
+      { who: 'narrator', text: '不知道过了多久，前桌轻轻敲了敲她的桌角：“哎，发什么呆，饭要凉了。”她回过神来，把成绩单折好，塞进了口袋最深处。' }
     ],
     next: 'c4_n05'
   },
@@ -106,7 +106,7 @@ window.addNodes({
     lines: [
       { who: 'narrator', text: '放学后，图书馆。夕阳从百叶窗栅格进来，把书桌切成一条一条的光。' },
       { who: 'narrator', text: '阮栀正对着错题本发愁，一道影子罩住了桌面。' },
-      { who: 'hero', text: '（“化学59？巧了，我高一也考过59。那时候我想办法——）”）' }
+      { who: 'hero', text: '“化学59？巧了，我高一也考过59。那时候我想办法——”' }
     ],
     next: 'c4_n06'
   },
@@ -120,7 +120,7 @@ window.addNodes({
       { who: 'heroine', text: '每天、半小时、和他。这三个词排列在一起，心跳有点超速。' }
     ],
     choices: [
-      { text: '（“……嗯。谢谢你。”声音小得像蚊子', target: 'c4_n07', effects: [{ stat: 'affection', delta: 3 }, { flag: 'tutor_agreed', value: true }] },
+      { text: '（“……嗯。谢谢你。”声音小得像蚊子）', target: 'c4_n07', effects: [{ stat: 'affection', delta: 3 }, { flag: 'tutor_agreed', value: true }] },
       { text: '犹豫：“我、我成绩这么差，会不会拖你后腿？”', target: 'c4_n07', effects: [{ stat: 'affection', delta: 2 }, { stat: 'courage', delta: 1 }, { flag: 'tutor_agreed', value: true }, { flag: 'self_doubt', value: true }] },
       { text: '“好！约法三章，迟到的人请奶茶！”', target: 'c4_n07', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }, { flag: 'tutor_agreed', value: true }] }
     ]
@@ -146,15 +146,15 @@ window.addNodes({
     id: 'c4_n08', chapterId: 'ch04', bg: 'assets/img/round4/12-屋檐躲雨-横.webp',
     amb: 'rain',
     lines: [
-      { who: 'narrator', text: '补习结束，走出教学楼——天像漏了底，雨点砸得台阶发白。' },
-      { who: 'narrator', text: '屋檐下已经站了人。裴洲单手插兜，望着雨幕皱眉，手里拎着一把没打开的伞。' },
-      { who: 'hero', text: '“……你没带伞？我就知道。”他把伞在手里转了半圈，“走吧，顺路。”' }
+      { who: 'narrator', text: '补习结束，雨下得正急。阮栀被困在校外小店的屋檐下，抱着书包不知所措。' },
+      { who: 'narrator', text: '身旁，裴洲把湿发往后拨了拨，黑伞收靠在墙边。他看着她，像是早就猜到了——“你没带伞。”' },
+      { who: 'hero', text: '“……我就知道。”他伸手拿起靠在墙边的伞，“顺路，一起走？”' }
     ],
     choices: [
       { text: '“被你猜中了。……怎么办呀？”', target: 'c4_n09', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 2 }] },
       { text: '假装翻书包，其实偷偷查天气预报', target: 'c4_n09', effects: [{ stat: 'courage', delta: 1 }] },
       { text: '“要不——你先回？我家近，跑两步就到。”', target: 'c4_n09', effects: [{ stat: 'courage', delta: 3 }, { flag: 'offered_to_run', value: true }] },
-      { text: '“我等雨小一点再走，你先回吧。”（把共伞的机会让开）', target: 'c4_n08_induced', effects: [{ stat: 'affection', delta: -2 }, { stat: 'courage', delta: 1 }], decoy: true }
+      { text: '“我等雨小一点再走，你先回吧。”（把今天同行的话头轻轻揭过）', target: 'c4_n08_induced', effects: [{ stat: 'affection', delta: -2 }, { stat: 'courage', delta: 1 }], decoy: true }
     ]
   },
 
@@ -206,9 +206,9 @@ window.addNodes({
   c4_n11: {
     id: 'c4_n11', chapterId: 'ch04', bg: 'assets/img/round4/13-雨后彩虹-横.webp',
     lines: [
-      { who: 'narrator', text: '第二天傍晚，雨过天晴。天边挂起一道彩虹，教室里的起哄声此起彼伏。' },
-      { who: 'narrator', text: '阮栀的化学错题本，红叉已经一页一页地变成了蓝勾。下一次小测，她及格了。' },
-      { who: 'bestie', text: '“哇——彩虹！阮栀快拍下来！”苏糖抢过她的手机，却忽然安静下来，“……你们俩，补习补出默契了呀。”' }
+      { who: 'narrator', text: '第二天傍晚，雨过天晴。操场边的篮球场上空挂起一道彩虹，几个同学仰头笑着起哄。' },
+      { who: 'narrator', text: '阮栀的化学错题本，红叉已经一页一页地变成了蓝勾。刚发下来的小测，她及格了。' },
+      { who: 'bestie', text: '“哇——彩虹！阮栀快拍下来！”苏糖举手指向天边，凑近时却忽然压低声音，“……你们俩，补习补出默契了呀。”' }
     ],
     choices: [
       { text: '“什么默契！就是、就是错题本而已！”（急否认）', target: 'c4_n12', effects: [{ stat: 'bestie', delta: 2 }, { stat: 'courage', delta: -1 }] },

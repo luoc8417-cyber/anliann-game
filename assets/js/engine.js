@@ -25,7 +25,10 @@
   var GALLERY_KEY = 'bnjyyl.gallery';
   var AUTOSAVE_KEY = 'bnjyyl.autosave';
   var AUDIO_KEY = 'bnjyyl.audio';
-  var SLOT_COUNT = 3;
+  var SLOT_COUNT = 10;
+  var BACKLOG_KEY = 'bnjyyl.backlog';
+  var BACKLOG_MAX = 1000;
+  var STEP_MAX = 120;
   var STAT_KEYS = ['affection', 'courage', 'bestie', 'sidechar'];
   var STAT_NAMES = { affection: '好感度', courage: '勇气值', bestie: '闺蜜线', sidechar: '配角线' };
   var STAT_MAX = 100;
@@ -38,6 +41,20 @@
     ch01: 'bgm-ch1-sunset', ch02: 'bgm-ch2-daily', ch03: 'bgm-ch3-sports',
     ch04: 'bgm-ch4-study', ch05: 'bgm-ch5-festival', ch06: 'bgm-ch6-low',
     ch07: 'bgm-ch7-eve', ch08: 'bgm-ch8-sweet'
+  };
+  /* 第六轮十一组新原画由江月另行供图; 未到货时诚实显示待素材, 绝不拿旧图冒充。 */
+  var PENDING_ART = {
+    'r6-ch01-gate-phone': '待素材 · 第一章「清晨校门看手机」横竖原画',
+    'r6-ch03-playground-prep': '待素材 · 第三章「赛前操场布置」横竖原画',
+    'r6-ch03-relay-ruanzhi': '待素材 · 第三章「阮栀接棒起跑」横竖原画',
+    'r6-ch05-guye-booth': '待素材 · 第五章「顾野在招新摊位」横竖原画',
+    'r6-ch05-sutang-booth': '待素材 · 第五章「苏糖在招新摊位」横竖原画',
+    'r6-ch06-overhear': '待素材 · 第六章「撞见但未落泪」横竖原画',
+    'r6-ch06-rain-alone': '待素材 · 第六章「雨天独自没伞」横竖原画',
+    'r6-ch08-sutang-soda': '待素材 · 第八章「苏糖递汽水」横竖原画',
+    'r6-ch08-guye-gate': '待素材 · 第八章「顾野靠单车递陶瓷兔挂坠、不牵手」横竖原画',
+    'r6-ch08-hands-before-touch': '待素材 · 第八章「手将接未接」横竖原画',
+    'r6-ch08-two-letters': '待素材 · 第八章「两人各持一封信」横竖原画'
   };
   var ENDING_BGM = {
     sweet: 'bgm-ending-sweet', himfirst: 'bgm-ending-sweet', secret: 'bgm-ending-sweet',
@@ -66,6 +83,12 @@
   var timerState = null;
   var missingImages = [];
   var el = {};
+  var bgSeq = 0;
+  var bgActive = null;
+  var backlog = [];
+  var backlogKeys = {};
+  var stepStack = [];
+  var suppressStepPush = false;
 
   /* ---------------- 画面方向(自动/横版/竖版) ---------------- */
   var ORIENT_KEY = 'bnjyyl.orient';
@@ -259,6 +282,7 @@
       var im = new Image();
       im.onload = function () { im._ok = true; };
       im.onerror = function () {
+        if (/\/round6\/r6-/.test(src) && Object.keys(PENDING_ART).some(function (k) { return src.indexOf('/' + k + '-') >= 0; })) return; // 第六轮待素材由画面诚实标注, 不弹旧版"缺图兜底"toast
         if (missingImages.indexOf(src) < 0) { missingImages.push(src); console.warn('[资源缺失] ' + src); }
       };
       im.src = src;
@@ -480,6 +504,8 @@
       else st.stats[k] = clamp(st.stats[k]);
     });
     if (!st.flags || typeof st.flags !== 'object') st.flags = {};
+    // 第六轮旧档迁移: 已选"反手"的旧档若正停在 c8_n06, 接到新的已牵手分支节点。
+    if (st.nodeId === 'c8_n06' && st.flags.held_hand === true) st.nodeId = 'c8_n06_held';
     if (!Array.isArray(st.history)) st.history = [];
     st.history = st.history.filter(function (s) {
       if (!s || typeof s.nodeId !== 'string' || !story().nodes[s.nodeId]) return false;
@@ -531,7 +557,7 @@
   function openOverlay(id) { $(id).classList.remove('hidden'); }
   function closeOverlay(id) { $(id).classList.add('hidden'); }
   function closeAllOverlays() {
-    ['menu-overlay', 'slots-overlay', 'gallery-overlay', 'settings-overlay', 'confirm-overlay'].forEach(closeOverlay);
+    ['menu-overlay', 'slots-overlay', 'gallery-overlay', 'settings-overlay', 'confirm-overlay', 'log-overlay'].forEach(closeOverlay);
   }
 
   /* 自绘确认框(江月第三轮#七: 不再依赖 window.confirm) */
@@ -570,6 +596,77 @@
   }
 
   /* ---------------- 节点进入 ---------------- */
+  /* 第六轮: 只读对话回顾。独立于存档快照, 回溯/换支不会删掉已经读过的内容。 */
+  function loadBacklog() {
+    backlog = []; backlogKeys = {};
+    try {
+      var a = JSON.parse(localStorage.getItem(BACKLOG_KEY) || '[]');
+      if (!Array.isArray(a)) return;
+      a.forEach(function (e) {
+        if (!e || typeof e.key !== 'string' || typeof e.text !== 'string' || backlogKeys[e.key]) return;
+        backlogKeys[e.key] = 1; backlog.push(e);
+      });
+      if (backlog.length > BACKLOG_MAX) {
+        backlog = backlog.slice(-BACKLOG_MAX);
+        backlogKeys = {}; backlog.forEach(function (e) { backlogKeys[e.key] = 1; });
+      }
+    } catch (e) { backlog = []; backlogKeys = {}; }
+  }
+  function saveBacklog() {
+    try { localStorage.setItem(BACKLOG_KEY, JSON.stringify(backlog)); } catch (e) {}
+  }
+  function recordBacklog(e) {
+    if (!e || !e.key || backlogKeys[e.key]) return;
+    backlog.push(e); backlogKeys[e.key] = 1;
+    while (backlog.length > BACKLOG_MAX) { var old = backlog.shift(); if (old) delete backlogKeys[old.key]; }
+    saveBacklog();
+  }
+  function renderBacklog() {
+    if (!el.logList) return;
+    el.logList.innerHTML = '';
+    if (el.logCount) el.logCount.textContent = '(' + backlog.length + ')';
+    if (!backlog.length) {
+      var empty = document.createElement('div'); empty.className = 'log-empty'; empty.textContent = '还没有读过的对白。';
+      el.logList.appendChild(empty); return;
+    }
+    backlog.forEach(function (e) {
+      var row = document.createElement('div'); row.className = 'log-entry ' + (e.kind === 'choice' ? 'choice' : e.kind || 'line');
+      var meta = document.createElement('div'); meta.className = 'log-meta';
+      var chapter = story().chapters.filter(function (c) { return c.id === e.chapterId; })[0];
+      meta.textContent = (chapter ? chapter.title : e.chapterId || '') + (e.kind === 'choice' ? ' · 选择' : '');
+      var who = document.createElement('span'); who.className = 'log-who';
+      who.textContent = e.kind === 'choice' ? '你的选择' : (speakerName(e.who) || '旁白');
+      var body = document.createElement('div'); body.className = 'log-text'; body.textContent = e.kind === 'choice' ? '▶ ' + e.text : e.text;
+      row.appendChild(meta); row.appendChild(who); row.appendChild(body); el.logList.appendChild(row);
+    });
+    el.logList.scrollTop = el.logList.scrollHeight;
+  }
+
+  /* 第六轮: 本次运行内逐句回退; 数值/flag回到该句显示时点, 不重新结算。 */
+  function recordStep() {
+    if (suppressStepPush || !S) return;
+    var top = stepStack[stepStack.length - 1];
+    if (top && top.nodeId === S.nodeId && top.lineIndex === S.lineIndex) return;
+    stepStack.push({ nodeId: S.nodeId, lineIndex: S.lineIndex, stats: JSON.parse(JSON.stringify(S.stats)), flags: JSON.parse(JSON.stringify(S.flags)), chapterId: S.chapterId });
+    if (stepStack.length > STEP_MAX) stepStack.shift();
+  }
+  function goBackOneLine() {
+    if (!S || (phase !== 'typing' && phase !== 'lineComplete') || timerState) { toast('当前状态不能逐句回退', 2000); return; }
+    if (stepStack.length < 2) { toast('已经是本次阅读的第一句了', 2000); return; }
+    stepStack.pop();
+    var prev = stepStack[stepStack.length - 1];
+    var played = (S.voicePlayed || []).slice();
+    S.stats = JSON.parse(JSON.stringify(prev.stats));
+    S.flags = JSON.parse(JSON.stringify(prev.flags));
+    S.chapterId = prev.chapterId;
+    S.voicePlayed = played; // 已播语音不因后退而重播
+    el.chapterLabel.textContent = chapterTitle(prev.chapterId);
+    updateStatsPanel();
+    suppressStepPush = true;
+    enterNode(prev.nodeId, { skipEnterEffects: true, noPushHistory: true, lineIndex: prev.lineIndex });
+    suppressStepPush = false;
+    toast('已回到上一句', 1500);
+  }
   function pushHistorySnapshot() {
     var top = S.history[S.history.length - 1];
     if (top && top.nodeId === S.nodeId) return;
@@ -610,6 +707,7 @@
     S.lineIndex = opts.lineIndex || 0;
     stopTimer();
     hideChoices();
+    phase = 'idle';
 
     if (n.chapterId && n.chapterId !== S.chapterId) {
       S.chapterId = n.chapterId;
@@ -632,7 +730,8 @@
       auVoice(n.voice);
     }
 
-    renderScene(n);
+    // ending 自带整屏图: 不把游戏背景淡成空, 否则切结局前会露深色底。
+    if (n.type !== 'ending') renderScene(n);
     autosave();
 
     if (n.type === 'ending') {
@@ -685,12 +784,44 @@
   /* 最终整合包: 行级换图 —— lineBg 把台词行号映射到图片路径,走到该行时优先于节点 bg */
   function bgFor(n, i) {
     var lb = n && n.lineBg;
-    return (lb && lb[i]) || (n && n.bg) || '';
+    var best = '';
+    if (lb) {
+      Object.keys(lb).map(Number).filter(function (k) { return isFinite(k) && k <= i && lb[k]; })
+        .sort(function (a, b) { return a - b; })
+        .forEach(function (k) { best = lb[k]; });
+    }
+    return best || (n && n.bg) || '';
+  }
+
+  /* 第六轮: 背景取景只改变画面本身的轻量平移/缩放, 永不改对话框/选项/横竖布局。 */
+  function viewFor(n, statePhase) {
+    if (!n || !n.view) return null;
+    var v = statePhase === 'choices' && n.view.choices ? n.view.choices : n.view.normal;
+    if (!v) return null;
+    var perOrient = v[isLandscape() ? 'landscape' : 'portrait'];
+    if (perOrient) v = { scale: perOrient.scale || v.scale || 1, x: perOrient.x != null ? perOrient.x : (v.x || 0), y: perOrient.y != null ? perOrient.y : (v.y || 0) };
+    return { scale: v.scale || 1, x: v.x || 0, y: v.y || 0 };
+  }
+  function paintFrame(layer, view) {
+    if (!layer) return;
+    layer._view = view || null;
+    if (view) {
+      layer.style.transformOrigin = '50% 50%';
+      layer.style.transform = 'translate(' + view.x + '%, ' + view.y + '%) scale(' + view.scale + ')';
+    } else {
+      layer.style.transform = '';
+      layer.style.transformOrigin = '';
+    }
+  }
+  function syncView(n, statePhase) {
+    if (bgActive) paintFrame(bgActive, viewFor(n, statePhase));
   }
 
   function renderScene(n) {
     // 江月第四轮二.1/三.3: 去立绘,人物用江月整图;背景经横竖装图接口铺满全屏(不再做立绘模糊延展)
-    setBg(bgFor(n, (S && S.lineIndex) || 0));
+    if (n.type === 'router') return; // 路由节点无画面, 立即由 enterNode 解析目标, 不闪首页图
+    var view = viewFor(n, phase);
+    setBg(bgFor(n, (S && S.lineIndex) || 0), view);
     var cardMode = n.type === 'card' || n.type === 'chapterEnd' || n.type === 'router';
     el.spriteLayer.innerHTML = '';
     (n.sprites || []).forEach(function (sp) {
@@ -720,7 +851,7 @@
     var m = /([^\/]+?)(?:\.[A-Za-z0-9]+)?$/.exec(rel || '');
     if (!m) return null;
     /* 最终整合包: 节点 bg 直接指向 round4 的"<编号-名称>-横.webp";清单键=去掉方向后缀(与 tools/build-img-manifest.js 一致) */
-    var s = m[1].replace(/-(横|竖|h|v)$/, '');
+    var s = m[1].replace(/-(横|竖|h|v|landscape|portrait)$/, '');
     return /^homepage/.test(s) ? 'homepage' : s;
   }
   function artNote(msg) {
@@ -767,8 +898,24 @@
     });
   }
   function paintArt(elm, art) {
+    if (art && art.pending) {
+      elm.style.backgroundImage = 'none';
+      elm.style.backgroundSize = 'cover';
+      elm.setAttribute('data-pending', art.pending);
+      elm.classList.add('pending');
+      return;
+    }
+    elm.classList.remove('pending');
+    elm.removeAttribute('data-pending');
     elm.style.backgroundImage = 'url("' + art.url + '")';
     elm.style.backgroundSize = art.fit;
+  }
+  function pendingFor(rel, art) {
+    var im = art && artCache[art.url];
+    var key = '';
+    Object.keys(PENDING_ART).forEach(function (k) { if (rel && rel.indexOf('/' + k + '-') >= 0) key = k; });
+    if (key && im && im._bad) return PENDING_ART[key];
+    return '';
   }
   /* 预热同编号的另一方向图,转屏时立即能换 */
   function warmOther(art) {
@@ -788,31 +935,59 @@
   /* 转屏/手动切换横竖后,给当前屏的背景按新方向重新取图 */
   function refreshOrientArt() {
     if (curScreen === 'title') setTitleBg();
-    else if (curScreen === 'game') { if (el.bgLayer && el.bgLayer._curSrc) setBg(el.bgLayer._curSrc); }
+    else if (curScreen === 'game') { if (el.bgLayer && el.bgLayer._curSrc) setBg(el.bgLayer._curSrc, viewFor(S && node(S.nodeId), phase)); }
     else if (curScreen === 'ending' && el.endingArt && el.endingArt._curSrc) setEndingArt(el.endingArt._curSrc);
   }
 
-  /* 游戏场景背景: rel=剧情里的原图路径;同一场景只是方向变了时不重播淡出淡入 */
-  function setBg(rel) {
-    var same = !!rel && el.bgLayer._curSrc === rel;
-    el.bgLayer._curSrc = rel || null;
-    var tok = el.bgLayer._artTok = (el.bgLayer._artTok || 0) + 1;
-    if (!rel) { // 没有背景的节点(结局屏自带整图): 淡出后清空
-      el.bgLayer.classList.add('fade-out');
-      setTimeout(function () { if (tok === el.bgLayer._artTok) { el.bgLayer.style.backgroundImage = 'none'; el.bgLayer.classList.remove('fade-out'); } }, 340);
-      return;
-    }
-    if (!same) el.bgLayer.classList.add('fade-out');           // 场景切换淡出淡入(旧版规则保留)
-    var t0 = Date.now();
+  /* 第六轮: 双层交叉淡化。旧图留在下层一直可见, 新图预载完成后在上层淡入;
+   * 不再先把唯一背景淡到透明, 因此加载/换场中间不会露深色底。 */
+  function ensureBgLayers() {
+    if (el.bgUnder) return;
+    var under = document.createElement('div');
+    under.id = 'bg-layer-under'; under.className = 'bg-layer'; under.setAttribute('aria-hidden', 'true');
+    under.style.opacity = '0'; under.style.zIndex = '1';
+    el.bgLayer.parentNode.insertBefore(under, el.bgLayer);
+    el.bgUnder = under;
+  }
+  function paintBgLayer(layer, art, view) {
+    layer._art = art;
+    paintArt(layer, art);
+    paintFrame(layer, view);
+  }
+  function setBg(rel, view) {
+    ensureBgLayers();
+    el.bgLayer._curSrc = rel || null; // 对外状态仍是"当前应显示的剧情图"; 方向切换据此重取
+    var tok = ++bgSeq;
+    if (!rel) return; // 无图节点(结局)保留下层旧画面, 结局自有整屏图覆盖
+    var same = !!(bgActive && bgActive._curSrc === rel);
     resolveAndLoad(rel, function (art) {
-      if (tok !== el.bgLayer._artTok) return;                   // 期间又切了场景: 这次作废
+      if (tok !== bgSeq) return; // 连续切图只接受最后一次
+      var pending = pendingFor(rel, art);
+      if (pending) art = { url: art.url, fit: 'cover', key: art.key, orient: art.orient, pending: pending };
       warmOther(art);
-      var wait = same ? 0 : Math.max(0, 340 - (Date.now() - t0)); // 等 .34s 淡出走完再换图
+      if (same) { // 同一路径仅方向重解析: 原地瞬时更新, 不闪
+        paintBgLayer(bgActive, art, view);
+        bgActive._curSrc = rel;
+        bgActive.style.opacity = '1'; bgActive.style.zIndex = '2';
+        return;
+      }
+      var old = bgActive;
+      var next = old === el.bgLayer ? el.bgUnder : el.bgLayer;
+      next._curSrc = rel;
+      paintBgLayer(next, art, view);
+      if (!old) { // 首次进入: 没有旧图可保留
+        next.style.zIndex = '2'; next.style.opacity = '1'; bgActive = next; return;
+      }
+      // 先确保候选层透明并置于旧图之上, 再触发已有的 .34s opacity 过渡。
+      next.style.opacity = '0'; next.style.zIndex = '3';
+      void next.offsetWidth;
+      next.style.opacity = '1';
+      bgActive = next;
       setTimeout(function () {
-        if (tok !== el.bgLayer._artTok) return;
-        paintArt(el.bgLayer, art);
-        el.bgLayer.classList.remove('fade-out');
-      }, wait);
+        if (tok !== bgSeq || next !== bgActive) return;
+        old.style.opacity = '0'; old.style.zIndex = '1'; // 此时新图已完全不透明
+        next.style.zIndex = '2';
+      }, 360);
     });
   }
 
@@ -840,6 +1015,10 @@
 
   function startTyping() {
     var line = currentLine();
+    var vn0 = currentNode();
+    syncView(vn0, 'typing');
+    recordBacklog({ key: 'L|' + S.nodeId + '|' + S.lineIndex, kind: 'line', nodeId: S.nodeId, lineIndex: S.lineIndex, chapterId: S.chapterId, who: line.who || 'narrator', text: line.text || '' });
+    recordStep();
     el.speaker.textContent = speakerName(line.who);
     el.text.textContent = '';
     el.advanceHint.classList.remove('show');
@@ -874,7 +1053,7 @@
     if (phase !== 'lineComplete') return;
     var n = currentNode();
     S.lineIndex++;
-    if (S.lineIndex < (n.lines || []).length) { auSfx('sfx-page'); var lb = n.lineBg && n.lineBg[S.lineIndex]; if (lb) setBg(lb); startTyping(); return; }
+    if (S.lineIndex < (n.lines || []).length) { auSfx('sfx-page'); setBg(bgFor(n, S.lineIndex)); startTyping(); return; }
     el.advanceHint.classList.remove('show');
     auSfx('sfx-page');
     if ((n.choices || []).length) { showChoices(n); return; }
@@ -951,6 +1130,7 @@
 
   function showChoices(n) {
     phase = 'choices';
+    syncView(n, 'choices');
     el.dialogue.classList.add('hidden'); // 江月#5: 选项出现时隐藏空对话框和"点击继续"
     el.choices.classList.add('card-mode');
     el.choices.innerHTML = '';
@@ -984,6 +1164,7 @@
     stopCountdownSfx();
     stopTimer();
     pushHistorySnapshot(); // 选择前压快照(若进入时已压且顶部相同则去重跳过)
+    recordBacklog({ key: 'C|' + n.id + '|' + n.choices.indexOf(c) + '|' + c.target, kind: 'choice', nodeId: n.id, lineIndex: S.lineIndex, chapterId: S.chapterId, who: '', text: c.text || '' });
     applyEffects(c.effects, true); // 带飘字+数值音效
     if (c.setFlags) for (var f in c.setFlags) S.flags[f] = c.setFlags[f];
     // 选项级语音(江月第三轮: 走到该台词才播,如终局告白句)
@@ -1061,6 +1242,7 @@
     var played = Array.isArray(snap.voicePlayed) ? snap.voicePlayed.slice() : [];
     (S.voicePlayed || []).forEach(function (f) { if (typeof f === 'string' && played.indexOf(f) < 0) played.push(f); });
     S.voicePlayed = played;
+    stepStack = []; // 放弃的分支不得留在"上一句"里
     el.chapterLabel.textContent = chapterTitle(snap.chapterId);
     updateStatsPanel();
     enterNode(snap.nodeId, { skipEnterEffects: true, noPushHistory: true }); // 恢复入口: 不重放enterEffects、不重压栈
@@ -1069,6 +1251,7 @@
   function updateRewindBtn() {
     el.btnRewind.disabled = !canRewind();
     el.btnRewind.textContent = '回溯到上一岔路' + (S && S.history.length ? '(' + S.history.length + ')' : '');
+    if (el.btnPrevLine) el.btnPrevLine.disabled = !(S && stepStack.length > 1 && (phase === 'typing' || phase === 'lineComplete') && !timerState);
   }
 
   /* ---------------- 结局 ---------------- */
@@ -1168,6 +1351,8 @@
   /* ---------------- 状态装载 ---------------- */
   function loadState(st) {
     S = st;
+    stepStack = [];
+    suppressStepPush = false;
     if (!S.voicePlayed) S.voicePlayed = [];
     closeAllOverlays();
     showScreen('game');
@@ -1179,6 +1364,8 @@
 
   function newGame() {
     var st = story();
+    stepStack = [];
+    suppressStepPush = false;
     S = {
       nodeId: st.startNode,
       lineIndex: 0,
@@ -1263,7 +1450,7 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        var openOv = ['menu-overlay', 'slots-overlay', 'gallery-overlay', 'settings-overlay', 'confirm-overlay'].filter(function (id) { return !$(id).classList.contains('hidden'); });
+        var openOv = ['menu-overlay', 'slots-overlay', 'gallery-overlay', 'settings-overlay', 'confirm-overlay', 'log-overlay'].filter(function (id) { return !$(id).classList.contains('hidden'); });
         if (openOv.length) closeAllOverlays();
         else if (phase === 'typing' || phase === 'lineComplete' || phase === 'choices') openMenu();
         return;
@@ -1349,6 +1536,8 @@
         else if (act === 'save') { slotsMode = 'save'; renderSlots(); openOverlay('slots-overlay'); }
         else if (act === 'load') { slotsMode = 'load'; renderSlots(); openOverlay('slots-overlay'); }
         else if (act === 'rewind') { closeOverlay('menu-overlay'); doRewind(); }
+        else if (act === 'prev-line') { closeOverlay('menu-overlay'); goBackOneLine(); }
+        else if (act === 'backlog') { renderBacklog(); openOverlay('log-overlay'); }
         else if (act === 'gallery') { renderGallery(); openOverlay('gallery-overlay'); }
         else if (act === 'settings') { applyAudioSettings(); openOverlay('settings-overlay'); }
         else if (act === 'totitle') { closeAllOverlays(); showScreen('title'); phase = 'title'; refreshContinueBtn(); }
@@ -1362,6 +1551,7 @@
         if (act === 'close-slots') closeOverlay('slots-overlay');
         else if (act === 'close-gallery') closeOverlay('gallery-overlay');
         else if (act === 'close-settings') closeOverlay('settings-overlay');
+        else if (act === 'close-log') closeOverlay('log-overlay');
       });
     });
 
@@ -1413,6 +1603,7 @@
       btnStats: $('btn-stats'),
       btnMenu: $('btn-menu'),
       btnRewind: $('btn-rewind'),
+      btnPrevLine: $('btn-prev-line'),
       btnContinue: $('btn-continue'),
       slotList: $('slot-list'),
       slotsTitle: $('slots-title'),
@@ -1433,10 +1624,13 @@
       confirmMsg: $('confirm-msg'),
       setMusic: $('set-music'),
       setSfx: $('set-sfx'),
-      setVoice: $('set-voice')
+      setVoice: $('set-voice'),
+      logList: $('log-list'),
+      logCount: $('log-count')
     };
     if (!window.STORY) { toast('剧情数据 story.js 未加载', 5000); return; }
     auLoadSettings();
+    loadBacklog();
     loadOrient();
     validateStory();
     bindEvents();
@@ -1446,6 +1640,8 @@
     refreshContinueBtn();
     showScreen('title');
     phase = 'title';
+    // 结局图预先解码: 进入任一结局时不会先露深色底。
+    Object.keys(story().endings || {}).forEach(function (id) { var e = story().endings[id]; if (e && e.img) resolveAndLoad(e.img, function () {}); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
@@ -1459,10 +1655,16 @@
     get screen() { return curScreen; },
     get landscape() { return isLandscape(); },
     get art() { return { bundleKeys: Object.keys(BUNDLE).length, notes: artNotes.slice(), bg: el.bgLayer ? el.bgLayer._curSrc : null }; },
+    get backlog() { return JSON.parse(JSON.stringify(backlog)); },
+    get steps() { return stepStack.slice(); },
+    get bgLayers() { return { active: bgActive ? bgActive.id || 'bg-layer' : null, upper: el.bgLayer ? { opacity: getComputedStyle(el.bgLayer).opacity, src: el.bgLayer._curSrc } : null, under: el.bgUnder ? { opacity: getComputedStyle(el.bgUnder).opacity, src: el.bgUnder._curSrc } : null }; },
+    goBackOneLine: goBackOneLine,
+    renderBacklog: renderBacklog,
     trace: { sfx: [], voice: [] },
     goto: function (id) {
       var n = node(id);
       if (!n) return false;
+      stepStack = []; suppressStepPush = false;
       S = {
         nodeId: id, lineIndex: 0,
         stats: { affection: 50, courage: 50, bestie: 50, sidechar: 30 },

@@ -30,6 +30,7 @@ window.addNodes({
   /* 02-教室初见(正式作为同学打招呼;立绘39男主校服) */
   c2_n02: {
     id: 'c2_n02', chapterId: 'ch02', bg: 'assets/img/round4/02-后座这么巧-横.webp',
+    view: { normal: { scale: 1.16, x: 0, y: -9 }, choices: { scale: 1.24, x: 0, y: -20, portrait: { scale: 1.14, y: -12 } } },
     amb: 'classroom', voiceOnLine: [{ line: 2, file: 'voice-ch2-1' }],
     lines: [
       { who: 'narrator', text: '前座转过身来，果然正是他。晨光落在课桌上，他手里还转着笔。' },
@@ -80,6 +81,7 @@ window.addNodes({
   /* 03-走廊撞作业本(CP4) */
   c2_n05: {
     id: 'c2_n05', chapterId: 'ch02', bg: 'assets/img/round4/05-撞散作业本-横.webp',
+    view: { choices: { scale: 1.25, x: 0, y: -26, portrait: { scale: 1.06, y: -4 } } },
     lines: [
       { who: 'narrator', text: '“哗啦——”作业本像受惊的鸟一样散了一地，她也被撞得一个踉跄。' },
       { who: 'narrator', text: '裴洲蹲下去帮她捡，手臂和她的一同伸出去，又同时缩回来。' },
@@ -102,6 +104,7 @@ window.addNodes({
   /* 53-前后座传纸条(CP5) */
   c2_n06: {
     id: 'c2_n06', chapterId: 'ch02', bg: 'assets/img/round4/06-前后座传纸条-横.webp',
+    view: { choices: { scale: 1.14, x: 0, y: -8 } },
     amb: 'classroom',
     lines: [
       { who: 'narrator', text: '从那天起，班里兴起了一阵歪风——前座后座之间传纸条。' },
@@ -213,8 +216,7 @@ window.addNodes({
   c2_n12: {
     id: 'c2_n12', chapterId: 'ch02', bg: 'assets/img/round4/13-借笔记特写-横.webp',
     lines: [
-      { who: 'narrator', text: '阮栀上周化学笔记没记全，正对着空白抓头发。' },
-      { who: 'narrator', text: '一本笔记本忽然推到她桌角——裴洲的字，工整得像印刷体，重点还标了颜色。' },
+      { who: 'narrator', text: '阮栀上周化学笔记没记全，正对着没补完的本子发愁时，一本写满重点的笔记本被推到了她手边——裴洲的字，工整得像印刷体，颜色也标得清清楚楚。' },
       { who: 'hero', text: '“借你。看完还我，别折角。”' },
       { who: 'narrator', text: '页脚有一小块被涂改过的痕迹，像是随手画过什么，又擦掉了。' }
     ],
@@ -281,9 +283,9 @@ window.addNodes({
   c2_n16: {
     id: 'c2_n16', chapterId: 'ch02', bg: 'assets/img/round4/17-草稿纸火烧云-横.webp', type: 'chapterEnd',
     lines: [
-      { who: 'narrator', text: '晚上，阮栀打开书包整理明天要交的作业。' },
-      { who: 'narrator', text: '一张不属于她的草稿纸从笔记本里滑了出来——上面画着半朵火烧云，笔触很生疏，像是照着什么东西描的。' },
-      { who: 'narrator', text: '云的旁边，有两个很小很小的字：阮栀。' },
+      { who: 'narrator', text: '晚上，阮栀打开书包整理明天要交的作业，一张不属于她的草稿纸忽然滑了出来——上面画着半朵火烧云，旁边还有两个很小的字：阮栀。' },
+      { who: 'narrator', text: '她一下捂住嘴，愣愣地看着那半朵笔触生疏的云。' },
+      { who: 'narrator', text: '云像是照着什么东西描的。旁边那两个字很小，却一笔一画写得极认真。' },
       { who: 'heroine', text: '他什么时候……把我写进了草稿纸的角上。' }
     ],
     hookText: '半朵火烧云，两个很小的字。而下周就是运动会——听说，裴洲一口气报了三项。',

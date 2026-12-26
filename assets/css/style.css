@@ -351,3 +351,25 @@ body.stage-portrait #screen-title .title-menu .btn{height:6vh;min-height:44px;pa
   #screen-title .title-menu-wrap{bottom:1vh;}
   #screen-title .title-menu .btn{height:44px;}
 }
+
+/* ================= 第六轮: 对话回顾浮层(仅新增, 不参与横竖主布局) ================= */
+.log-box{display:flex;flex-direction:column;max-height:86vh;}
+.log-list{flex:1 1 auto;min-height:120px;max-height:56vh;overflow-y:auto;overscroll-behavior:contain;
+  margin:0 0 14px;padding:4px 6px 4px 2px;text-align:left;background:rgba(255,255,255,.46);
+  border:1px solid rgba(212,190,202,.55);border-radius:12px;}
+.log-entry{padding:9px 12px;margin:5px 4px;border-radius:10px;background:rgba(255,250,252,.8);
+  border-left:3px solid #e4a9bb;box-shadow:0 2px 7px rgba(90,60,80,.06);}
+.log-entry.choice{border-left-color:#78bfa0;background:rgba(241,250,246,.88);}
+.log-meta{font-size:11px;line-height:1.5;color:#a08997;letter-spacing:.3px;}
+.log-who{display:inline-block;font-size:12px;font-weight:700;line-height:1.55;color:#a44b6c;margin-top:2px;}
+.log-entry.choice .log-who{color:#43896c;}
+.log-text{font-size:14px;line-height:1.8;color:#443640;white-space:pre-wrap;margin-top:2px;overflow-wrap:anywhere;}
+.log-empty{padding:30px 12px;text-align:center;font-size:14px;color:#a4939f;}
+
+/* 第六轮手动档位扩展到10个: 存档浮层改为内部滚动, 关闭按钮随列表末尾排列, 不悬浮盖住档位文字。 */
+#slots-overlay .overlay-box > .btn-ghost{position:static;}
+
+/* 待江月供图的节点: 只显示诚实的占位说明, 不拿旧图顶替, 不算验收通过。 */
+.bg-layer.pending{background-color:#3b2f40;background-image:radial-gradient(circle at 30% 20%,#6f5369 0,transparent 55%),linear-gradient(145deg,#51405a,#30283b);}
+.bg-layer.pending::before{content:attr(data-pending);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:16vh 8vw 26vh;text-align:center;color:#ffe8c9;font-size:clamp(15px,2.2vw,22px);line-height:1.9;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.35);}

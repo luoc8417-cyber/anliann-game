@@ -14,12 +14,12 @@ window.addNodes({
 
   /* 76-闺蜜打气(CP1) */
   c7_n01: {
-    id: 'c7_n01', chapterId: 'ch07', bg: 'assets/img/76.webp',
+    id: 'c7_n01', chapterId: 'ch07', bg: 'assets/img/round4/01-明天不想再错过-横.webp',
     amb: 'milkytea',
     lines: [
       { who: 'narrator', text: '高二，就这样悄悄过去了。高三——在没人察觉的时候，开了场。告白季，一年里最让人期待、又最让人发怵的时节。' },
-      { who: 'narrator', text: '奶茶店里，苏糖把一支笔拍在桌上，像军师拍作战地图。' },
-      { who: 'bestie', text: '“听好了阮栀军师：第一，礼物；第二，信；第三，时机。三样齐了，再去天台——”' },
+      { who: 'narrator', text: '夜里，阮栀站在窗前，手机在掌心亮了起来。是苏糖打来的语音。' },
+      { who: 'bestie', text: '“听好了，阮栀军师：第一，礼物；第二，信；第三，时机。三样齐了，再去天台——”' },
       { who: 'bestie', text: '“你去年欠我的那顿奶茶，就用好消息抵吧。”' }
     ],
     choices: [
@@ -48,13 +48,13 @@ window.addNodes({
   c7_n03: {
     id: 'c7_n03', chapterId: 'ch07', bg: 'assets/img/round4/02-写告白信停笔-横.webp',
     lines: [
-      { who: 'narrator', text: '台灯下，包装纸的边角料堆了一小堆。苏糖织毛衣一样地盯着她包礼物。' },
+      { who: 'narrator', text: '台灯下，包装纸的边角料堆了一小堆，信纸却在桌上摊了许久。苏糖发来的消息一条接一条地追过来。' },
       { who: 'bestie', text: '“信呢？信呢？光有礼物没信，那是行贿，不是告白。”' },
       { who: 'heroine', text: '写什么好呢。“见字如面”太老派，“在吗”又太没出息……' }
     ],
     choices: [
       { text: '“信……到时候当面说，行不行？”（挠头）', target: 'c7_n04', effects: [{ stat: 'bestie', delta: 2 }, { flag: 'letter_skip', value: true }] },
-      { text: '写。把快两年没敢说的话，都放进信封', target: 'c7_n04', effects: [{ stat: 'courage', delta: 5 }, { flag: 'letter_written', value: true }] },
+      { text: '写。把两年多没敢说的话，都放进信封', target: 'c7_n04', effects: [{ stat: 'courage', delta: 5 }, { flag: 'letter_written', value: true }] },
       { text: '先写个草稿，改三遍再誊清', target: 'c7_n04', effects: [{ stat: 'courage', delta: 3 }, { flag: 'letter_draft', value: true }] }
     ]
   },
@@ -65,7 +65,7 @@ window.addNodes({
     lines: [
       { who: 'narrator', text: '笔尖落在纸上的那一刻，心跳比笔尖还快。' },
       { who: 'narrator', text: '“裴洲：见字如面。其实这封信，我写了整整一个学期——从借出去的错题本那一页开始。”' },
-      { who: 'narrator', text: '苏糖凑过来看了一眼，猛地捂住嘴，眼睛瞪得溜圆。' }
+      { who: 'narrator', text: '她把刚写下的句子拍给苏糖。过了一会儿，手机猛地震起来，一连串感叹号几乎要跳出屏幕。' }
     ],
     choices: [
       { text: '继续写，写到他看懂为止', target: 'c7_n05', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 3 }, { flag: 'letter_deep', value: true }] },
@@ -96,34 +96,34 @@ window.addNodes({
     id: 'c7_n06', chapterId: 'ch07', bg: 'assets/img/round4/10-星空天台许愿-横.webp',
     heart: true,
     lines: [
-      { who: 'narrator', text: '告白季的第一个傍晚，天台。晚霞把云烧得和记忆里那枚挂坠一个颜色。' },
-      { who: 'narrator', text: '手机震了一下。是他：“上天台。有东西给你。”' },
-      { who: 'heroine', text: '他也在紧张。可是——可是我现在，上去吗？万一、万一我还没准备好……' }
+      { who: 'narrator', text: '告白季的第一个夜晚，天台。深蓝的夜空里，星星和远处的灯火连成一片。' },
+      { who: 'narrator', text: '他坐在她身旁，望着远处的灯海，声音比平时轻：“有样东西想给你。”' },
+      { who: 'heroine', text: '他也在紧张。可是——可是我现在，要听吗？万一、万一我还没准备好……' }
     ],
     choices: [
-      { text: '回：“天台见。”然后深呼吸，数到三', target: 'c7_n07', effects: [{ stat: 'courage', delta: 5 }, { flag: 'went_rooftop', value: true }] },
-      { text: '推开天台的门，走出去', target: 'c7_n07',
+      { text: '把呼吸放轻，数到三，轻轻“嗯”了一声', target: 'c7_n07', effects: [{ stat: 'courage', delta: 5 }, { flag: 'went_rooftop', value: true }] },
+      { text: '抬起头，直直看向他的眼睛', target: 'c7_n07',
         effects: [{ stat: 'courage', delta: 8 }, { stat: 'affection', delta: 4 }, { flag: 'went_rooftop', value: true }],
          },
-      { text: '先回消息：“等我两分钟。”（在楼梯间把呼吸调匀）', target: 'c7_n07', effects: [{ stat: 'courage', delta: 4 }, { flag: 'went_rooftop', value: true }] },
-      { text: '还是没底，回：“……有点困，明天再说？”', target: 'c7_n06t', effects: [{ stat: 'courage', delta: -2 }] }
+      { text: '先说：“等一下，让我把想说的话理清。”', target: 'c7_n07', effects: [{ stat: 'courage', delta: 4 }, { flag: 'went_rooftop', value: true }] },
+      { text: '低下头，把已经到嘴边的话又咽了回去', target: 'c7_n06t', effects: [{ stat: 'courage', delta: -2 }] }
     ]
   },
   c7_n06t: {
     id: 'c7_n06t', chapterId: 'ch07', bg: 'assets/img/round4/10-星空天台许愿-横.webp',
     lines: [
-      { who: 'narrator', text: '她盯着那个“上天台”看了很久很久，久到晚霞塌成了夜色。' },
-      { who: 'narrator', text: '最后回的是：“……有点困，明天再说？”下楼的时候，每一步都在后悔。' },
-      { who: 'heroine', text: '明天。还有明天。——可告白季，没有那么多明天。' }
+      { who: 'narrator', text: '她张了张嘴，最后只小声说：“……等一下，我还没准备好。”' },
+      { who: 'narrator', text: '他没有催，只把目光移回远处的灯火。夜风很轻，两人的心跳却一下比一下响。' },
+      { who: 'heroine', text: '有些话，总要有人先开口。' }
     ],
     next: 'c7_n07'
   },
 
   /* 77-挂坠来历揭晓(CP7 隐藏判定) */
   c7_n07: {
-    id: 'c7_n07', chapterId: 'ch07', bg: 'assets/img/round4/12-挂坠来历揭晓-横.webp',
+    id: 'c7_n07', chapterId: 'ch07', lineBg: { 2: 'assets/img/round4/12-挂坠来历揭晓-横.webp' }, bg: 'assets/img/round4/10-星空天台许愿-横.webp',
     lines: [
-      { who: 'narrator', text: '天台上，晚风把晚霞吹成温柔的紫。他靠在栏杆边，手里捏着一个小盒子。' },
+      { who: 'narrator', text: '夜色里，天台上的晚风微凉。他坐在她身旁，手里捏着一个小盒子。' },
       { who: 'hero', text: '“环扣。上次说给你配的。”盒子递过来，他忽然又开口，“——其实，看见你这枚挂坠的时候，我就想起来一件事。”' },
       { who: 'narrator', text: '裴洲把她的挂坠举起来，指尖停在环扣那道裂痕旁。' },
       { who: 'hero', text: '“这个环扣的裂……三年前，是我弄裂的。”' },
@@ -163,7 +163,7 @@ window.addNodes({
 
   /* 章末钩子(39-立绘-男主校服 人物卡) */
   c7_n09: {
-    id: 'c7_n09', chapterId: 'ch07', bg: 'assets/img/round4/14-清晨校门钩子-横.webp', type: 'chapterEnd',
+    id: 'c7_n09', chapterId: 'ch07', bg: 'assets/img/round4/11-藏信身后-横.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '下天台的时候，他把那枚新环扣塞回她手心，很轻地说：' },
       { who: 'hero', text: '“毕业礼那天。我把挂坠的事，还有——我的答案，都带来。”' },
@@ -185,24 +185,24 @@ window.addNodes({
 ,
   /* 藏信身后(最终整合包倒计时提案新增;第七章对照表 11) */
   c7_n11: {
-    id: 'c7_n11', chapterId: 'ch07', bg: 'assets/img/round4/11-藏信身后-横.webp',
+    id: 'c7_n11', chapterId: 'ch07', bg: 'assets/img/round4/14-清晨校门钩子-横.webp',
     lines: [
-      { who: 'narrator', text: '第二天清晨，阮栀把告白信藏到身后。裴洲看了看她，又看向她身后露出的一角信封。' },
-      { who: 'hero', text: '“你明天……是不是有话要说？”' },
-      { who: 'heroine', text: '“没、没有！”' },
+      { who: 'narrator', text: '第二天清晨，阮栀抱着告白信和礼物走向校门。裴洲已经等在樱花树下，目光落在她怀里的信封上。' },
+      { who: 'hero', text: '“你昨天……是不是有话要说？”他问得很轻。' },
+      { who: 'heroine', text: '“没、没有！”她下意识把信往怀里收了收。' },
       { who: 'hero', text: '“好。那我也把想说的话，留到明天。”' },
       { who: 'heroine', text: '（完了。他肯定看见信了……）' }
     ],
     choices: [
       { text: '把信递出来：“好吧，我是有话想说。”', target: 'c7_n09', effects: [{ stat: 'courage', delta: 4 }] },
-      { text: '把信藏得更紧：“明天再说！”', target: 'c7_n09', effects: [{ stat: 'affection', delta: 2 }] },
+      { text: '把信往怀里收紧：“明天再说！”', target: 'c7_n09', effects: [{ stat: 'affection', delta: 2 }] },
       { text: '低下头，没能回答', target: 'c7_n11t', effects: [{ stat: 'courage', delta: -2 }], timer: { sec: 20, timeoutTarget: 'c7_n11t', effects: [{ stat: 'courage', delta: -2 }] } }
     ],
     next: 'c7_n09'
   },
   /* 藏信身后·超时犹豫节点 */
   c7_n11t: {
-    id: 'c7_n11t', chapterId: 'ch07', bg: 'assets/img/round4/11-藏信身后-横.webp',
+    id: 'c7_n11t', chapterId: 'ch07', bg: 'assets/img/round4/14-清晨校门钩子-横.webp',
     lines: [
       { who: 'narrator', text: '她攥紧信封，最后只摇了摇头。那句话，还是留到了明天。' },
       { who: 'hero', text: '“没关系。明天我会等你。”' }

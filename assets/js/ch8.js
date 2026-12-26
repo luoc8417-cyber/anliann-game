@@ -41,7 +41,7 @@ window.addNodes({
     choices: [
       { text: '鼓足勇气，站到……他旁边（后排空位）', target: 'c8_n02', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }, { flag: 'photo_beside_him', value: true }] },
       { text: '抢中间！ “班级C位，非我莫属！”（破罐破摔式外向）', target: 'c8_n02', effects: [{ stat: 'courage', delta: 5 }, { stat: 'bestie', delta: 2 }] },
-      { text: '站到苏糖身边，把那个“空位”留给付假的同学', target: 'c8_n02', effects: [{ stat: 'bestie', delta: 4 }] }
+      { text: '站到苏糖身边，把那个“空位”留给请假的同学', target: 'c8_n02', effects: [{ stat: 'bestie', delta: 4 }] }
     ]
   },
 
@@ -50,7 +50,7 @@ window.addNodes({
     id: 'c8_n02', chapterId: 'ch08', bg: 'assets/img/round4/11-毕业抛帽-横.webp',
     lines: [
       { who: 'narrator', text: '抛帽的瞬间，所有人的帽子一起升空，像一群终于出笼的鸟。' },
-      { who: 'narrator', text: '有人喊“前程似锦”，有人喊“毕业快乐”，有人哭着抱住了同桌。' },
+      { who: 'narrator', text: '有人喊“前程似锦”，有人喊“毕业快乐”，有人哭着抱住了身旁的同学。' },
       { who: 'heroine', text: '帽子飞出去之前，我好像听见有人在喊我的名字……' }
     ],
     choices: [
@@ -62,10 +62,10 @@ window.addNodes({
 
   /* 36-变体:合影之后(CP4 苏糖告别) */
   c8_n03: {
-    id: 'c8_n03', chapterId: 'ch08', bg: 'assets/img/89.webp',
+    id: 'c8_n03', chapterId: 'ch08', bg: 'assets/img/round6/r6-ch08-sutang-soda-landscape.webp',
     lines: [
-      { who: 'narrator', text: '抛帽的喧腾还没落下去，苏糖就在操场边上等着她了，手里攥着两瓶汽水。' },
-      { who: 'bestie', text: '“十年了，毕业快乐。”她把一瓶塞过来，“——认识你，是我这辈子最赚的买卖。”' }
+      { who: 'narrator', text: '抛帽的喧腾还没落下去，苏糖已经拉着她在操场边坐下。她变戏法似的递来两瓶汽水，两人一人一瓶举在手里。' },
+      { who: 'bestie', text: '“十年了，毕业快乐。来，碰一个——”苏糖把手中的瓶子举高，笑得眼睛都弯了，“认识你，是我这辈子最赚的买卖。”' }
     ],
     choices: [
       { text: '“彼此彼此。以后谁欺负你，报我的名字。”（碰瓶）', target: 'c8_n04', effects: [{ stat: 'bestie', delta: 6 }] },
@@ -76,14 +76,14 @@ window.addNodes({
 
   /* 人物卡(42-立绘-男主朋友·顾野)(CP5 配角线收束) */
   c8_n04: {
-    id: 'c8_n04', chapterId: 'ch08', bg: 'assets/img/round4/12-校门口回望-横.webp', type: 'card',
+    id: 'c8_n04', chapterId: 'ch08', bg: 'assets/img/round6/r6-ch08-guye-gate-landscape.webp',
     lines: [
-      { who: 'narrator', text: '校门口，顾野靠在自行车上等她，手里晃着一串钥匙扣。' },
-      { who: 'sidechar', text: '“挂坠女孩。毕业快乐。”他把钥匙扣扔过来，“筹备委的编外人员，转正礼。”' },
-      { who: 'sidechar', text: '“替我谢谢那朵云。”他跨上车，骑出去两步，又回头喊，“——裴洲在校门口等你！他攥了半小时的东西了！”' }
+      { who: 'narrator', text: '校门口，顾野跨在自行车上等她，指间勾着挂坠的链环，链下轻轻晃着一枚小小的陶瓷兔挂坠。' },
+      { who: 'sidechar', text: '“挂坠女孩。毕业快乐。”他把那枚陶瓷兔挂坠递到她面前，“筹备委的编外人员，转正礼。”' },
+      { who: 'sidechar', text: '“替我谢谢那朵云。”他脚下一蹬，骑出去两步，又回头喊，“——裴洲在校门口等你！他攥了半小时的东西了！”' }
     ],
     choices: [
-      { text: '郑重鞠躬：“这快两年，多谢关照。”（然后狂奔）', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 5 }, { stat: 'courage', delta: 3 }] },
+      { text: '郑重鞠躬：“这两年多，多谢关照。”（然后狂奔）', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 5 }, { stat: 'courage', delta: 3 }] },
       { text: '回头喊：“顾野——下次奶茶，你请！”', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 4 }, { stat: 'bestie', delta: 1 }] },
       { text: '“知情者先生，回见！”挥手，朝校门口跑', target: 'c8_n05', effects: [{ stat: 'sidechar', delta: 6 }, { stat: 'courage', delta: 4 }] }
     ]
@@ -91,15 +91,17 @@ window.addNodes({
 
   /* 79-牵手背影(CP6 毕业日的路) */
   c8_n05: {
-    id: 'c8_n05', chapterId: 'ch08', bg: 'assets/img/round4/09-牵手背影樱花道-横.webp',
+    id: 'c8_n05', chapterId: 'ch08', bg: 'assets/img/round6/r6-ch08-hands-before-touch-landscape.webp',
+    // 只有在四个选项出现时把背景上移, 让两人将接未接的手露出按钮上沿; 对白态保留原构图与头脸。
+    view: { choices: { scale: 1.22, x: 0, y: -25, portrait: { scale: 1.19, y: -19 } } },
     lines: [
-      { who: 'narrator', text: '校门口，夕阳把两个人的影子拉得很长。他手里捏着一个明显包好的东西，站得笔直。' },
-      { who: 'narrator', text: '谁都没先说话。走了半条街，他的手忽然伸过来，袖口蹭着袖口——像三年前那把伞下，隔着一个肩膀的距离。' },
+      { who: 'narrator', text: '樱花簌簌地落。两个人并肩走在校园里的花树下，谁都没有先开口。' },
+      { who: 'narrator', text: '他的手垂在身侧，她的手也垂着。袖口偶尔相擦，指尖与指尖之间只隔着一点风——像两年前那把伞下，隔着一个肩膀的距离。' },
       { who: 'heroine', text: '这次，还要再让它“刚好擦过”吗。' }
     ],
     choices: [
       { text: '装作没感觉到，但耳朵已经红透了', target: 'c8_n06', effects: [{ stat: 'affection', delta: 3 }] },
-      { text: '反手，把那只手握住。', target: 'c8_n06', effects: [{ stat: 'courage', delta: 8 }, { stat: 'affection', delta: 5 }, { flag: 'held_hand', value: true }] },
+      { text: '反手，把那只手握住。', target: 'c8_n06_held', effects: [{ stat: 'courage', delta: 8 }, { stat: 'affection', delta: 5 }, { flag: 'held_hand', value: true }] },
       { text: '把手背到身后，故意快走两步', target: 'c8_n06', effects: [{ stat: 'courage', delta: 1 }, { flag: 'hid_hand', value: true }] },
       { text: '把手缩进袖口：“等拆完信再说。”（把牵手的时机推迟）', target: 'c8_n05_induced', effects: [{ stat: 'affection', delta: -2 }, { stat: 'courage', delta: 1 }], decoy: true }
     ]
@@ -112,7 +114,23 @@ window.addNodes({
     lines: [
       { who: 'narrator', text: '他带她来的地方，是校园里那棵老樱花树。花瓣落得像粉色的雪。' },
       { who: 'narrator', text: '他把攥了半小时的东西递过来——是一封信。信封上写着：「给阮栀，以及她的挂坠」。' },
-      { who: 'hero', text: '“毕业礼那天，我要把挂坠的事，还有——”他深吸一口气，“——我的答案，都带来。”' }
+      { who: 'hero', text: '“毕业礼之前我答应过你——挂坠的事，还有我的答案，今天都带来了。”他深吸一口气。' }
+    ],
+    choices: [
+      { text: '接过信，也把自己准备了整个告白季的东西递过去', target: 'c8_n07', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }] },
+      { text: '“先、先拆你的！我紧张得手抖。”（笑着后退半步）', target: 'c8_n07', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 2 }] },
+      { text: '安静地站好，看着他的眼睛', target: 'c8_n07', effects: [{ stat: 'affection', delta: 3 }] }
+    ]
+  },
+
+  /* 第六轮分支奖励图: 只有玩家点"反手，把那只手握住"才进入这里; 其他态度继续用 c8_n06 的未牵手图。 */
+  c8_n06_held: {
+    id: 'c8_n06_held', chapterId: 'ch08', bg: 'assets/img/round4/09-牵手背影樱花道-横.webp',
+    heart: true,
+    lines: [
+      { who: 'narrator', text: '她反手把那只手握住。他愣了一下，随即牵紧，带着她慢慢走向校园里那棵老樱花树。' },
+      { who: 'narrator', text: '他把攥了半小时的东西递过来——是一封信。信封上写着：「给阮栀，以及她的挂坠」。' },
+      { who: 'hero', text: '“毕业礼之前我答应过你——挂坠的事，还有我的答案，今天都带来了。”他深吸一口气。' }
     ],
     choices: [
       { text: '接过信，也把自己准备了整个告白季的东西递过去', target: 'c8_n07', effects: [{ stat: 'courage', delta: 6 }, { stat: 'affection', delta: 4 }] },
@@ -123,13 +141,15 @@ window.addNodes({
 
   /* 35-变体(CP8 终局判定:6+1结局) */
   c8_n07: {
-    id: 'c8_n07', chapterId: 'ch08', bg: 'assets/img/round4/04-她递出告白信-横.webp',
+    id: 'c8_n07', chapterId: 'ch08', bg: 'assets/img/round6/r6-ch08-two-letters-landscape.webp',
+    // 七项终局按钮占下半屏: 仅出选项时上移取景, 把两人的信/手与阮栀低垂的脸留在按钮上方; 对白态保持原图构图。
+    view: { choices: { scale: 1.32, x: 0, y: -32, portrait: { scale: 1.2, y: -20 } } },
     heart: true,
     lines: [
       { who: 'narrator', text: '风把花瓣卷成小小的漩涡。两封信都在彼此手里，谁都没有先拆。' },
       { who: 'narrator', text: '“阮栀。”他叫她的名字，声音轻得会被风刮走，“——毕业快乐。”' },
       { who: 'narrator', text: '他顿了顿，唇动了两下——那个还没到说出口的称呼，又被咽了回去。' },
-      { who: 'heroine', text: '就是现在。把快两年没敢说的话、从那枚挂坠开始的每一天——说出口。' }
+      { who: 'heroine', text: '就是现在。把近三年没敢说的话、从那枚挂坠开始的每一天——说出口。' }
     ],
     choices: [
       {
@@ -183,7 +203,7 @@ window.addNodes({
     id: 'c8_e_sweet1', chapterId: 'ch08', bg: 'assets/img/round4/06-告白成功第一声宝宝-横.webp',
     voiceOnLine: [{ line: 1, file: 'voice-ch8-1' }, { line: 2, file: 'voice-ch8-2' }],
     lines: [
-      { who: 'narrator', text: '他愣了两秒，然后，那个攒了三个学期的答案，终于有了着落——' },
+      { who: 'narrator', text: '他愣了两秒，然后，那个攒了三个学年的答案，终于有了着落——' },
       { who: 'heroine', text: '我喜欢你。从火烧云那天起，就一直喜欢你。' },
       { who: 'hero', text: '宝宝，你的暗恋，我早就看见了。这次，换我先说——我喜欢你！' },
       { who: 'narrator', text: '他说完，把信塞回她手里，声音在抖，手臂却收得很紧。樱花落在两个人肩上，毕业礼的欢呼声从很远的地方涌过来。' }

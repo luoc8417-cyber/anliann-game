@@ -27,10 +27,10 @@ window.addNodes({
 
   /* 42-立绘-男主朋友(人物卡:顾野)(CP2 配角线推进) */
   c5_x1: {
-    id: 'c5_x1', chapterId: 'ch05', bg: 'assets/img/round4/09-顾野后台搬道具-横.webp', type: 'card',
+    id: 'c5_x1', chapterId: 'ch05', bg: 'assets/img/round6/r6-ch05-guye-booth-landscape.webp',
     lines: [
-      { who: 'narrator', text: '刚填完报名表，一个吊儿郎当的声音从头顶插进来。' },
-      { who: 'sidechar', text: '“哟，挂坠女孩。”顾野不知什么时候堵在摊桌旁，手里转着文化节筹备委的工牌，“我是筹备委的顾野。新来的，有没有兴趣被我也收进筹备委？”' },
+      { who: 'narrator', text: '刚填完报名表，一个吊儿郎当的声音从摊桌旁插进来。' },
+      { who: 'sidechar', text: '“哟，挂坠女孩。”顾野不知什么时候站到了摊桌旁，胸前的文化节筹备委工牌轻轻晃着，手里还举着一张表，“我是筹备委的顾野。新来的，有没有兴趣被我也收进筹备委？”' },
       { who: 'sidechar', text: '“放心，工资没有，奶茶管够。——对了，裴洲让我们盯着点新生，别让人把文化节搞砸了。”' }
     ],
     choices: [
@@ -42,9 +42,9 @@ window.addNodes({
 
   /* 41-立绘-闺蜜(人物卡:苏糖)(CP3) */
   c5_x2: {
-    id: 'c5_x2', chapterId: 'ch05', bg: 'assets/img/41.webp', type: 'card',
+    id: 'c5_x2', chapterId: 'ch05', bg: 'assets/img/round6/r6-ch05-sutang-booth-landscape.webp',
     lines: [
-      { who: 'narrator', text: '顾野吹了声口哨走远了。苏糖从旁边冒出来，胳膊肘捅了捅她。' },
+      { who: 'narrator', text: '顾野吹了声口哨走远了。苏糖从旁边冒出来，一把挽住她的胳膊，笑眯眯地凑近。' },
       { who: 'bestie', text: '“挂坠女孩？他叫我这么叫你的。十年了，没人这么叫过你。”' },
       { who: 'bestie', text: '“说说呗，你跟裴洲，到底怎么回事。从奶茶店那次开始，你丫头，耳朵就没白过。”' }
     ],
@@ -60,7 +60,7 @@ window.addNodes({
     id: 'c5_n02', chapterId: 'ch05', bg: 'assets/img/round4/03-社团面试-横.webp',
     amb: 'classroom',
     lines: [
-      { who: 'narrator', text: '面试轮到自己。教室里坐着一排学长学姐，阮栀捏着报名表，指节发白。' },
+      { who: 'narrator', text: '面试轮到自己。教室里坐着两位学长学姐，阮栀捏着报名表，指节发白。' },
       { who: 'narrator', text: '“下一位，阮栀。”——念到自己名字的那一秒，教室门后探出一个熟悉的脑袋。裴洲压低声音：“深呼吸。你错题本都焊得死，还怕这个？”' }
     ],
     choices: [
@@ -207,14 +207,14 @@ window.addNodes({
   c5_z1: {
     id: 'c5_z1', chapterId: 'ch05', bg: 'assets/img/round4/14-烟火并肩-横.webp',
     lines: [
-      { who: 'narrator', text: '文化节最后一夜，烟火。文化街的人潮里，苏糖拉着她去占最佳位置。' },
-      { who: 'narrator', text: '第一发烟火升空的时候，阮栀听见身后有人喊她的名字。回头——裴洲，手里攥着两杯奶茶。' },
+      { who: 'narrator', text: '文化节最后一夜，烟火。文化街的人潮里，苏糖拉着她挤到观景的位置，又笑着转身去追买小吃的摊位。' },
+      { who: 'narrator', text: '第一发烟火升空的时候，身旁的裴洲忽然开口。他手里攥着两杯奶茶，递了一杯过来。' },
       { who: 'hero', text: '“三号位的账，顾野跟我说了。”他把奶茶递过来，“手作挂坠的钱，该找我补——欠我的那杯，用这个抵。”' }
     ],
     choices: [
       { text: '“……那，以后欠我的，都这么抵？”（接住奶茶）', target: 'c5_z2', effects: [{ stat: 'affection', delta: 5 }, { stat: 'courage', delta: 3 }] },
       { text: '一起看烟火，没说话——但两个人的影子挨得很近', target: 'c5_z2', effects: [{ stat: 'affection', delta: 4 }] },
-      { text: '“烟火大会，缺一颗冉冉升起的新星吗？”（苏糖在旁边起哄）', target: 'c5_z2', effects: [{ stat: 'bestie', delta: 3 }, { stat: 'affection', delta: 3 }] },
+      { text: '“烟火大会，缺一颗冉冉升起的新星吗？”（身后传来苏糖的起哄声）', target: 'c5_z2', effects: [{ stat: 'bestie', delta: 3 }, { stat: 'affection', delta: 3 }] },
       { text: '把奶茶推回去：“这杯算公账，我不收。”（把他的心意也当成账目）', target: 'c5_z1_induced', effects: [{ stat: 'affection', delta: -2 }, { stat: 'courage', delta: 1 }], decoy: true }
     ]
   },
@@ -223,9 +223,9 @@ window.addNodes({
   c5_z2: {
     id: 'c5_z2', chapterId: 'ch05', bg: 'assets/img/round4/15-章末钩子-横.webp', type: 'chapterEnd',
     lines: [
-      { who: 'narrator', text: '文化节结束后的周一，走廊里贴出了新的值日表和活动安排。' },
-      { who: 'narrator', text: '阮栀的手机震了一下。是苏糖发来的消息，只有一个字：“看。”' },
-      { who: 'heroine', text: '看什么？班级群有什么要紧事吗……' }
+      { who: 'narrator', text: '烟火渐渐落了，人潮沿着亮着灯的校道往外走。阮栀的手机震了一下——是苏糖发来的消息，只有一个字：“看。”' },
+      { who: 'narrator', text: '她顺着苏糖招手的方向抬起头。几步外的灯影里，裴洲也正有些出神地看着这边。' },
+      { who: 'heroine', text: '看什么？是叫我看烟火，还是看……他？' }
     ],
     hookText: '走廊擦肩、没回的消息、独自回家的路——第六章《误会与冷战》',
     next: 'c6_n01',
@@ -234,7 +234,7 @@ window.addNodes({
 
   /* R4 诱导选项反应:c5_z1 */
   c5_z1_induced: {
-    id: 'c5_z1_induced', chapterId: 'ch05', bg: 'assets/img/27.webp',
+    id: 'c5_z1_induced', chapterId: 'ch05', bg: 'assets/img/round4/14-烟火并肩-横.webp',
     lines: [
       { who: 'hero', text: '“账目我已经对过了。这杯，是我自己想请你的。”' }
     ],

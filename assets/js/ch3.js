@@ -12,11 +12,11 @@ window.addNodes({
 
   /* 46-纯场景-操场(CP1) */
   c3_n01: {
-    id: 'c3_n01', chapterId: 'ch03', bg: 'assets/img/round4/01-报名表推到面前-横.webp',
+    id: 'c3_n01', chapterId: 'ch03', bg: 'assets/img/round6/r6-ch03-playground-prep-landscape.webp',
     amb: 'playground',
     lines: [
-      { who: 'narrator', text: '运动会前一天，操场已经围了彩条和横幅，空气里全是兴奋的味道。' },
-      { who: 'narrator', text: '阮栀被苏糖拽来帮忙布置。广播里循环试音，班级旗在杆子上半耷拉着。' },
+      { who: 'narrator', text: '运动会前一天，操场已经挂起彩条和彩旗，空气里全是兴奋的味道。' },
+      { who: 'narrator', text: '阮栀被苏糖拉来帮忙布置。广播里循环试音，彩色的三角旗在绳上被风吹得轻轻晃。' },
       { who: 'bestie', text: '“明天你报项目了没？跳远？接力？还是来看台嗑瓜子？”' }
     ],
     choices: [
@@ -86,7 +86,7 @@ window.addNodes({
     { text: '“好，我会去终点等你。”（努力把声音放稳）', target: 'c3_rr3', effects: [{ stat: 'affection', delta: 4 }, { stat: 'courage', delta: 3 }] },
     { text: '“你先跑完再说。”（把目光移开，假装在看赛道）', target: 'c3_rr3', effects: [{ stat: 'courage', delta: 1 }] },
     { text: '（看着他跑远，话到嘴边又咽回去）', target: 'c3_rr3', effects: [{ stat: 'courage', delta: -1 }], timer: { sec: 20, timeoutTarget: 'c3_rr2t', effects: [{ stat: 'courage', delta: -2 }] } }
-  ], bg: 'assets/img/round4/08-接力棒交接-横.webp',
+  ], bg: 'assets/img/round6/r6-ch03-relay-ruanzhi-landscape.webp',
     enterEffects: [{ stat: 'affection', delta: 3 }],
     amb: 'playground', cheer: true, voiceOnLine: [{ line: 2, file: 'voice-ch3-1' }],
     lines: [
@@ -230,7 +230,7 @@ window.addNodes({
     id: 'c3_n09', chapterId: 'ch03', bg: 'assets/img/round4/15-颁奖对视-横.webp',
     amb: 'playground',
     lines: [
-      { who: 'narrator', text: '颁奖。班级总分第二，裴洲的单项金牌毫无悬念。领奖台上，他把金牌举起来晃了晃，视线却往下扫——正好落在看台的阮栀身上。' },
+      { who: 'narrator', text: '颁奖。班级总分第二，裴洲的单项金牌毫无悬念。领奖台上，他一手插在口袋里，胸前的金牌随着动作轻轻晃着，视线却往下扫——正好落在看台的阮栀身上。' },
       { who: 'narrator', text: '散场时顾野凑过来，忽然没头没尾地说：' },
       { who: 'sidechar', text: '“对了。那枚挂坠——你知不知道背面有刻字？裴洲盯着看了很久，跟看自己家传家宝似的。”' }
     ],
@@ -241,7 +241,7 @@ window.addNodes({
         text: '“他的挂坠……长什么样？”',
         target: 'c3_n10',
         requireFlag: { asked_about_him: true },
-        unavailableText: '需要先在看过台和顾野聊起过“他是什么样的人”',
+        unavailableText: '需要先在看台和顾野聊起过“他是什么样的人”',
         effects: [{ stat: 'sidechar', delta: 5 }, { flag: 'pendant_clue2', value: true }, { flag: 'pendant_clue', value: true }]
       }
     ]
@@ -251,20 +251,20 @@ window.addNodes({
   c3_n10: {
     id: 'c3_n10', chapterId: 'ch03', bg: 'assets/img/round4/16-散场回头钩子-横.webp',
     lines: [
-      { who: 'narrator', text: '傍晚，阮栀一个人上天台。远处的火烧云又烧起来了，和捡到挂坠那天一模一样的颜色。' },
-      { who: 'heroine', text: '运动会结束了。明天……明天就要恢复正常了。' },
-      { who: 'narrator', text: '她摸了摸书包里那枚换了新环扣的挂坠，又想起草稿纸角上那半朵生疏的云。' }
+      { who: 'narrator', text: '傍晚，运动会散场。操场边的彩旗还没收，晚霞又烧起来了，和捡到挂坠那天一模一样的颜色。' },
+      { who: 'heroine', text: '运动会结束了。她回头望了一眼——裴洲也正望过来。明天……明天就要恢复正常了。' },
+      { who: 'narrator', text: '她摸了摸书包上的挂坠，又想起草稿纸角上那半朵生疏的云。' }
     ],
     choices: [
       { text: '对着晚霞发了一会儿呆，把想说的话都咽回去', target: 'c3_n11', effects: [{ stat: 'courage', delta: -1 }, { flag: 'swallowed_words', value: true }] },
-      { text: '翻开手机，给“裴洲”发了一条：谢谢昨天的金牌，还有创可贴', target: 'c3_n11', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 3 }, { flag: 'sent_thanks', value: true }] },
+      { text: '翻开手机，给“裴洲”发了一条：谢谢今天的金牌，还有创可贴', target: 'c3_n11', effects: [{ stat: 'affection', delta: 3 }, { stat: 'courage', delta: 3 }, { flag: 'sent_thanks', value: true }] },
       { text: '给苏糖发消息：明天奶茶店，我请', target: 'c3_n11', effects: [{ stat: 'bestie', delta: 4 }] }
     ]
   },
 
   /* 章末钩子(37-立绘-女主校服 作为人物卡立绘;Codex审#5) */
   c3_n11: {
-    id: 'c3_n11', chapterId: 'ch03', bg: 'assets/img/round4/16-散场回头钩子-横.webp', type: 'chapterEnd',
+    id: 'c3_n11', chapterId: 'ch03', bg: 'assets/img/round4/04-成绩公布失落-横.webp', type: 'chapterEnd',
     lines: [
       { who: 'narrator', text: '运动会散场后的第二天，期中考试成绩单下发了。' },
       { who: 'narrator', text: '阮栀盯着成绩单上自己的化学分数，离及格线，差一点点。' },
@@ -286,7 +286,7 @@ window.addNodes({
 ,
   /* 终点等他·超时犹豫节点(最终整合包倒计时提案;沿用接力线画面) */
   c3_rr2t: {
-    id: 'c3_rr2t', chapterId: 'ch03', bg: 'assets/img/round4/08-接力棒交接-横.webp', amb: 'playground',
+    id: 'c3_rr2t', chapterId: 'ch03', bg: 'assets/img/round6/r6-ch03-relay-ruanzhi-landscape.webp', amb: 'playground',
     lines: [
       { who: 'narrator', text: '她张了张嘴，最后只把那句“我会等你”留在了心里。' }
     ],
