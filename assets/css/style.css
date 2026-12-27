@@ -402,3 +402,27 @@ body.stage-portrait #screen-title .title-menu .btn{height:6vh;min-height:44px;pa
 }
 @keyframes bunnyRock{0%,100%{transform:rotate(-4deg) translateY(0);}50%{transform:rotate(4deg) translateY(-6px);}}
 @media (orientation:portrait) and (prefers-reduced-motion:reduce){.rotate-bunny{animation:none;}}
+
+/* ================= 第十一轮: 网页版手机浏览器温和全屏引导 =================
+ * 仅网页版: 手机浏览器横屏且未进入全屏时, 标题屏顶部显示一枚暖色小按钮;
+ * 点击后由 fullscreen-guide.js 调用浏览器全屏。默认 hidden, 只由脚本控制显隐。 */
+.fs-guide{position:absolute;z-index:6;top:clamp(10px,2.4vh,20px);left:50%;transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:.45em;
+  padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.88);
+  background:linear-gradient(135deg,rgba(255,241,222,.96),rgba(255,211,207,.96));
+  color:#7a3e52;font-family:inherit;font-weight:700;font-size:14px;line-height:1.25;
+  letter-spacing:.4px;white-space:nowrap;cursor:pointer;appearance:none;
+  box-shadow:0 6px 20px rgba(117,49,72,.23),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;}
+.fs-guide::before{content:"♡";color:#e7799a;font-size:14px;}
+.fs-guide:hover{transform:translate(-50%,-1px);filter:brightness(1.04);}
+.fs-guide:active{transform:translate(-50%,1px);}
+@media (max-height:480px){
+  .fs-guide{font-size:12px;padding:7px 14px;top:8px;}
+}
+@media (max-width:620px){
+  .fs-guide{font-size:12px;padding:7px 12px;max-width:calc(100vw - 24px);}
+}
+@media (prefers-reduced-motion:reduce){
+  .fs-guide{transition:none;}
+}
